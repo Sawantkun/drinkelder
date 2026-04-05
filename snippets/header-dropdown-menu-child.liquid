@@ -1,0 +1,124 @@
+{% comment %}
+  One child row for header dropdown. Renders nothing when featured_only filter excludes this item.
+
+  @param parent_link {Link} — top-level menu link
+  @param childlink {Link}
+  @param submenu_uses_media {Boolean}
+  @param featured_only {Boolean} — false: skip featured blocks; true: only featured blocks
+{% endcomment %}
+{%- liquid
+  assign dd_media_block = false
+  if childlink.links == blank
+    for m_block in section.blocks
+      if m_block.type == 'menu_dropdown_item' and m_block.settings.image != blank and m_block.settings.parent_menu_handle != blank and m_block.settings.menu_item_handle != blank
+        assign raw_p = m_block.settings.parent_menu_handle | strip
+        assign norm_p = raw_p | handleize
+        assign raw_c = m_block.settings.menu_item_handle | strip
+        assign norm_c = raw_c | handleize
+        assign parent_ok = false
+        if raw_p == parent_link.handle or norm_p == parent_link.handle
+          assign parent_ok = true
+        endif
+        assign child_ok = false
+        if raw_c == childlink.handle or norm_c == childlink.handle
+          assign child_ok = true
+        endif
+        if parent_ok and child_ok
+          assign dd_media_block = m_block
+        endif
+      endif
+    endfor
+  endif
+
+  assign is_featured_item = false
+  if dd_media_block and submenu_uses_media and dd_media_block.settings.featured_layout
+    assign is_featured_item = true
+  endif
+-%}
+
+{%- if featured_only and is_featured_item == false -%}
+{%- elsif featured_only == false and is_featured_item -%}
+{%- else -%}
+  <li
+    {% if is_featured_item %}
+      class="header__submenu-item--featured"
+    {% endif %}
+  >
+    {%- if childlink.links == blank -%}
+      <a
+        id="HeaderMenu-{{ parent_link.handle }}-{{ childlink.handle }}"
+        href="{{ childlink.url }}"
+        class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if submenu_uses_media %} header__submenu-link{% endif %}{% if dd_media_block %} header__submenu-link--media{% endif %}{% if childlink.current %} list-menu__item--active{% endif %}"
+        {% if childlink.current %}
+          aria-current="page"
+        {% endif %}
+      >
+        {%- if dd_media_block -%}
+          <span class="header__submenu-link__figure{% if is_featured_item %} header__submenu-link__figure--featured{% endif %}">
+            {%- assign media_alt = dd_media_block.settings.image.alt | default: childlink.title -%}
+            {%- if is_featured_item -%}
+              {{
+                dd_media_block.settings.image
+                | image_url: width: 900
+                | image_tag:
+                  loading: 'lazy',
+                  class: 'header__submenu-link__image',
+                  widths: '356,534,712,900',
+                  sizes: '(min-width: 990px) min(22.25rem, 28vw), 90vw',
+                  alt: media_alt
+              }}
+            {%- else -%}
+              {{
+                dd_media_block.settings.image
+                | image_url: width: 534
+                | image_tag:
+                  loading: 'lazy',
+                  class: 'header__submenu-link__image',
+                  widths: '178,356,534',
+                  sizes: '178px',
+                  alt: media_alt
+              }}
+            {%- endif -%}
+          </span>
+          <span class="header__submenu-link__text">
+            <span class="header__submenu-link__title">{{ childlink.title | escape }}</span>
+            {%- if dd_media_block.settings.subtitle != blank -%}
+              <span class="header__submenu-link__subtitle">{{ dd_media_block.settings.subtitle | escape }}</span>
+            {%- endif -%}
+          </span>
+        {%- else -%}
+          {{ childlink.title | escape }}
+        {%- endif -%}
+      </a>
+    {%- else -%}
+      <details id="Details-HeaderSubMenu-{{ parent_link.handle }}-{{ childlink.handle }}">
+        <summary
+          id="HeaderMenu-{{ parent_link.handle }}-{{ childlink.handle }}"
+          class="header__menu-item link link--text list-menu__item focus-inset caption-large"
+        >
+          <span>{{ childlink.title | escape }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </summary>
+        <ul
+          id="HeaderMenu-SubMenuList-{{ parent_link.handle }}-{{ childlink.handle }}"
+          class="header__submenu list-menu motion-reduce"
+        >
+          {%- for grandchildlink in childlink.links -%}
+            <li>
+              <a
+                id="HeaderMenu-{{ parent_link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                href="{{ grandchildlink.url }}"
+                class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if grandchildlink.current %} list-menu__item--active{% endif %}"
+                {% if grandchildlink.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{ grandchildlink.title | escape }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </details>
+    {%- endif -%}
+  </li>
+{%- endif -%}

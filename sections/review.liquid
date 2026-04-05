@@ -1,0 +1,373 @@
+{{ 'reviews.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign show_mobile_slider = false
+  if section.blocks.size > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="testimonials-grid color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    {%- unless section.settings.heading == blank -%}
+      {%- assign heading_plain = section.settings.heading | strip_html | strip -%}
+      <div class="testimonials-grid__header">
+        {%- if heading_plain != blank -%}
+          <h2 class="visually-hidden">{{ heading_plain | escape }}</h2>
+        {%- endif -%}
+        <div
+          class="testimonials-grid__heading {{ section.settings.heading_size }}"
+          data-testimonials-heading-animate
+          {% if heading_plain != blank %}aria-hidden="true"{% endif %}
+        >
+          {{ section.settings.heading }}
+        </div>
+      </div>
+    {%- endunless -%}
+
+    <slider-component class="slider-mobile-gutter">
+      <ul
+        class="testimonials-grid__container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--mobile grid--peek contains-content-container{% endif %}"
+        id="Slider-{{ section.id }}"
+        role="list"
+      >
+      {%- for block in section.blocks -%}
+        <li
+          id="Slide-{{ section.id }}-{{ forloop.index }}"
+          class="testimonials-grid__item grid__item{% if show_mobile_slider %} slider__slide{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="testimonial-card">
+            {%- if block.settings.image != blank -%}
+              <div class="testimonial-card__image-wrapper">
+                {{
+                  block.settings.image
+                  | image_url: width: 800
+                  | image_tag:
+                    widths: '200, 300, 400, 500, 600, 800',
+                    sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 100vw',
+                    class: 'testimonial-card__image'
+                }}
+              </div>
+            {%- else -%}
+              <div class="testimonial-card__image-wrapper testimonial-card__image-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {%- endif -%}
+
+            <div class="testimonial-card__content">
+              <div class="testimonial-card__rating" aria-label="{{ block.settings.rating }} out of 5 stars">
+                {%- for i in (1..5) -%}
+                  <span class="testimonial-card__star {% if i <= block.settings.rating %}testimonial-card__star--filled{% else %}testimonial-card__star--empty{% endif %}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="{% if i <= block.settings.rating %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.5">
+                      <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                    </svg>
+                  </span>
+                {%- endfor -%}
+              </div>
+
+              {%- if block.settings.review_title != blank -%}
+               <span class="testimonial-card__title" style="font-weight: bold;">
+  "{{ block.settings.review_title }}"
+</span>
+              {%- endif -%}
+
+              {%- if block.settings.review_text != blank -%}
+                <span class="testimonial-card__text">{{ block.settings.review_text }}</span>
+              {%- endif -%}
+
+              {%- if block.settings.reviewer_name != blank -%}
+                <div class="testimonial-card__reviewer">
+                  {%- if block.settings.verified -%}
+                    <span class="testimonial-card__verified-badge" aria-label="Verified buyer">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 0L9.36005 2.14756L6 1.6077L4.78751 4.78751L1.6077 6L2.14756 9.36005L0 12L2.14756 14.64L1.6077 18L4.78751 19.2125L6 22.3923L9.36005 21.8524L12 24L14.64 21.8524L18 22.3923L19.2125 19.2125L22.3923 18L21.8524 14.64L24 12L21.8524 9.36005L22.3923 6L19.2125 4.78751L18 1.6077L14.64 2.14756L12 0Z" fill="#A7F175"/>
+                        <svg x="7" y="8" width="10" height="8" viewBox="0 0 10 8" fill="none">
+                          <path d="M0.542969 4.11724L2.82868 6.51724L8.54297 0.517242" stroke="white" stroke-width="1.5"/>
+                        </svg>
+                      </svg>
+                    </span>
+                  {%- endif -%}
+                  <h5 class="testimonial-card__reviewer-name">{{ block.settings.reviewer_name }}</h5>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+      </ul>
+
+      {%- if show_mobile_slider -%}
+        <div class="slider-buttons">
+          <button
+            type="button"
+            class="slider-button slider-button--prev"
+            name="previous"
+            aria-label="{{ 'general.slider.previous_slide' | t }}"
+          >
+            <span class="svg-wrapper">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+          </button>
+          <div class="slider-counter caption">
+            <span class="slider-counter--current">1</span>
+            <span aria-hidden="true"> / </span>
+            <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+            <span class="slider-counter--total">{{ section.blocks.size }}</span>
+          </div>
+          <button
+            type="button"
+            class="slider-button slider-button--next"
+            name="next"
+            aria-label="{{ 'general.slider.next_slide' | t }}"
+          >
+            <span class="svg-wrapper">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+          </button>
+        </div>
+      {%- endif -%}
+    </slider-component>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var sectionId = '{{ section.id }}';
+    var sectionEl = document.getElementById('shopify-section-' + sectionId);
+    if (!sectionEl) return;
+
+    var heading = sectionEl.querySelector('[data-testimonials-heading-animate]');
+    if (!heading) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    var temp = document.createElement('div');
+    temp.innerHTML = heading.innerHTML;
+    var plainText = temp.textContent || '';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'testimonials-grid__heading-chars';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    /* Split on whitespace; keep words as units so inline-block letters cannot break mid-word.
+       Use real spaces between words (not NBSP) so lines wrap naturally on mobile. */
+    var charIndex = 0;
+    plainText.split(/(\s+)/).forEach(function (segment) {
+      if (segment === '') return;
+      if (/^\s+$/.test(segment)) {
+        wrap.appendChild(document.createTextNode(segment.replace(/\s+/g, ' ')));
+        return;
+      }
+      var wordEl = document.createElement('span');
+      wordEl.className = 'testimonials-grid__heading-word';
+      Array.from(segment).forEach(function (ch) {
+        var charEl = document.createElement('h5');
+        charEl.className = 'testimonials-grid__heading-char';
+        charEl.style.setProperty('--char-index', String(charIndex));
+        charIndex += 1;
+        charEl.textContent = ch;
+        wordEl.appendChild(charEl);
+      });
+      wrap.appendChild(wordEl);
+    });
+
+    heading.textContent = '';
+    heading.appendChild(wrap);
+    heading.classList.add('testimonials-grid__heading--animate');
+
+    var headerEl = sectionEl.querySelector('.testimonials-grid__header');
+    var target = headerEl || heading;
+
+    var observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            heading.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.15 }
+    );
+
+    observer.observe(target);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Testimonials Grid",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "<em>A drink worth choosing. For reasons you can actually feel.</em>",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Small"
+        },
+        {
+          "value": "h1",
+          "label": "Medium"
+        },
+        {
+          "value": "h0",
+          "label": "Large"
+        },
+        {
+          "value": "hxl",
+          "label": "Extra Large"
+        }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "label": "Number of columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ],
+      "default": "1",
+      "label": "Number of columns on mobile"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 4,
+          "label": "Star rating"
+        },
+        {
+          "type": "text",
+          "id": "review_title",
+          "default": "Crisp and refreshing!",
+          "label": "Review title"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "default": "The subtle fizz and clean taste make it my go-to drink after workouts. A perfect guilt-free indulgence.",
+          "label": "Review text"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "default": "Aarav Mehta",
+          "label": "Reviewer name"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "default": true,
+          "label": "Show verified badge"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Grid",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

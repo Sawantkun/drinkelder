@@ -1,0 +1,292 @@
+.ingredient-showcase {
+  position: relative;
+}
+
+.ingredient-showcase__inner {
+  margin: 0 auto;
+}
+
+.ingredient-showcase__header {
+  text-align: center;
+  margin-bottom: clamp(2.4rem, 4vw, 4rem);
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ingredient-showcase__heading {
+  margin: 0 0 0.8rem;
+}
+
+.ingredient-showcase__heading .ingredient-showcase__heading-char {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: 50px !important;
+  color: rgb(var(--color-foreground));
+  line-height: 1.15;
+}
+
+.ingredient-showcase__heading .ingredient-showcase__heading-char.inline-richtext a {
+  color: inherit;
+}
+
+.ingredient-showcase__subheading {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-style: italic;
+  font-weight: 400;
+
+  font-size: calc(var(--font-body-scale) * 1.45rem);
+  line-height: calc(1 + 0.5 / max(1, var(--font-body-scale)));
+  letter-spacing: 0.01em;
+  color: rgba(var(--color-foreground), 0.68);
+}
+
+@media screen and (min-width: 750px) {
+  .ingredient-showcase__subheading {
+    font-size: calc(var(--font-body-scale) * 1.6rem);
+      white-space:nowrap;
+
+  }
+}
+
+.ingredient-showcase__track-wrap {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* SliderComponent still needs controls in the DOM; keep them hidden (swipe / scroll only). */
+.ingredient-showcase .slider-buttons {
+  display: none !important;
+}
+
+.ingredient-showcase__track.grid {
+  margin-bottom: 0;
+}
+
+/* Desktop: up to 5 equal columns when not a carousel (6+ cards → horizontal slider). */
+@media screen and (min-width: 990px) {
+  .ingredient-showcase__track:not(.slider--desktop) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--ingredient-gap, 2rem);
+  }
+
+  .ingredient-showcase__track:not(.slider--desktop) .ingredient-showcase__item {
+    width: 100% !important;
+    max-width: none;
+  }
+
+  /* 5 full cards + half of the next; scroll for additional cards */
+  .ingredient-showcase__track.ingredient-showcase__track--desktop-carousel.slider--desktop {
+    column-gap: var(--ingredient-gap, 2rem);
+    scroll-padding-left: 0;
+  }
+
+  .ingredient-showcase__track.ingredient-showcase__track--desktop-carousel.slider--desktop .slider__slide:first-child {
+    margin-left: 0;
+    scroll-margin-left: 0;
+  }
+
+  .ingredient-showcase__track.ingredient-showcase__track--desktop-carousel.slider--desktop .ingredient-showcase__item {
+    width: calc((100% - 4 * var(--ingredient-gap, 2rem)) / 5.5) !important;
+    max-width: none !important;
+    flex-grow: 0;
+    flex-shrink: 0;
+  }
+}
+
+/* Tablet: scrollable row when not using theme slider (slider--tablet handles overflow). */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .ingredient-showcase__track:not(.slider--tablet) {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: var(--ingredient-gap);
+    row-gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding: 0 0 0.8rem;
+  }
+
+  .ingredient-showcase__track:not(.slider--tablet)::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .ingredient-showcase__track:not(.slider--tablet)::-webkit-scrollbar-thumb {
+    background: rgba(var(--color-foreground), 0.2);
+    border-radius: 3px;
+  }
+
+  .ingredient-showcase__track:not(.slider--tablet) .ingredient-showcase__item {
+    width: var(--ingredient-card-width, 17rem) !important;
+    max-width: 85vw;
+    flex: 0 0 auto;
+    flex-grow: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.ingredient-showcase__card {
+  position: relative;
+}
+
+.ingredient-showcase__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: rgba(var(--color-foreground), 0.06);
+}
+
+.ingredient-showcase__media img,
+.ingredient-showcase__media .placeholder-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ingredient-showcase__card:hover .ingredient-showcase__media img,
+.ingredient-showcase__card:hover .ingredient-showcase__media .placeholder-svg {
+  transform: scale(1.08);
+}
+
+.ingredient-showcase__media .placeholder-svg {
+  object-fit: cover;
+  opacity: 0.45;
+}
+
+/* Overlay for full description */
+.ingredient-showcase__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--color-foreground), 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.ingredient-showcase__card.is-expanded .ingredient-showcase__overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ingredient-showcase__overlay-content {
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 0.35s ease 0.05s, opacity 0.35s ease 0.05s;
+}
+
+.ingredient-showcase__card.is-expanded .ingredient-showcase__overlay-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.ingredient-showcase__overlay-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: calc(var(--font-heading-scale) * 1.5rem);
+  line-height: 1.25;
+  color: rgb(var(--color-foreground));
+}
+
+.ingredient-showcase__overlay-desc {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: calc(var(--font-body-scale) * 1.3rem);
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+/* Content area with title, description, and toggle */
+.ingredient-showcase__content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.ingredient-showcase__content-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ingredient-showcase__item-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: calc(var(--font-heading-scale) * 1.35rem);
+  line-height: 1.25;
+  color: rgb(var(--color-foreground));
+}
+
+.ingredient-showcase__item-desc {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(var(--font-body-scale) * 1.35rem);
+  line-height: calc(1 + 0.45 / max(1, var(--font-body-scale)));
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+/* Toggle button */
+.ingredient-showcase__toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  margin-top: 0.1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgb(var(--color-foreground));
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.ingredient-showcase__toggle:hover {
+  opacity: 0.7;
+}
+
+.ingredient-showcase__arrow {
+  display: block;
+}
+
+.ingredient-showcase__arrow--collapse {
+  display: none;
+}
+
+.ingredient-showcase__card.is-expanded .ingredient-showcase__arrow--expand {
+  display: none;
+}
+
+.ingredient-showcase__card.is-expanded .ingredient-showcase__arrow--collapse {
+  display: block;
+}
+
+/* Hide content text when expanded */
+.ingredient-showcase__card.is-expanded .ingredient-showcase__content-text {
+  opacity: 0.5;
+}

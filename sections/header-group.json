@@ -1,0 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free delivery on orders above Rs. 1000",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "settings": {
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-5",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "menu_dropdown_item_UbRmVj": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "BRIGHTER MOOD",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": false
+          }
+        },
+        "menu_dropdown_item_yppqzj": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "STEADY STATE",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": false
+          }
+        },
+        "menu_dropdown_item_eiTrNk": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "BOUNCE BACK",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": false
+          }
+        },
+        "menu_dropdown_item_ztYxrn": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "Active Recovery",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": false
+          }
+        },
+        "menu_dropdown_item_PTjT36": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "EASY GOING",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": false
+          }
+        },
+        "menu_dropdown_item_gazM6G": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "BALANCE PACK",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": false
+          }
+        },
+        "menu_dropdown_item_UtrzFL": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "MOMENTUM PACK",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": false
+          }
+        },
+        "menu_dropdown_item_Vy6diN": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "DISCOVERY PACK",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": false
+          }
+        },
+        "menu_dropdown_item_e8nmgc": {
+          "type": "menu_dropdown_item",
+          "settings": {
+            "parent_menu_handle": "Shop",
+            "menu_item_handle": "SUPER-HOST PACK",
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "subtitle": "",
+            "featured_layout": true
+          }
+        }
+      },
+      "block_order": [
+        "menu_dropdown_item_UbRmVj",
+        "menu_dropdown_item_yppqzj",
+        "menu_dropdown_item_eiTrNk",
+        "menu_dropdown_item_ztYxrn",
+        "menu_dropdown_item_PTjT36",
+        "menu_dropdown_item_gazM6G",
+        "menu_dropdown_item_UtrzFL",
+        "menu_dropdown_item_Vy6diN",
+        "menu_dropdown_item_e8nmgc"
+      ],
+      "settings": {
+        "logo_position": "middle-center",
+        "mobile_logo_position": "center",
+        "menu": "testing",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": false,
+        "enable_customer_avatar": true,
+        "margin_bottom": 0,
+        "discount_modal_heading": "We like to keep things light!",
+        "discount_modal_subtext": "Would you like a 10% discount instead?",
+        "discount_modal_placeholder": "Enter your email",
+        "discount_modal_button": "SUBMIT",
+        "discount_modal_trigger_label": "Open promotional offer",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

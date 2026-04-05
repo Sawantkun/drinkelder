@@ -1,0 +1,354 @@
+{%- comment -%}
+  Product Reveal Banner Section
+  A fixed banner with product showcase - adjacent sections scroll over it creating a reveal effect
+{%- endcomment -%}
+
+{{ 'image-overlapping.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign product = section.settings.product
+  if product != blank
+    assign current_variant = product.selected_or_first_available_variant
+  endif
+-%}
+
+<section 
+  class="product-reveal-banner" 
+  id="ProductRevealBanner-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="
+    --banner-bg-color: {{ section.settings.background_color }};
+    --banner-text-color: {{ section.settings.text_color }};
+    --banner-heading-color: {{ section.settings.heading_color }};
+    --banner-badge-color: {{ section.settings.badge_color }};
+    --banner-badge-bg: {{ section.settings.badge_background }};
+    --banner-button-bg: {{ section.settings.button_color }};
+    --banner-button-text: {{ section.settings.button_text_color }};
+    --banner-height-desktop: {{ section.settings.banner_height_desktop }}px;
+    --banner-height-mobile: {{ section.settings.banner_height_mobile }}px;
+  "
+>
+  <div class="product-reveal-banner__fixed">
+    {%- if section.settings.background_image != blank -%}
+      <div class="product-reveal-banner__bg-image">
+        <img 
+          src="{{ section.settings.background_image | image_url: width: 2000 }}"
+          alt=""
+          loading="lazy"
+          width="{{ section.settings.background_image.width }}"
+          height="{{ section.settings.background_image.height }}"
+        >
+      </div>
+    {%- endif -%}
+
+    <div class="product-reveal-banner__container">
+      {%- comment -%} Header Text {%- endcomment -%}
+      <div class="product-reveal-banner__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="product-reveal-banner__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="product-reveal-banner__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Product Card {%- endcomment -%}
+      <div class="product-reveal-banner__product-card">
+        {%- if section.settings.badge_text != blank -%}
+          <div class="product-reveal-banner__badge">
+            {% comment %} <span class="product-reveal-banner__badge-icon">✦</span> {% endcomment %}
+            {{ section.settings.badge_text }}
+            {% comment %} <span class="product-reveal-banner__badge-icon">✦</span> {% endcomment %}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.product_title != blank -%}
+          <h2 class="product-reveal-banner__product-title">{{ section.settings.product_title }}</h2>
+        {%- elsif product != blank -%}
+          <h2 class="product-reveal-banner__product-title">{{ product.title }}</h2>
+        {%- else -%}
+          <h2 class="product-reveal-banner__product-title">Discovery Pack</h2>
+        {%- endif -%}
+
+        {%- if section.settings.product_description != blank -%}
+          <span class="product-reveal-banner__product-description">{{ section.settings.product_description }}</span>
+        {%- elsif product != blank and product.description != blank -%}
+          <span class="product-reveal-banner__product-description">{{ product.description | strip_html | truncate: 100 }}</span>
+        {%- else -%}
+          <span class="product-reveal-banner__product-description">All four flavours. All four states.<br>One easy starting point.</span>
+        {%- endif -%}
+
+        <div class="product-reveal-banner__price">
+          {%- if product != blank -%}
+            {{ current_variant.price | money }}
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="product-reveal-banner__compare-price">{{ current_variant.compare_at_price | money }}</span>
+            {%- endif -%}
+          {%- else -%}
+            ₹600
+          {%- endif -%}
+        </div>
+
+        {%- if product != blank and product.available -%}
+          {%- if product.variants.size == 1 -%}
+            <form action="{{ routes.cart_add_url }}" method="post" class="product-reveal-banner__form" id="product-reveal-form-{{ section.id }}">
+              <input type="hidden" name="id" value="{{ current_variant.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="product-reveal-banner__button">
+                {{ section.settings.button_text | default: 'ADD TO CART' }}
+              </button>
+            </form>
+          {%- else -%}
+            <a href="{{ product.url }}" class="product-reveal-banner__button">
+              {{ section.settings.button_text | default: 'VIEW OPTIONS' }}
+            </a>
+          {%- endif -%}
+        {%- elsif product != blank -%}
+          <button type="button" class="product-reveal-banner__button product-reveal-banner__button--disabled" disabled>
+            SOLD OUT
+          </button>
+        {%- else -%}
+          <button type="button" class="product-reveal-banner__button">
+            {{ section.settings.button_text | default: 'ADD TO CART' }}
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    const section = document.getElementById('ProductRevealBanner-{{ section.id }}');
+    if (!section) return;
+
+    const form = document.getElementById('product-reveal-form-{{ section.id }}');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const button = form.querySelector('.product-reveal-banner__button');
+        const originalText = button.textContent;
+        
+        button.textContent = 'ADDING...';
+        button.disabled = true;
+
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            id: form.querySelector('[name="id"]').value,
+            quantity: 1
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          button.textContent = 'ADDED!';
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.disabled = false;
+          }, 1500);
+          
+          document.dispatchEvent(new CustomEvent('cart:updated'));
+          
+          if (typeof window.refreshCart === 'function') {
+            window.refreshCart();
+          }
+        })
+        .catch(error => {
+          button.textContent = 'ERROR';
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.disabled = false;
+          }, 1500);
+        });
+      });
+    }
+
+    function initRevealEffect() {
+      const shopifySection = section.closest('.shopify-section');
+      if (!shopifySection) return;
+
+      const prevShopifySection = shopifySection.previousElementSibling;
+      const nextShopifySection = shopifySection.nextElementSibling;
+
+      if (prevShopifySection && prevShopifySection.classList.contains('shopify-section')) {
+        prevShopifySection.classList.add('reveal-section-cover');
+        const prevInnerSection = prevShopifySection.querySelector('section, div.section, [class*="section"]');
+        if (prevInnerSection) {
+          const computedStyle = window.getComputedStyle(prevInnerSection);
+          const bgColor = computedStyle.backgroundColor;
+          if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+            prevShopifySection.style.setProperty('--section-bg-color', bgColor);
+          }
+        }
+      }
+
+      if (nextShopifySection && nextShopifySection.classList.contains('shopify-section')) {
+        nextShopifySection.classList.add('reveal-section-cover');
+        const nextInnerSection = nextShopifySection.querySelector('section, div.section, [class*="section"]');
+        if (nextInnerSection) {
+          const computedStyle = window.getComputedStyle(nextInnerSection);
+          const bgColor = computedStyle.backgroundColor;
+          if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+            nextShopifySection.style.setProperty('--section-bg-color', bgColor);
+          }
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initRevealEffect);
+    } else {
+      initRevealEffect();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product Reveal Banner",
+  "tag": "section",
+  "class": "cc-product-reveal-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Not sure where to start?"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Try the full range."
+    },
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "LIMITED STOCK"
+    },
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Custom product title",
+      "info": "Leave blank to use the product's title"
+    },
+    {
+      "type": "textarea",
+      "id": "product_description",
+      "label": "Custom product description",
+      "info": "Leave blank to use the product's description"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "info": "Recommended: 1920x1080px or larger"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#E8B4B8"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Badge text color",
+      "default": "#d4453b"
+    },
+    {
+      "type": "color",
+      "id": "badge_background",
+      "label": "Badge background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button background",
+      "default": "#d4ff00"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "banner_height_desktop",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "label": "Banner height (desktop)",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "banner_height_mobile",
+      "min": 400,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "label": "Banner height (mobile)",
+      "default": 600
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Reveal Banner"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer", "aside"]
+  }
+}
+{% endschema %}

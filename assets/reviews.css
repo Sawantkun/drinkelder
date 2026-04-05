@@ -1,0 +1,206 @@
+.testimonials-grid {
+  background-color: rgb(var(--color-background));
+}
+
+.testimonials-grid__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+/* Per-letter h5s — scoped styles override theme heading defaults on each glyph */
+.testimonials-grid__heading-char {
+letter-spacing: -0.391px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+  font-size: inherit;
+}
+
+/* Keeps letters of a word on one line; breaks only between words */
+.testimonials-grid__heading-word {
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.testimonials-grid__heading em {
+  font-style: italic;
+}
+
+.testimonials-grid__heading--animate {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+/* Letter-by-letter heading reveal (see testimonials-grid.liquid script) */
+.testimonials-grid__heading--animate .testimonials-grid__heading-chars {
+  display: inline;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.testimonials-grid__heading--animate .testimonials-grid__heading-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.22em, 0);
+}
+
+.testimonials-grid__heading--animate.is-visible .testimonials-grid__heading-char {
+  animation: testimonials-grid-heading-char-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--char-index) * 0.042s);
+}
+
+@keyframes testimonials-grid-heading-char-in {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-grid__heading--animate .testimonials-grid__heading-char {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Use Dawn's .grid flex layout only — do not set display: grid here.
+   Mixing grid + .grid__item width calcs makes each card ~25% of its cell (huge gaps). */
+.testimonials-grid__container.grid {
+  margin-bottom: 0;
+}
+
+/* Hide prev/next + counter at all breakpoints; SliderComponent still needs buttons in the DOM. */
+.testimonials-grid .slider-buttons {
+  display: none !important;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.testimonial-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-card__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-card__image-placeholder {
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-card__image-placeholder .placeholder-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  opacity: 0.5;
+}
+
+.testimonial-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.testimonial-card__rating {
+  display: flex;
+  gap: 0.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-card__star {
+  display: inline-flex;
+  color: #1a1a1a;
+}
+
+.testimonial-card__star--filled svg {
+  fill: #1a1a1a;
+}
+
+.testimonial-card__star--empty svg {
+  fill: none;
+  stroke: #1a1a1a;
+}
+
+.testimonial-card__title {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+  color:black;
+}
+
+.testimonial-card__text {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  color: #475569;
+  opacity: 0.85;
+}
+
+.testimonial-card__reviewer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.testimonial-card__verified-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.testimonial-card__verified-badge svg {
+  display: block;
+}
+
+.testimonial-card__reviewer-name {
+  font-size: 15px;
+  font-weight: 500;
+  margin:0;
+  color: rgb(var(--color-foreground));
+}
+
+@media screen and (max-width: 989px) {
+  .testimonials-grid__header {
+    margin-bottom: 3rem;
+  }
+
+  .testimonials-grid__heading {
+    font-size: 2rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .testimonials-grid__header {
+    margin-bottom: 2rem;
+  }
+
+  .testimonials-grid__heading {
+    font-size: 25px;
+  }
+
+  .testimonial-card__image-wrapper {
+    margin-bottom: 1rem;
+  }
+}

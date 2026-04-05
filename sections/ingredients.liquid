@@ -1,0 +1,432 @@
+{{ 'ingredients.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign show_mobile_slider = false
+  if section.blocks.size > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+  assign show_desktop_slider = false
+  if section.blocks.size > 5
+    assign show_desktop_slider = true
+  endif
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #IngredientShowcase-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+  }
+
+  #IngredientShowcase-{{ section.id }} .ingredient-showcase__track {
+    --ingredient-gap: {{ section.settings.item_gap }}px;
+  }
+
+  #shopify-section-{{ section.id }} .ingredient-showcase__heading-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 0.2em, 0);
+  }
+
+  #shopify-section-{{ section.id }} .ingredient-showcase__inner.scroll-trigger:not(.scroll-trigger--offscreen) .ingredient-showcase__heading-char,
+  #shopify-section-{{ section.id }} .ingredient-showcase__inner:not(.scroll-trigger) .ingredient-showcase__heading-char {
+    animation: ingredient-showcase-char-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--char-index) * 0.042s);
+  }
+
+  #shopify-section-{{ section.id }} .ingredient-showcase__inner.scroll-trigger.scroll-trigger--design-mode .ingredient-showcase__heading-char,
+  #shopify-section-{{ section.id }} .ingredient-showcase__inner.scroll-trigger.scroll-trigger--cancel .ingredient-showcase__heading-char {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  @keyframes ingredient-showcase-char-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.22em, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .ingredient-showcase__heading-char {
+      opacity: 1;
+      transform: none;
+      animation: none !important;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="ingredient-showcase color-{{ section.settings.color_scheme }} gradient"
+  id="IngredientShowcase-{{ section.id }}"
+>
+  <div
+    class="page-width section-{{ section.id }}-padding isolate ingredient-showcase__inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+  >
+    {%- unless section.settings.heading == blank and section.settings.subheading == blank -%}
+      <header class="ingredient-showcase__header">
+        {%- unless section.settings.heading == blank -%}
+          {%- assign heading_plain = section.settings.heading | strip_html | strip -%}
+          {%- if heading_plain != blank -%}
+            <h2 class="visually-hidden">{{ heading_plain | escape }}</h2>
+          {%- endif -%}
+          <div
+            class="ingredient-showcase__heading inline-richtext {{ section.settings.heading_size }}"
+            {% if heading_plain != blank %}aria-hidden="true"{% endif %}
+          >
+            {%- if heading_plain != blank -%}
+              {%- assign h_len = heading_plain.size -%}
+              {%- for i in (1..h_len) -%}
+                {%- assign idx = i | minus: 1 -%}
+                {%- assign char = heading_plain | slice: idx, 1 -%}
+                <h2 class="ingredient-showcase__heading-char" style="--char-index: {{ idx }}">{%- if char == ' ' -%}&nbsp;{%- else -%}{{ char | escape }}{%- endif -%}</h2>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        {%- endunless -%}
+        {%- unless section.settings.subheading == blank -%}
+          <p class="ingredient-showcase__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endunless -%}
+      </header>
+    {%- endunless -%}
+
+    {%- liquid
+      assign ingredient_track_label = section.settings.heading | strip_html | strip
+      if ingredient_track_label == blank
+        assign ingredient_track_label = 'Ingredients'
+      endif
+    -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="ingredient-showcase__track-wrap">
+        <slider-component class="slider-mobile-gutter">
+          <ul
+            id="Slider-{{ section.id }}"
+            class="ingredient-showcase__track grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--5-col-desktop{% if show_mobile_slider or show_desktop_slider %} slider{% if show_desktop_slider %} slider--desktop{% endif %}{% if show_mobile_slider %} {% if show_desktop_slider %}slider--tablet{% else %}slider--mobile{% endif %} grid--peek{% endif %} contains-content-container{% endif %}{% if show_desktop_slider %} ingredient-showcase__track--desktop-carousel{% endif %}"
+            role="list"
+            aria-label="{{ ingredient_track_label | escape }}"
+          >
+            {%- for block in section.blocks -%}
+              <li
+                id="Slide-{{ section.id }}-{{ forloop.index }}"
+                class="ingredient-showcase__item grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="ingredient-showcase__card">
+                  <div class="ingredient-showcase__media">
+                    {%- if block.settings.image != blank -%}
+                      {%- liquid
+                        assign img_w = block.settings.image.width | at_most: 800
+                      -%}
+                      {{
+                        block.settings.image
+                        | image_url: width: img_w
+                        | image_tag:
+                          loading: 'lazy',
+                          class: 'ingredient-showcase__img',
+                          sizes: '(min-width: 990px) 200px, 30vw',
+                          widths: '200, 300, 400, 500, 600, 800',
+                          alt: block.settings.image.alt | default: block.settings.title | escape
+                      }}
+                    {%- else -%}
+                      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                    
+                    {%- if block.settings.full_description != blank -%}
+                      <div class="ingredient-showcase__overlay">
+                        <div class="ingredient-showcase__overlay-content">
+                          {%- if block.settings.title != blank -%}
+                            <h3 class="ingredient-showcase__overlay-title">{{ block.settings.title | escape }}</h3>
+                          {%- endif -%}
+                          <p class="ingredient-showcase__overlay-desc">{{ block.settings.full_description }}</p>
+                        </div>
+                      </div>
+                    {%- endif -%}
+                  </div>
+                  <div class="ingredient-showcase__content">
+                    <div class="ingredient-showcase__content-text">
+                      {%- if block.settings.title != blank -%}
+                        <span class="ingredient-showcase__item-title">{{ block.settings.title | escape }}</span>
+                      {%- endif -%}
+                      {%- if block.settings.description != blank -%}
+                        <p class="ingredient-showcase__item-desc">{{ block.settings.description | escape }}</p>
+                      {%- endif -%}
+                    </div>
+                    {%- if block.settings.full_description != blank -%}
+                      <button type="button" class="ingredient-showcase__toggle" aria-label="Toggle description">
+                        <svg class="ingredient-showcase__arrow ingredient-showcase__arrow--expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="7" y1="17" x2="17" y2="7"></line>
+                          <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                        <svg class="ingredient-showcase__arrow ingredient-showcase__arrow--collapse" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="17" y1="7" x2="7" y2="17"></line>
+                          <polyline points="17 17 7 17 7 7"></polyline>
+                        </svg>
+                      </button>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if show_mobile_slider or show_desktop_slider -%}
+            <div class="slider-buttons">
+              <button
+                type="button"
+                class="slider-button slider-button--prev"
+                name="previous"
+                aria-label="{{ 'general.slider.previous_slide' | t }}"
+                aria-controls="Slider-{{ section.id }}"
+              >
+                <span class="svg-wrapper">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+              </button>
+              <div class="slider-counter caption">
+                <span class="slider-counter--current">1</span>
+                <span aria-hidden="true"> / </span>
+                <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+                <span class="slider-counter--total">{{ section.blocks.size }}</span>
+              </div>
+              <button
+                type="button"
+                class="slider-button slider-button--next"
+                name="next"
+                aria-label="{{ 'general.slider.next_slide' | t }}"
+                aria-controls="Slider-{{ section.id }}"
+              >
+                <span class="svg-wrapper">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+              </button>
+            </div>
+          {%- endif -%}
+        </slider-component>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function() {
+    const section = document.getElementById('IngredientShowcase-{{ section.id }}');
+    if (!section) return;
+    
+    const toggleButtons = section.querySelectorAll('.ingredient-showcase__toggle');
+    
+    toggleButtons.forEach(function(button) {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const card = button.closest('.ingredient-showcase__card');
+        if (card) {
+          const isExpanded = card.classList.toggle('is-expanded');
+          button.setAttribute('aria-expanded', isExpanded);
+        }
+      });
+    });
+    
+    // Close expanded card when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.ingredient-showcase__card')) {
+        const expandedCards = section.querySelectorAll('.ingredient-showcase__card.is-expanded');
+        expandedCards.forEach(function(card) {
+          card.classList.remove('is-expanded');
+          const btn = card.querySelector('.ingredient-showcase__toggle');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "At the core",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "At the core",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "hxl",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "hxxl",
+          "label": "t:sections.all.heading_size.options__5.label"
+        }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "default": "Ashwagandha anchors every can. The rest are chosen for the states they support.",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Row layout"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "min": 120,
+      "max": 280,
+      "step": 4,
+      "unit": "px",
+      "label": "Card width",
+      "default": 172
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Space between cards",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ],
+      "default": "1",
+      "label": "Columns on mobile",
+      "info": "When there are more cards than columns, the row becomes a swipeable slider on small screens. On large screens, more than 5 ingredients shows a horizontal carousel: 5 full cards plus a peek of the next (scroll or swipe to move)."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.colors.label"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FAF9F6"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "info": "Text and accents",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "L-Theanine",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "default": "Improves focus",
+          "label": "Short Description"
+        },
+        {
+          "type": "textarea",
+          "id": "full_description",
+          "label": "Full Description",
+          "info": "Displayed when the arrow is clicked. Leave empty to hide the toggle arrow."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "At the core",
+      "blocks": [
+        { "type": "ingredient" },
+        { "type": "ingredient" },
+        { "type": "ingredient" },
+        { "type": "ingredient" },
+        { "type": "ingredient" },
+        { "type": "ingredient" }
+      ]
+    }
+  ]
+}
+{% endschema %}

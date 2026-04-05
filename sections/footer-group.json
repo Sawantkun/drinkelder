@@ -1,0 +1,137 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "info_link_64riBr": {
+          "type": "info_link",
+          "settings": {
+            "link_text": "Terms & Conditions",
+            "link_url": ""
+          }
+        },
+        "info_link_HhL7EA": {
+          "type": "info_link",
+          "settings": {
+            "link_text": "Refunds & Returns",
+            "link_url": ""
+          }
+        },
+        "info_link_cqpedA": {
+          "type": "info_link",
+          "settings": {
+            "link_text": "Shipping & Delivery",
+            "link_url": ""
+          }
+        },
+        "info_link_37e7R6": {
+          "type": "info_link",
+          "settings": {
+            "link_text": "About us",
+            "link_url": ""
+          }
+        },
+        "info_link_pBH6Q8": {
+          "type": "info_link",
+          "settings": {
+            "link_text": "Privacy Policy",
+            "link_url": ""
+          }
+        },
+        "info_link_YxgaPi": {
+          "type": "info_link",
+          "settings": {
+            "link_text": "Contact Us",
+            "link_url": ""
+          }
+        },
+        "product_link_GcRkza": {
+          "type": "product_link",
+          "settings": {
+            "link_text": "Brighter Mood | Citrus Elderflower",
+            "link_url": "shopify://products/citrus-elderflower",
+            "badge_text": ""
+          }
+        },
+        "product_link_h98TMf": {
+          "type": "product_link",
+          "settings": {
+            "link_text": "Steady State | Peach Hibiscus",
+            "link_url": "shopify://products/peach-hibiscus",
+            "badge_text": ""
+          }
+        },
+        "product_link_Ppe3MK": {
+          "type": "product_link",
+          "settings": {
+            "link_text": "Bounce Back | Lime Watermelon",
+            "link_url": "shopify://products/lime-watermelon",
+            "badge_text": ""
+          }
+        },
+        "product_link_MF8Wik": {
+          "type": "product_link",
+          "settings": {
+            "link_text": "Easy Going | Blueberry Bluepea",
+            "link_url": "shopify://products/blueberry-bluepea",
+            "badge_text": ""
+          }
+        },
+        "product_link_XexwHz": {
+          "type": "product_link",
+          "settings": {
+            "link_text": "Discovery Pack",
+            "link_url": "shopify://products/discovery-pack",
+            "badge_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "info_link_64riBr",
+        "info_link_HhL7EA",
+        "info_link_cqpedA",
+        "info_link_37e7R6",
+        "info_link_pBH6Q8",
+        "info_link_YxgaPi",
+        "product_link_GcRkza",
+        "product_link_h98TMf",
+        "product_link_Ppe3MK",
+        "product_link_MF8Wik",
+        "product_link_XexwHz"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "STay in the loop",
+        "newsletter_subtext": "Sign up to receive 10% off your first order",
+        "newsletter_button_text": "SUBMIT",
+        "brand_description": "Elder™ is a lightly sparkling, low calorie, non alcoholic drink for modern living. Each of drinks are easy to enjoy with food, during workdays, social gatherings, and relaxed evenings. Thoughtfully crafted in India, Elder™ fits effortlessly into everyday moments.",
+        "social_heading": "FOLLOW US",
+        "contact_heading": "Collaborations<br>Bulk Orders<br>Questions or <br>Concerns",
+        "whatsapp_number": "fdf",
+        "contact_email": "dfdaf",
+        "info_heading": "INFO",
+        "products_heading": "PRODUCTS",
+        "copyright_text": "©2026 Zenzove Ventures Pvt. Ltd. All Rights Reserved.",
+        "trademark_text": "Elder™ is a registered trademark.",
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

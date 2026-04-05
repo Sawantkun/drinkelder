@@ -1,0 +1,757 @@
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Lazy load animations */
+  #shopify-section-{{ section.id }} .lazy-load {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  /* Heading uses per-letter motion; fade the block only, not a second vertical slide on the title */
+  #shopify-section-{{ section.id }} .bundle-packs__header.lazy-load {
+    transform: none;
+    transition: opacity 0.45s ease-out;
+  }
+
+  #shopify-section-{{ section.id }} .lazy-load.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #shopify-section-{{ section.id }} .bundle-packs__header.lazy-load.is-visible {
+    transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .lazy-load-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    transition-delay: var(--card-delay, 0s);
+  }
+
+  #shopify-section-{{ section.id }} .lazy-load-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .lazy-load,
+    #shopify-section-{{ section.id }} .lazy-load-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    #shopify-section-{{ section.id }} .bundle-packs__heading--animate .bundle-packs__heading-char {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Letter-by-letter heading (script adds .bundle-packs__heading--animate) */
+  #shopify-section-{{ section.id }} .bundle-packs__heading--animate .bundle-packs__heading-chars {
+    display: inline;
+  }
+
+  /* Per-char is inline-block for animation; nowrap on words avoids mid-word line breaks */
+  #shopify-section-{{ section.id }} .bundle-packs__heading--animate .bundle-packs__heading-word {
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-packs__heading--animate .bundle-packs__heading-char {
+    margin: 0;
+    font: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 0.4em, 0);
+  }
+
+  #shopify-section-{{ section.id }} .bundle-packs__header.is-visible .bundle-packs__heading--animate .bundle-packs__heading-char {
+    animation: bundle-packs-heading-char-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--char-index) * 0.08s);
+  }
+
+  @keyframes bundle-packs-heading-char-in {
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  #shopify-section-{{ section.id }} .bundle-packs__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 65rem;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3.5rem;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  /* Override global .title margins so heading + subheading sit closer */
+  #shopify-section-{{ section.id }} .bundle-packs__header .title {
+    margin: 0;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-packs__subtitle {
+    align-self: stretch;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    font-style: italic;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin-top: 0.35rem;
+    font-size: 16px;
+    line-height: 1.4;
+    color: inherit;
+    opacity: 0.85;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .bundle-packs__header .title {
+      font-size: 30px;
+    }
+
+    #shopify-section-{{ section.id }} .bundle-packs__subtitle {
+      font-size:15px;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .bundle-packs__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .bundle-packs__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: {{ section.settings.card_corner_radius }}px;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__card:hover .bundle-pack__media img {
+    transform: scale(1.02);
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    color: {{ section.settings.card_text_color }};
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__text-content {
+    text-align: center;
+    flex: 1;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__title {
+    font-size:60px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 80px 0 1rem;
+    text-transform: none;
+    color:white;
+    white-space: normal;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .bundle-pack__title {
+      font-size: 45px;
+          margin: 45px 0 1rem
+    }
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__contents {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+    opacity: 0.95;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__contents p {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__footer {
+    margin-top: auto;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__price-compare {
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__price-current {
+    font-weight: 600;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 450px;
+    padding:12px 25px;;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    background-color: {{ section.settings.button_background }};
+    color: {{ section.settings.button_text_color }};
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn:hover:not(:disabled) {
+    background-color: #000000;
+    color: #E6FE52;
+    transform: translateY(-1px);
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn .loading__spinner {
+    display: none;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn.loading .loading__spinner {
+    display: inline-block;
+    margin-left: 0.5rem;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn.loading span:first-child {
+    visibility: hidden;
+    width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.05);
+    aspect-ratio: 1 / 1;
+    border-radius: {{ section.settings.card_corner_radius }}px;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__placeholder svg {
+    width: 50%;
+    height: auto;
+    opacity: 0.3;
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div
+    class="page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+  >
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="bundle-packs__header lazy-load" data-lazy-load>
+        {%- if section.settings.heading != blank -%}
+          {%- assign bundle_packs_heading_plain = section.settings.heading | strip_html | strip -%}
+          <div
+            class="title inline-richtext {{ section.settings.heading_size }}"
+            role="heading"
+            aria-level="2"
+            aria-label="{{ bundle_packs_heading_plain | escape }}"
+            data-bundle-packs-heading-animate
+          >
+            {{ section.settings.heading }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="bundle-packs__subtitle">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="bundle-packs__grid">
+      {%- for block in section.blocks -%}
+        <li
+          class="bundle-pack__item lazy-load-card{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          {{ block.shopify_attributes }}
+          data-lazy-load-card
+          style="--card-delay: {{ forloop.index | minus: 1 | times: 0.15 }}s;{% if settings.animations_reveal_on_scroll %} --animation-order: {{ forloop.index }};{% endif %}"
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+          {% endif %}
+        >
+          {%- assign bundle_product = block.settings.product -%}
+          {%- liquid
+            if block.settings.pack_title != blank
+              assign bundle_pack_title_plain = block.settings.pack_title | strip_html
+            elsif bundle_product != blank
+              assign bundle_pack_title_plain = bundle_product.title
+            else
+              assign bundle_pack_title_plain = 'Bundle Pack'
+            endif
+            assign bundle_pack_title_full_plain = bundle_pack_title_plain
+            if block.settings.pack_title_line_2 != blank
+              assign bundle_pack_title_full_plain = bundle_pack_title_full_plain | append: ' ' | append: block.settings.pack_title_line_2 | strip_html
+            endif
+          -%}
+          <div class="bundle-pack__card">
+            <div class="bundle-pack__media">
+              {%- if block.settings.custom_image != blank -%}
+                <img
+                  srcset="
+                    {%- if block.settings.custom_image.width >= 375 -%}{{ block.settings.custom_image | image_url: width: 375 }} 375w,{%- endif -%}
+                    {%- if block.settings.custom_image.width >= 550 -%}{{ block.settings.custom_image | image_url: width: 550 }} 550w,{%- endif -%}
+                    {%- if block.settings.custom_image.width >= 750 -%}{{ block.settings.custom_image | image_url: width: 750 }} 750w,{%- endif -%}
+                    {%- if block.settings.custom_image.width >= 1100 -%}{{ block.settings.custom_image | image_url: width: 1100 }} 1100w,{%- endif -%}
+                    {{ block.settings.custom_image | image_url }} {{ block.settings.custom_image.width }}w
+                  "
+                  src="{{ block.settings.custom_image | image_url: width: 750 }}"
+                  sizes="(min-width: 990px) calc((100vw - 100px) / 2), calc(100vw - 30px)"
+                  alt="{{ block.settings.custom_image.alt | default: bundle_pack_title_full_plain | escape }}"
+                  loading="lazy"
+                  width="{{ block.settings.custom_image.width }}"
+                  height="{{ block.settings.custom_image.height }}"
+                >
+              {%- elsif bundle_product != blank and bundle_product.featured_media != blank -%}
+                <img
+                  srcset="
+                    {%- if bundle_product.featured_media.width >= 375 -%}{{ bundle_product.featured_media | image_url: width: 375 }} 375w,{%- endif -%}
+                    {%- if bundle_product.featured_media.width >= 550 -%}{{ bundle_product.featured_media | image_url: width: 550 }} 550w,{%- endif -%}
+                    {%- if bundle_product.featured_media.width >= 750 -%}{{ bundle_product.featured_media | image_url: width: 750 }} 750w,{%- endif -%}
+                    {%- if bundle_product.featured_media.width >= 1100 -%}{{ bundle_product.featured_media | image_url: width: 1100 }} 1100w,{%- endif -%}
+                    {{ bundle_product.featured_media | image_url }} {{ bundle_product.featured_media.width }}w
+                  "
+                  src="{{ bundle_product.featured_media | image_url: width: 750 }}"
+                  sizes="(min-width: 990px) calc((100vw - 100px) / 2), calc(100vw - 30px)"
+                  alt="{{ bundle_product.featured_media.alt | default: bundle_product.title | escape }}"
+                  loading="lazy"
+                  width="{{ bundle_product.featured_media.width }}"
+                  height="{{ bundle_product.featured_media.height }}"
+                >
+              {%- else -%}
+                {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+
+            <div class="bundle-pack__content">
+              <div class="bundle-pack__text-content">
+                <h2 class="bundle-pack__title inline-richtext">
+                  {%- if block.settings.pack_title != blank -%}
+                    {{ block.settings.pack_title }}
+                  {%- elsif bundle_product != blank -%}
+                    {{ bundle_product.title | escape }}
+                  {%- else -%}
+                    Bundle Pack
+                  {%- endif -%}
+                  {%- if block.settings.pack_title_line_2 != blank -%}
+                    <br>
+                    {{ block.settings.pack_title_line_2 }}
+                  {%- endif -%}
+                </h2>
+                
+                {%- if block.settings.pack_contents != blank -%}
+                  <div class="bundle-pack__contents">{{ block.settings.pack_contents }}</div>
+                {%- endif -%}
+              </div>
+
+              <div class="bundle-pack__footer">
+                {%- if bundle_product != blank -%}
+                  <div class="bundle-pack__price">
+                    {%- if bundle_product.compare_at_price > bundle_product.price -%}
+                      <span class="bundle-pack__price-compare">
+                        {{ bundle_product.compare_at_price | money }}
+                      </span>
+                    {%- endif -%}
+                    <span class="bundle-pack__price-current">
+                      {{ bundle_product.price | money }}
+                    </span>
+                  </div>
+
+                  {%- assign product_form_id = 'bundle-pack-form-' | append: section.id | append: '-' | append: block.id -%}
+                  <product-form data-section-id="{{ section.id }}">
+                    {%- form 'product',
+                      bundle_product,
+                      id: product_form_id,
+                      class: 'form',
+                      novalidate: 'novalidate',
+                      data-type: 'add-to-cart-form'
+                    -%}
+                      <input
+                        type="hidden"
+                        name="id"
+                        value="{{ bundle_product.selected_or_first_available_variant.id }}"
+                        class="product-variant-id"
+                        {% if bundle_product.selected_or_first_available_variant.available == false %}
+                          disabled
+                        {% endif %}
+                      >
+                      <button
+                        id="{{ product_form_id }}-submit"
+                        type="submit"
+                        name="add"
+                        class="bundle-pack__add-btn"
+                        aria-label="{{ 'products.product.add_to_cart' | t }} - {{ bundle_pack_title_full_plain | escape }}"
+                        {% if bundle_product.selected_or_first_available_variant.available == false %}
+                          disabled
+                        {% endif %}
+                      >
+                        <span>
+                          {%- if bundle_product.selected_or_first_available_variant.available -%}
+                            {{ 'products.product.add_to_cart' | t }}
+                          {%- else -%}
+                            {{ 'products.product.sold_out' | t }}
+                          {%- endif -%}
+                        </span>
+                        {%- render 'loading-spinner' -%}
+                      </button>
+                    {%- endform -%}
+                  </product-form>
+                {%- else -%}
+                  <button class="bundle-pack__add-btn" disabled>
+                    {{ 'products.product.add_to_cart' | t }}
+                  </button>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+
+      {%- if section.blocks.size == 0 -%}
+        {%- for i in (1..2) -%}
+          <li class="bundle-pack__item">
+            <div class="bundle-pack__placeholder">
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const sectionId = '{{ section.id }}';
+    const section = document.getElementById('shopify-section-' + sectionId);
+    if (!section) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    if (prefersReducedMotion) {
+      section.querySelectorAll('.lazy-load, .lazy-load-card').forEach(el => {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+
+    const heading = section.querySelector('[data-bundle-packs-heading-animate]');
+    if (heading) {
+      const ariaLabel = {{ section.settings.heading | strip_html | json }};
+      heading.setAttribute('aria-label', ariaLabel);
+      const temp = document.createElement('div');
+      temp.innerHTML = heading.innerHTML;
+      const plainText = temp.textContent || '';
+      const wrap = document.createElement('span');
+      wrap.className = 'bundle-packs__heading-chars';
+      wrap.setAttribute('aria-hidden', 'true');
+      let charIndex = 0;
+      plainText.split(/(\s+)/).filter(Boolean).forEach((segment) => {
+        if (/^\s+$/.test(segment)) {
+          Array.from(segment).forEach((char) => {
+            const charEl = document.createElement('h2');
+            charEl.className = 'bundle-packs__heading-char';
+            charEl.setAttribute('aria-hidden', 'true');
+            charEl.style.setProperty('--char-index', String(charIndex++));
+            charEl.textContent = char === ' ' ? '\u00A0' : char;
+            wrap.appendChild(charEl);
+          });
+        } else {
+          const wordWrap = document.createElement('span');
+          wordWrap.className = 'bundle-packs__heading-word';
+          Array.from(segment).forEach((char) => {
+            const charEl = document.createElement('h2');
+            charEl.className = 'bundle-packs__heading-char';
+            charEl.setAttribute('aria-hidden', 'true');
+            charEl.style.setProperty('--char-index', String(charIndex++));
+            charEl.textContent = char;
+            wordWrap.appendChild(charEl);
+          });
+          wrap.appendChild(wordWrap);
+        }
+      });
+      heading.textContent = '';
+      heading.appendChild(wrap);
+      heading.classList.add('bundle-packs__heading--animate');
+    }
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -50px 0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const header = section.querySelector('[data-lazy-load]');
+    if (header) {
+      observer.observe(header);
+    }
+
+    const cards = section.querySelectorAll('[data-lazy-load-card]');
+    cards.forEach(card => {
+      observer.observe(card);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bundle Packs",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Two-in-one packs",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Small"
+        },
+        {
+          "value": "h1",
+          "label": "Medium"
+        },
+        {
+          "value": "h0",
+          "label": "Large"
+        },
+        {
+          "value": "hxl",
+          "label": "Extra large"
+        }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "default": "Already sorted for you.",
+      "label": "Subheading"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "range",
+      "id": "card_corner_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card corner radius",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#D4FF00"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bundle",
+      "name": "Bundle Pack",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Bundle product"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom image",
+          "info": "Overrides product image when set"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "pack_title",
+          "label": "Pack title",
+          "default": "Balance Pack",
+          "info": "Overrides product title when set. For a two-line title, use the optional second line field below, or press Shift+Enter here for a soft line break."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "pack_title_line_2",
+          "label": "Pack title — line 2 (optional)",
+          "info": "Second line under the pack title. Leave blank for a single line."
+        },
+        {
+          "type": "richtext",
+          "id": "pack_contents",
+          "label": "Pack contents",
+          "default": "<p>Steady State X 3<br>Easy Going X 3</p>",
+          "info": "List what's included in the bundle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Packs",
+      "blocks": [
+        {
+          "type": "bundle",
+          "settings": {
+            "pack_title": "Balance Pack",
+            "pack_contents": "<p>Steady State X 3<br>Easy Going X 3</p>"
+          }
+        },
+        {
+          "type": "bundle",
+          "settings": {
+            "pack_title": "Momentum Pack",
+            "pack_contents": "<p>Bounce Back X 3<br>Brighter Mood X 3</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+.list-menu--right {
+  right: 0;
+}
+
+.list-menu--disclosure {
+  position: absolute;
+  min-width: 100%;
+  width: 20rem;
+  border: 1px solid rgba(var(--color-foreground), 0.2);
+}
+
+.list-menu--disclosure:focus {
+  outline: none;
+}
+
+.list-menu__item--active {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.list-menu__item--active:hover {
+  text-decoration-thickness: 0.2rem;
+}
+
+.list-menu--disclosure.localization-selector {
+  max-height: 18rem;
+  overflow: auto;
+  width: 10rem;
+  padding: 0.5rem;
+}
+
+/* Dropdown header menus: span full header section width (same containing block as mega-menu) */
+@media screen and (min-width: 990px) {
+  header-menu > details:not(.mega-menu) {
+    position: static;
+  }
+
+  header-menu > details:not(.mega-menu) > .header__submenu.list-menu--disclosure {
+    left: 0;
+    right: 0;
+    top: 100%;
+    width: auto;
+    min-width: 0;
+    border-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    padding: 1rem 5rem;
+  }
+}

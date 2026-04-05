@@ -1,0 +1,93 @@
+{% comment %}
+  Renders a standard dropdown style menu for the header.
+
+  Usage:
+  {% render 'header-dropdown-menu' %}
+{% endcomment %}
+
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    {%- for link in section.settings.menu.links -%}
+      <li>
+        {%- if link.links != blank -%}
+          {%- liquid
+            assign submenu_uses_media = false
+            assign submenu_has_featured = false
+            for media_block in section.blocks
+              if media_block.type == 'menu_dropdown_item' and media_block.settings.image != blank and media_block.settings.parent_menu_handle != blank
+                assign raw_parent_h = media_block.settings.parent_menu_handle | strip
+                assign norm_parent_h = raw_parent_h | handleize
+                if raw_parent_h == link.handle or norm_parent_h == link.handle
+                  assign submenu_uses_media = true
+                  if media_block.settings.featured_layout
+                    assign submenu_has_featured = true
+                  endif
+                endif
+              endif
+            endfor
+          -%}
+          <header-menu>
+            <details id="Details-HeaderMenu-{{ forloop.index }}">
+              <summary
+                id="HeaderMenu-{{ link.handle }}"
+                class="header__menu-item list-menu__item link focus-inset"
+              >
+                <p
+                  {%- if link.child_active %}
+                    class="header__active-menu-item"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </p>
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </summary>
+              <ul
+                id="HeaderMenu-MenuList-{{ forloop.index }}"
+                class="header__submenu list-menu list-menu--disclosure color-{{ section.settings.menu_color_scheme }} gradient caption-large motion-reduce global-settings-popup{% if submenu_uses_media %} header__submenu--with-media{% if submenu_has_featured %} header__submenu--with-featured{% endif %}{% endif %}"
+                role="list"
+                tabindex="-1"
+              >
+                {%- comment -%}
+                  Non-featured links first, then featured — so CSS Grid places 4 + 3 in cols 1–4 and the featured tile in column 5.
+                {%- endcomment -%}
+                {%- for childlink in link.links -%}
+                  {%- render 'header-dropdown-menu-child',
+                    parent_link: link,
+                    childlink: childlink,
+                    submenu_uses_media: submenu_uses_media,
+                    featured_only: false
+                  -%}
+                {%- endfor -%}
+                {%- for childlink in link.links -%}
+                  {%- render 'header-dropdown-menu-child',
+                    parent_link: link,
+                    childlink: childlink,
+                    submenu_uses_media: submenu_uses_media,
+                    featured_only: true
+                  -%}
+                {%- endfor -%}
+              </ul>
+            </details>
+          </header-menu>
+        {%- else -%}
+          <a
+            id="HeaderMenu-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            <p
+              {%- if link.current %}
+                class="header__active-menu-item"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </p>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

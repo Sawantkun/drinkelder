@@ -1,0 +1,454 @@
+{{ 'section-parallax-sticky.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'parallax-sticky.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign section_height_vh = section.settings.section_height_vh | default: 175
+  assign panel_min_vh = section.settings.panel_min_vh | default: 100
+-%}
+
+{%- style -%}
+  #ParallaxSticky-{{ section.id }} {
+    --parallax-sticky-bg: {{ section.settings.background_color }};
+    --parallax-sticky-panel-min: {{ panel_min_vh }}vh;
+    --parallax-text-align: {{ section.settings.text_alignment }};
+    --content-z-index: {{ section.settings.content_z_index }};
+    --page-width: {{ settings.page_width | divided_by: 10 }}rem;
+  }
+
+  #ParallaxSticky-{{ section.id }} .parallax-sticky__heading-line--primary {
+    color: {{ section.settings.heading_primary_color }};
+  }
+
+  #ParallaxSticky-{{ section.id }} .parallax-sticky__heading-line--secondary {
+    color: {{ section.settings.heading_secondary_color }};
+    font-family: var(--font-heading-family);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  #ParallaxSticky-{{ section.id }} .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #ParallaxSticky-{{ section.id }} .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  id="ParallaxSticky-{{ section.id }}"
+  class="parallax-sticky color-{{ section.settings.color_scheme }} gradient"
+  data-parallax-sticky-root
+  data-parallax-max="{{ section.settings.parallax_max_distance }}"
+  style="min-height: {{ section_height_vh }}vh;"
+>
+  <div class="parallax-sticky__sticky">
+    <div class="parallax-sticky__bg" aria-hidden="true"></div>
+
+    <div class="parallax-sticky__canvas">
+      <div class="parallax-sticky__layers">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'floating_image' -%}
+            {%- liquid
+              assign img = block.settings.image
+              assign anchor_x = block.settings.anchor_x
+              assign anchor_y = block.settings.anchor_y
+              assign w = block.settings.image_width_percent
+              assign w_m = block.settings.image_width_mobile_percent
+              assign speed = block.settings.parallax_speed
+              assign z = block.settings.z_index
+              assign rad = block.settings.border_radius
+              assign use_cover = block.settings.image_fit
+            -%}
+            <div
+              class="parallax-sticky__float-outer"
+              style="--anchor-x: {{ anchor_x }}%; --anchor-y: {{ anchor_y }}%; --float-w: {{ w }}%; --float-w-mobile: {{ w_m }}%; --float-z: {{ z }};{% if block.settings.drop_shadow %} --float-shadow: 0 12px 40px rgba(0,0,0,0.18);{% endif %} --float-radius: {{ rad }}px;"
+              {{ block.shopify_attributes }}
+            >
+              <div
+                class="parallax-sticky__float-inner{% if use_cover %} parallax-sticky__float-inner--cover{% endif %}"
+                data-parallax-float
+                data-parallax-speed="{{ speed }}"
+                {% if use_cover and img != blank %}
+                  style="--float-aspect: {{ img.aspect_ratio }};"
+                {% elsif use_cover %}
+                  style="--float-aspect: 3 / 4;"
+                {% endif %}
+              >
+                {%- if img != blank -%}
+                  {%- liquid
+                    assign alt = img.alt | default: shop.name | escape
+                    assign loading = 'lazy'
+                    if section.index == 1 and forloop.first
+                      assign loading = 'eager'
+                    endif
+                  -%}
+                  {{
+                    img
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: loading,
+                      sizes: '(min-width: 750px) 28vw, 40vw',
+                      widths: '200, 300, 400, 500, 600, 800, 1000, 1200',
+                      alt: alt,
+                      class: 'parallax-sticky__img'
+                  }}
+                {%- else -%}
+                  <div class="parallax-sticky__placeholder" style="aspect-ratio: 3/4;background:rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;">
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="parallax-sticky__content section-{{ section.id }}-padding">
+        {%- liquid
+          assign h_a11y_primary = section.settings.heading_primary | strip_html | strip
+          assign h_a11y_secondary = section.settings.heading_secondary | strip_html | strip
+        -%}
+        {%- if h_a11y_primary != blank or h_a11y_secondary != blank -%}
+          <h2 class="visually-hidden">
+            {%- if h_a11y_primary != blank -%}{{ h_a11y_primary | escape }}{%- endif -%}
+            {%- if h_a11y_primary != blank and h_a11y_secondary != blank %} {% endif %}
+            {%- if h_a11y_secondary != blank -%}{{ h_a11y_secondary | escape }}{%- endif -%}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.heading_primary != blank -%}
+          <div class="parallax-sticky__heading h1 parallax-sticky__heading-line parallax-sticky__heading-line--primary" aria-hidden="true">
+            {{ section.settings.heading_primary }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.heading_secondary != blank -%}
+          <div class="parallax-sticky__heading h1 parallax-sticky__heading-line parallax-sticky__heading-line--secondary" aria-hidden="true">
+            {{ section.settings.heading_secondary }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="parallax-sticky__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.link_label != blank -%}
+          <a
+            href="{{ section.settings.link_url | default: '#' }}"
+            class="parallax-sticky__link link"
+          >
+            {{ section.settings.link_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Parallax sticky",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background & scroll"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#B6FF79"
+    },
+    {
+      "type": "range",
+      "id": "section_height_vh",
+      "min": 110,
+      "max": 280,
+      "step": 5,
+      "unit": "vh",
+      "label": "Total section height",
+      "info": "Taller = more scroll while the sticky panel stays in view. Use with parallax distance for the effect.",
+      "default": 175
+    },
+    {
+      "type": "range",
+      "id": "panel_min_vh",
+      "min": 70,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Sticky panel minimum height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "parallax_max_distance",
+      "min": 40,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "label": "Parallax intensity",
+      "info": "Scales how much images move per pixel scrolled (160 = baseline). Uses scroll-linked motion like fixed-speed parallax, not a fixed end distance.",
+      "default": 160
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_primary",
+      "label": "Heading line 1",
+      "default": "Refreshing first. Functional always."
+    },
+    {
+      "type": "color",
+      "id": "heading_primary_color",
+      "label": "Heading line 1 color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_secondary",
+      "label": "Heading line 2",
+      "default": "that fit how you actually live."
+    },
+    {
+      "type": "color",
+      "id": "heading_secondary_color",
+      "label": "Heading line 2 color",
+      "default": "#121212"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "READ MORE"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_z_index",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "label": "Text layer order",
+      "info": "Higher than a floating image’s stacking order to keep copy on top; lower to tuck text behind an image.",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.colors.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "floating_image",
+      "name": "Floating image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "image_fit",
+          "label": "Crop to fill (cover)",
+          "default": true,
+          "info": "Off keeps the image’s natural proportions."
+        },
+        {
+          "type": "header",
+          "content": "Position"
+        },
+        {
+          "type": "range",
+          "id": "anchor_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Horizontal anchor",
+          "info": "0% = left edge, 50% = center, 100% = right.",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "anchor_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Vertical anchor",
+          "info": "0% = top, 100% = bottom of the sticky panel.",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "image_width_percent",
+          "min": 12,
+          "max": 70,
+          "step": 1,
+          "unit": "%",
+          "label": "Width (desktop)",
+          "default": 32
+        },
+        {
+          "type": "range",
+          "id": "image_width_mobile_percent",
+          "min": 20,
+          "max": 90,
+          "step": 1,
+          "unit": "%",
+          "label": "Width (mobile)",
+          "default": 44
+        },
+        {
+          "type": "range",
+          "id": "parallax_speed",
+          "min": 0.2,
+          "max": 1.2,
+          "step": 0.1,
+          "label": "Parallax speed",
+          "info": "Scroll multiplier (0.4–0.9 typical): how many pixels the image shifts per pixel of section scroll.",
+          "default": 0.6
+        },
+        {
+          "type": "range",
+          "id": "z_index",
+          "min": 1,
+          "max": 15,
+          "step": 1,
+          "label": "Stacking order",
+          "default": 2,
+          "info": "Higher draws on top of lower layers (e.g. put text above images with content z-index in mind)."
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "Corner radius",
+          "default": 0
+        },
+        {
+          "type": "checkbox",
+          "id": "drop_shadow",
+          "label": "Drop shadow",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Parallax sticky",
+      "blocks": [
+        {
+          "type": "floating_image",
+          "settings": {
+            "anchor_x": 12,
+            "anchor_y": 55,
+            "image_width_percent": 22,
+            "image_width_mobile_percent": 36,
+            "parallax_speed": 0.6,
+            "z_index": 2
+          }
+        },
+        {
+          "type": "floating_image",
+          "settings": {
+            "anchor_x": 50,
+            "anchor_y": 42,
+            "image_width_percent": 38,
+            "image_width_mobile_percent": 52,
+            "parallax_speed": 0.4,
+            "z_index": 3
+          }
+        },
+        {
+          "type": "floating_image",
+          "settings": {
+            "anchor_x": 82,
+            "anchor_y": 48,
+            "image_width_percent": 24,
+            "image_width_mobile_percent": 40,
+            "parallax_speed": 0.7,
+            "z_index": 2
+          }
+        },
+        {
+          "type": "floating_image",
+          "settings": {
+            "anchor_x": 72,
+            "anchor_y": 92,
+            "image_width_percent": 28,
+            "image_width_mobile_percent": 48,
+            "parallax_speed": 0.9,
+            "z_index": 1
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

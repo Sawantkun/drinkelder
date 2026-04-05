@@ -1,0 +1,593 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "whatsapp_9z7TK9": {
+      "type": "whatsapp",
+      "name": "WhatsApp Announcement",
+      "settings": {
+        "announcement_text": "WhatsApp orders available in Mumbai. Quick delivery!",
+        "link_text": "Order here.",
+        "phone_number": "49i395",
+        "background_color": "#f5f3ec",
+        "text_color": "#475569",
+        "link_color": "#121212",
+        "icon_color": "#a1ff61",
+        "text_size": 13,
+        "icon_size": 16,
+        "padding_top": 10,
+        "padding_bottom": 10
+      }
+    },
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sparkling drinks,",
+            "heading_line_2": "made for real moments.",
+            "heading_size": "hxl"
+          }
+        },
+        "text_GJGLUU": {
+          "type": "text",
+          "settings": {
+            "text": "<em>Flavour-forward, thoughtfully infused.</em>",
+            "text_style": "subtitle"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Explore The Range",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text_GJGLUU",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Banner_2_in_1_-_Image_1.png",
+        "image_mobile": "shopify://shop_images/Banner_2_in_1_-_Image_1_9661f28f-30e8-4991-8f2e-02bfdaa45e63.png",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "text_scrolling_ncVfLj": {
+      "type": "text-scrolling",
+      "blocks": {
+        "logo_text_BrkDzk": {
+          "type": "logo_text",
+          "settings": {
+            "custom_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"20\" viewbox=\"0 0 24 20\" fill=\"none\">\n  <g clip-path=\"url(#clip0_1367_3009)\">\n    <path d=\"M8.27492 13.096C8.20823 12.9325 8.14006 12.7675 8.07337 12.6025C7.8259 11.9382 7.61988 11.2739 7.46133 10.6023C7.40798 10.3789 7.36054 10.154 7.31906 9.9292C6.98264 8.0253 7.04933 5.97687 7.85108 4.1708C7.93705 3.99123 8.02891 3.81747 8.12821 3.6481C8.42461 3.14002 8.78031 2.67865 9.19079 2.27276C9.68579 1.78218 10.0578 1.19087 10.3616 0.567433C10.4624 0.36157 10.6343 0.187825 10.8625 0.0870823C11.0907 -0.0136601 11.3367 -0.0238803 11.5605 0.0403613C11.7295 0.0885427 11.8984 0.132344 12.0703 0.170304C12.2407 0.208265 12.4127 0.240386 12.5861 0.265207C12.8202 0.253527 13.0559 0.250606 13.293 0.254987C13.5301 0.259367 13.7687 0.271047 14.0088 0.288567C16.1547 0.34405 18.0991 1.43324 19.5514 2.99839C19.664 3.10352 19.7752 3.21156 19.8834 3.3196C20.4287 3.8642 20.9341 4.4453 21.398 5.04537C21.5017 5.2162 21.604 5.387 21.7033 5.5593C22.0041 6.07617 22.2916 6.59883 22.5925 7.10403C22.6888 7.2909 22.7807 7.4778 22.8666 7.6676C22.9956 7.9523 23.1097 8.24283 23.206 8.54217C23.2549 8.69107 23.2979 8.84293 23.3379 8.99623C23.8433 11.5454 22.9259 14.1224 22.1671 16.5826C22.0619 16.7826 21.9552 16.9739 21.8455 17.1622C21.7373 17.3506 21.6277 17.536 21.518 17.7185C21.395 17.847 21.2779 17.9769 21.1683 18.1127C20.8407 18.5157 20.574 18.9639 20.3457 19.4326C20.245 19.6384 20.0731 19.8122 19.8449 19.9129C19.6166 20.0137 19.3706 20.0239 19.1468 19.9596C18.8104 19.8633 18.4681 19.7844 18.1213 19.7333C17.9479 19.7085 17.7745 19.691 17.5996 19.6808C17.158 19.729 16.7163 19.745 16.2821 19.726C16.0643 19.7173 15.8494 19.6998 15.636 19.672C14.7779 19.5289 13.9939 19.2063 13.2707 18.7843C13.0899 18.6792 12.9136 18.5668 12.7387 18.45C12.5742 18.339 12.4112 18.2251 12.2556 18.1069C11.2241 17.2235 10.16 16.3256 9.36568 15.2116C9.25156 15.0525 9.14339 14.8889 9.04259 14.7196C8.74471 14.3925 8.681 13.9706 8.52093 13.6318C8.44091 13.4552 8.35941 13.2756 8.27641 13.0931L8.27492 13.096Z\" fill=\"#F4EB39\"></path>\n    <path d=\"M10.6718 2.3401C10.4599 3.86146 10.1176 5.07622 10.2421 5.57409C10.3666 6.07196 10.0835 6.67786 10.0717 7.24875C10.0598 7.82109 10.3414 9.42859 10.6348 10.4652C10.9282 11.5018 11.3269 11.8537 11.4603 11.9326C11.5937 12.0114 11.6929 11.5938 11.8856 11.0259C12.0782 10.4579 13.2638 9.75709 13.2683 7.46776C13.2727 5.17842 13.1942 4.60462 12.591 3.29496C11.9879 1.98531 11.2024 0.786621 11.2024 0.786621L10.82 1.84661L10.6748 2.3401H10.6718Z\" fill=\"#016937\"></path>\n    <path d=\"M9.22656 1.55747C7.47484 2.65104 5.92914 3.35186 5.52157 3.90376C5.11403 4.4571 4.24705 4.69216 3.64686 5.17106C3.04665 5.64996 1.62987 7.31293 0.81181 8.49556C-0.00328633 9.67966 -0.0240342 10.3805 0.00856965 10.582C0.0411733 10.7834 0.556907 10.5236 1.30828 10.2286C2.05965 9.9337 3.80098 10.5192 6.16476 8.55836C8.52855 6.59606 9.24286 6.10256 9.88752 4.29796C10.6804 2.07579 11.4243 1.17932 11.208 0.780734C10.9916 0.382144 9.85936 1.28007 9.85936 1.28007L9.22656 1.55747Z\" fill=\"#016937\"></path>\n  </g>\n  <defs>\n    <clippath id=\"clip0_1367_3009\">\n      <rect width=\"23.6842\" height=\"20\" fill=\"white\"></rect>\n    </clippath>\n  </defs>\n</svg>",
+            "text": "Natural Flavours & Juice",
+            "link": ""
+          }
+        },
+        "logo_text_reYYpe": {
+          "type": "logo_text",
+          "settings": {
+            "custom_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"20\" viewbox=\"0 0 24 20\" fill=\"none\">\n  <g clip-path=\"url(#clip0_1367_3009)\">\n    <path d=\"M8.27492 13.096C8.20823 12.9325 8.14006 12.7675 8.07337 12.6025C7.8259 11.9382 7.61988 11.2739 7.46133 10.6023C7.40798 10.3789 7.36054 10.154 7.31906 9.9292C6.98264 8.0253 7.04933 5.97687 7.85108 4.1708C7.93705 3.99123 8.02891 3.81747 8.12821 3.6481C8.42461 3.14002 8.78031 2.67865 9.19079 2.27276C9.68579 1.78218 10.0578 1.19087 10.3616 0.567433C10.4624 0.36157 10.6343 0.187825 10.8625 0.0870823C11.0907 -0.0136601 11.3367 -0.0238803 11.5605 0.0403613C11.7295 0.0885427 11.8984 0.132344 12.0703 0.170304C12.2407 0.208265 12.4127 0.240386 12.5861 0.265207C12.8202 0.253527 13.0559 0.250606 13.293 0.254987C13.5301 0.259367 13.7687 0.271047 14.0088 0.288567C16.1547 0.34405 18.0991 1.43324 19.5514 2.99839C19.664 3.10352 19.7752 3.21156 19.8834 3.3196C20.4287 3.8642 20.9341 4.4453 21.398 5.04537C21.5017 5.2162 21.604 5.387 21.7033 5.5593C22.0041 6.07617 22.2916 6.59883 22.5925 7.10403C22.6888 7.2909 22.7807 7.4778 22.8666 7.6676C22.9956 7.9523 23.1097 8.24283 23.206 8.54217C23.2549 8.69107 23.2979 8.84293 23.3379 8.99623C23.8433 11.5454 22.9259 14.1224 22.1671 16.5826C22.0619 16.7826 21.9552 16.9739 21.8455 17.1622C21.7373 17.3506 21.6277 17.536 21.518 17.7185C21.395 17.847 21.2779 17.9769 21.1683 18.1127C20.8407 18.5157 20.574 18.9639 20.3457 19.4326C20.245 19.6384 20.0731 19.8122 19.8449 19.9129C19.6166 20.0137 19.3706 20.0239 19.1468 19.9596C18.8104 19.8633 18.4681 19.7844 18.1213 19.7333C17.9479 19.7085 17.7745 19.691 17.5996 19.6808C17.158 19.729 16.7163 19.745 16.2821 19.726C16.0643 19.7173 15.8494 19.6998 15.636 19.672C14.7779 19.5289 13.9939 19.2063 13.2707 18.7843C13.0899 18.6792 12.9136 18.5668 12.7387 18.45C12.5742 18.339 12.4112 18.2251 12.2556 18.1069C11.2241 17.2235 10.16 16.3256 9.36568 15.2116C9.25156 15.0525 9.14339 14.8889 9.04259 14.7196C8.74471 14.3925 8.681 13.9706 8.52093 13.6318C8.44091 13.4552 8.35941 13.2756 8.27641 13.0931L8.27492 13.096Z\" fill=\"#F4EB39\"></path>\n    <path d=\"M10.6718 2.3401C10.4599 3.86146 10.1176 5.07622 10.2421 5.57409C10.3666 6.07196 10.0835 6.67786 10.0717 7.24875C10.0598 7.82109 10.3414 9.42859 10.6348 10.4652C10.9282 11.5018 11.3269 11.8537 11.4603 11.9326C11.5937 12.0114 11.6929 11.5938 11.8856 11.0259C12.0782 10.4579 13.2638 9.75709 13.2683 7.46776C13.2727 5.17842 13.1942 4.60462 12.591 3.29496C11.9879 1.98531 11.2024 0.786621 11.2024 0.786621L10.82 1.84661L10.6748 2.3401H10.6718Z\" fill=\"#016937\"></path>\n    <path d=\"M9.22656 1.55747C7.47484 2.65104 5.92914 3.35186 5.52157 3.90376C5.11403 4.4571 4.24705 4.69216 3.64686 5.17106C3.04665 5.64996 1.62987 7.31293 0.81181 8.49556C-0.00328633 9.67966 -0.0240342 10.3805 0.00856965 10.582C0.0411733 10.7834 0.556907 10.5236 1.30828 10.2286C2.05965 9.9337 3.80098 10.5192 6.16476 8.55836C8.52855 6.59606 9.24286 6.10256 9.88752 4.29796C10.6804 2.07579 11.4243 1.17932 11.208 0.780734C10.9916 0.382144 9.85936 1.28007 9.85936 1.28007L9.22656 1.55747Z\" fill=\"#016937\"></path>\n  </g>\n  <defs>\n    <clippath id=\"clip0_1367_3009\">\n      <rect width=\"23.6842\" height=\"20\" fill=\"white\"></rect>\n    </clippath>\n  </defs>\n</svg>",
+            "text": "Natural Flavours & Juice",
+            "link": ""
+          }
+        },
+        "logo_text_cnePiw": {
+          "type": "logo_text",
+          "settings": {
+            "custom_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"20\" viewbox=\"0 0 24 20\" fill=\"none\">\n  <g clip-path=\"url(#clip0_1367_3009)\">\n    <path d=\"M8.27492 13.096C8.20823 12.9325 8.14006 12.7675 8.07337 12.6025C7.8259 11.9382 7.61988 11.2739 7.46133 10.6023C7.40798 10.3789 7.36054 10.154 7.31906 9.9292C6.98264 8.0253 7.04933 5.97687 7.85108 4.1708C7.93705 3.99123 8.02891 3.81747 8.12821 3.6481C8.42461 3.14002 8.78031 2.67865 9.19079 2.27276C9.68579 1.78218 10.0578 1.19087 10.3616 0.567433C10.4624 0.36157 10.6343 0.187825 10.8625 0.0870823C11.0907 -0.0136601 11.3367 -0.0238803 11.5605 0.0403613C11.7295 0.0885427 11.8984 0.132344 12.0703 0.170304C12.2407 0.208265 12.4127 0.240386 12.5861 0.265207C12.8202 0.253527 13.0559 0.250606 13.293 0.254987C13.5301 0.259367 13.7687 0.271047 14.0088 0.288567C16.1547 0.34405 18.0991 1.43324 19.5514 2.99839C19.664 3.10352 19.7752 3.21156 19.8834 3.3196C20.4287 3.8642 20.9341 4.4453 21.398 5.04537C21.5017 5.2162 21.604 5.387 21.7033 5.5593C22.0041 6.07617 22.2916 6.59883 22.5925 7.10403C22.6888 7.2909 22.7807 7.4778 22.8666 7.6676C22.9956 7.9523 23.1097 8.24283 23.206 8.54217C23.2549 8.69107 23.2979 8.84293 23.3379 8.99623C23.8433 11.5454 22.9259 14.1224 22.1671 16.5826C22.0619 16.7826 21.9552 16.9739 21.8455 17.1622C21.7373 17.3506 21.6277 17.536 21.518 17.7185C21.395 17.847 21.2779 17.9769 21.1683 18.1127C20.8407 18.5157 20.574 18.9639 20.3457 19.4326C20.245 19.6384 20.0731 19.8122 19.8449 19.9129C19.6166 20.0137 19.3706 20.0239 19.1468 19.9596C18.8104 19.8633 18.4681 19.7844 18.1213 19.7333C17.9479 19.7085 17.7745 19.691 17.5996 19.6808C17.158 19.729 16.7163 19.745 16.2821 19.726C16.0643 19.7173 15.8494 19.6998 15.636 19.672C14.7779 19.5289 13.9939 19.2063 13.2707 18.7843C13.0899 18.6792 12.9136 18.5668 12.7387 18.45C12.5742 18.339 12.4112 18.2251 12.2556 18.1069C11.2241 17.2235 10.16 16.3256 9.36568 15.2116C9.25156 15.0525 9.14339 14.8889 9.04259 14.7196C8.74471 14.3925 8.681 13.9706 8.52093 13.6318C8.44091 13.4552 8.35941 13.2756 8.27641 13.0931L8.27492 13.096Z\" fill=\"#F4EB39\"></path>\n    <path d=\"M10.6718 2.3401C10.4599 3.86146 10.1176 5.07622 10.2421 5.57409C10.3666 6.07196 10.0835 6.67786 10.0717 7.24875C10.0598 7.82109 10.3414 9.42859 10.6348 10.4652C10.9282 11.5018 11.3269 11.8537 11.4603 11.9326C11.5937 12.0114 11.6929 11.5938 11.8856 11.0259C12.0782 10.4579 13.2638 9.75709 13.2683 7.46776C13.2727 5.17842 13.1942 4.60462 12.591 3.29496C11.9879 1.98531 11.2024 0.786621 11.2024 0.786621L10.82 1.84661L10.6748 2.3401H10.6718Z\" fill=\"#016937\"></path>\n    <path d=\"M9.22656 1.55747C7.47484 2.65104 5.92914 3.35186 5.52157 3.90376C5.11403 4.4571 4.24705 4.69216 3.64686 5.17106C3.04665 5.64996 1.62987 7.31293 0.81181 8.49556C-0.00328633 9.67966 -0.0240342 10.3805 0.00856965 10.582C0.0411733 10.7834 0.556907 10.5236 1.30828 10.2286C2.05965 9.9337 3.80098 10.5192 6.16476 8.55836C8.52855 6.59606 9.24286 6.10256 9.88752 4.29796C10.6804 2.07579 11.4243 1.17932 11.208 0.780734C10.9916 0.382144 9.85936 1.28007 9.85936 1.28007L9.22656 1.55747Z\" fill=\"#016937\"></path>\n  </g>\n  <defs>\n    <clippath id=\"clip0_1367_3009\">\n      <rect width=\"23.6842\" height=\"20\" fill=\"white\"></rect>\n    </clippath>\n  </defs>\n</svg>",
+            "text": "Natural Flavours & Juice",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_text_BrkDzk",
+        "logo_text_reYYpe",
+        "logo_text_cnePiw"
+      ],
+      "name": "Logo Text Scroll",
+      "settings": {
+        "heading": "",
+        "heading_size": 36,
+        "subheading": "",
+        "subheading_size": 14,
+        "header_alignment": "center",
+        "header_spacing": 24,
+        "container": "w-full",
+        "direction": "left",
+        "speed": 30,
+        "item_gap": 60,
+        "item_gap_mobile": 30,
+        "logo_height": 24,
+        "logo_max_width": 60,
+        "logo_text_gap": 12,
+        "text_size": 24,
+        "text_weight": "600",
+        "show_separator": false,
+        "separator_text": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 16,
+        "custom_class": ""
+      }
+    },
+    "manual_product_Lwcd79": {
+      "type": "manual-product",
+      "blocks": {
+        "card_7TRFHn": {
+          "type": "card",
+          "settings": {
+            "product": "peach-hibiscus",
+            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
+            "card_title": "BRIGHTER MOOD",
+            "flavor": "Citrus Elderflower",
+            "description": "For light, upbeat moments"
+          }
+        },
+        "card_fLhQP3": {
+          "type": "card",
+          "settings": {
+            "product": "peach-hibiscus",
+            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
+            "card_title": "STEADY STATE",
+            "flavor": "PEACH HIBISCUS",
+            "description": "For moments of clarity & focus"
+          }
+        },
+        "card_eLrghT": {
+          "type": "card",
+          "settings": {
+            "product": "peach-hibiscus",
+            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
+            "card_title": "BOUNCE BACK",
+            "flavor": "LIME WATERMELON",
+            "description": "To recharge & rebound"
+          }
+        },
+        "card_HpTbDy": {
+          "type": "card",
+          "settings": {
+            "product": "peach-hibiscus",
+            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
+            "card_title": "EASY GOING",
+            "flavor": "BLUEBERRY BLUEPEA",
+            "description": "for light, upbeat moments"
+          }
+        }
+      },
+      "block_order": [
+        "card_7TRFHn",
+        "card_fLhQP3",
+        "card_eLrghT",
+        "card_HpTbDy"
+      ],
+      "name": "Manual product showcase",
+      "settings": {
+        "heading": "Four flavours. Four states.",
+        "heading_size": "h1",
+        "subheading": "There's an Elder for every kind of moment.",
+        "card_cta_label": "Shop now",
+        "color_scheme": "",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 52,
+        "padding_bottom": 40
+      }
+    },
+    "parallax_sticky_6bb8ke": {
+      "type": "parallax-sticky",
+      "blocks": {
+        "floating_image_wWUXQq": {
+          "type": "floating_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_1618871646.png",
+            "image_fit": false,
+            "anchor_x": 79,
+            "anchor_y": 0,
+            "image_width_percent": 32,
+            "image_width_mobile_percent": 44,
+            "parallax_speed": 1,
+            "z_index": 2,
+            "border_radius": 0,
+            "drop_shadow": false
+          }
+        },
+        "floating_image_wTin6E": {
+          "type": "floating_image",
+          "settings": {
+            "image": "shopify://shop_images/Banner_2_in_1_-_Image_1_9661f28f-30e8-4991-8f2e-02bfdaa45e63.png",
+            "image_fit": true,
+            "anchor_x": 13,
+            "anchor_y": 0,
+            "image_width_percent": 32,
+            "image_width_mobile_percent": 44,
+            "parallax_speed": 1,
+            "z_index": 2,
+            "border_radius": 0,
+            "drop_shadow": false
+          }
+        },
+        "floating_image_KU4NAf": {
+          "type": "floating_image",
+          "settings": {
+            "image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4.png_1.png",
+            "image_fit": true,
+            "anchor_x": 21,
+            "anchor_y": 100,
+            "image_width_percent": 32,
+            "image_width_mobile_percent": 44,
+            "parallax_speed": 0.6,
+            "z_index": 2,
+            "border_radius": 0,
+            "drop_shadow": false
+          }
+        }
+      },
+      "block_order": [
+        "floating_image_wWUXQq",
+        "floating_image_wTin6E",
+        "floating_image_KU4NAf"
+      ],
+      "name": "Sticky parallax image",
+      "settings": {
+        "background_color": "#f3f3f3",
+        "section_height_vh": 135,
+        "panel_min_vh": 100,
+        "parallax_max_distance": 180,
+        "heading_primary": "Refreshing first. Functional always.",
+        "heading_primary_color": "#ffffff",
+        "heading_secondary": "that fit how you actually live.",
+        "heading_secondary_color": "#121212",
+        "text": "",
+        "link_label": "READ MORE",
+        "link_url": "",
+        "text_alignment": "center",
+        "content_z_index": 8,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "dual_banner_W7nVEL": {
+      "type": "dual-banner",
+      "blocks": {
+        "bundle_yff3bA": {
+          "type": "bundle",
+          "settings": {
+            "product": "discovery-pack",
+            "custom_image": "shopify://shop_images/Pack_SKUs.png",
+            "pack_title": "Balance",
+            "pack_title_line_2": "Pack",
+            "pack_contents": "<p>Steady State X 3<br/>Easy Going X 3</p>"
+          }
+        },
+        "bundle_CKPPPm": {
+          "type": "bundle",
+          "settings": {
+            "product": "discovery-pack",
+            "custom_image": "shopify://shop_images/Pack_SKUs.png",
+            "pack_title": "Momentum",
+            "pack_title_line_2": "Pack",
+            "pack_contents": "<p>Bounce Back X 3<br/>Brighter Mood X 3</p>"
+          }
+        }
+      },
+      "block_order": [
+        "bundle_yff3bA",
+        "bundle_CKPPPm"
+      ],
+      "name": "Bundle Packs",
+      "settings": {
+        "heading": "Two-in-one packs",
+        "heading_size": "h0",
+        "subheading": "Already sorted for you.",
+        "color_scheme": "",
+        "card_corner_radius": 0,
+        "card_text_color": "#ffffff",
+        "button_background": "#e6fe52",
+        "button_text_color": "#000000",
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "ingredients_RELAjC": {
+      "type": "ingredients",
+      "blocks": {
+        "ingredient_YGb4Qg": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/Stevia_1b71ced9-ed18-417e-a6ba-7f822bc3a281.png",
+            "title": "L-Theanine",
+            "description": "Improves focus",
+            "full_description": "adnjnfjanfjnfjnjnjnfjnajdfjnfadjnfjanfjanfjn"
+          }
+        },
+        "ingredient_FBEqJY": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/Stevia_1b71ced9-ed18-417e-a6ba-7f822bc3a281.png",
+            "title": "L-Theanine",
+            "description": "Improves focus",
+            "full_description": ""
+          }
+        },
+        "ingredient_NazhM4": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/Stevia_1b71ced9-ed18-417e-a6ba-7f822bc3a281.png",
+            "title": "L-Theanine",
+            "description": "Improves focus",
+            "full_description": ""
+          }
+        },
+        "ingredient_DFBnzn": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/Stevia_1b71ced9-ed18-417e-a6ba-7f822bc3a281.png",
+            "title": "L-Theanine",
+            "description": "Improves focus",
+            "full_description": ""
+          }
+        },
+        "ingredient_HKfqTe": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/Stevia_1b71ced9-ed18-417e-a6ba-7f822bc3a281.png",
+            "title": "L-Theanine",
+            "description": "Improves focus",
+            "full_description": ""
+          }
+        },
+        "ingredient_pcpcHn": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/Stevia_1b71ced9-ed18-417e-a6ba-7f822bc3a281.png",
+            "title": "L-Theanine",
+            "description": "Improves focus",
+            "full_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_YGb4Qg",
+        "ingredient_FBEqJY",
+        "ingredient_NazhM4",
+        "ingredient_DFBnzn",
+        "ingredient_HKfqTe",
+        "ingredient_pcpcHn"
+      ],
+      "name": "At the core",
+      "settings": {
+        "heading": "At the core",
+        "heading_size": "hxl",
+        "subheading": "Ashwagandha anchors every can. The rest are chosen for the states they support.",
+        "card_width": 136,
+        "item_gap": 20,
+        "columns_mobile": "1",
+        "background_color": "#faf9f6",
+        "color_scheme": "",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "image_overlapping_AYzFaY": {
+      "type": "image-overlapping",
+      "name": "Product Reveal Banner",
+      "settings": {
+        "heading": "Not sure where to start?",
+        "subheading": "Try the full range.",
+        "product": "discovery-pack",
+        "badge_text": "✦ LIMITED STOCK ✦",
+        "product_title": "Discovery <br>Pack",
+        "product_description": "",
+        "button_text": "ADD TO CART",
+        "background_image": "shopify://shop_images/Pack_SKUs.png",
+        "background_color": "#e8b4b8",
+        "text_color": "#1a1a1a",
+        "heading_color": "#1a1a1a",
+        "badge_color": "#d4453b",
+        "badge_background": "rgba(0,0,0,0)",
+        "button_color": "#d4ff00",
+        "button_text_color": "#1a1a1a",
+        "banner_height_desktop": 700,
+        "banner_height_mobile": 600
+      }
+    },
+    "scrolling_text_bbHFqQ": {
+      "type": "scrolling-text",
+      "blocks": {
+        "image_PKw9jj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_1_f23496e8-516a-4726-9281-56367434ff0a.png",
+            "image_height": 120,
+            "image_link": ""
+          }
+        },
+        "image_RzBHVT": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_1_f23496e8-516a-4726-9281-56367434ff0a.png",
+            "image_height": 120,
+            "image_link": ""
+          }
+        },
+        "image_W7cMVQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_1_f23496e8-516a-4726-9281-56367434ff0a.png",
+            "image_height": 120,
+            "image_link": ""
+          }
+        },
+        "image_z47icF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_1_f23496e8-516a-4726-9281-56367434ff0a.png",
+            "image_height": 120,
+            "image_link": ""
+          }
+        },
+        "image_LyFRMw": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_1_f23496e8-516a-4726-9281-56367434ff0a.png",
+            "image_height": 120,
+            "image_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_PKw9jj",
+        "image_RzBHVT",
+        "image_W7cMVQ",
+        "image_z47icF",
+        "image_LyFRMw"
+      ],
+      "name": "Scrolling promotion",
+      "settings": {
+        "heading": "You might’ve spotted us at",
+        "heading_size": 40,
+        "subheading": "Just the right places.",
+        "subheading_size": 20,
+        "header_alignment": "center",
+        "header_spacing": 12,
+        "container": "w-full",
+        "direction": "left",
+        "speed": 30,
+        "item_gap": 50,
+        "item_gap_mobile": 30,
+        "color_scheme": "",
+        "padding_top": 26,
+        "padding_bottom": 40,
+        "custom_class": ""
+      }
+    },
+    "image_banner_with_product_jhKW3j": {
+      "type": "image-banner-with-product",
+      "name": "Image Banner with Product",
+      "settings": {
+        "image": "shopify://shop_images/Banner_2_in_1_-_Image_1.png",
+        "image_position": "center center",
+        "heading": "Whatever the moment, Elder fits right in.",
+        "subheading": "At work, after movement, with food, <br>between meetings, alone or with friends.",
+        "text_color": "#ffffff",
+        "animate_heading": true,
+        "product": "blueberry-bluepea",
+        "product_title": "",
+        "product_description": "Four flavours. Four states. One 24-pack.",
+        "button_text": "ADD TO CART",
+        "button_color": "#e4f54a",
+        "button_text_color": "#000000",
+        "show_placeholder_card": true,
+        "show_gradient": true,
+        "gradient_color": "#c5e87c",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "review_pRLeXk": {
+      "type": "review",
+      "blocks": {
+        "testimonial_QdpenC": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Testimonial-4.jpg",
+            "rating": 4,
+            "review_title": "Crisp and refreshing!",
+            "review_text": "The subtle fizz and clean taste make it my go-to drink after workouts. A perfect guilt-free indulgence.",
+            "reviewer_name": "Aarav Mehta",
+            "verified": true
+          }
+        },
+        "testimonial_FWDtfU": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Testimonial-1.jpg",
+            "rating": 4,
+            "review_title": "Crisp and refreshing!",
+            "review_text": "The subtle fizz and clean taste make it my go-to drink after workouts. A perfect guilt-free indulgence.",
+            "reviewer_name": "Aarav Mehta",
+            "verified": true
+          }
+        },
+        "testimonial_Pdj8EV": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Testimonial-2.jpg",
+            "rating": 4,
+            "review_title": "Crisp and refreshing!",
+            "review_text": "The subtle fizz and clean taste make it my go-to drink after workouts. A perfect guilt-free indulgence.",
+            "reviewer_name": "Aarav Mehta",
+            "verified": true
+          }
+        },
+        "testimonial_iQezqn": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Testimonial-3.jpg",
+            "rating": 4,
+            "review_title": "Crisp and refreshing!",
+            "review_text": "The subtle fizz and clean taste make it my go-to drink after workouts. A perfect guilt-free indulgence.",
+            "reviewer_name": "Aarav Mehta",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_QdpenC",
+        "testimonial_FWDtfU",
+        "testimonial_Pdj8EV",
+        "testimonial_iQezqn"
+      ],
+      "name": "Testimonials Grid",
+      "settings": {
+        "heading": "A drink worth choosing. For reasons you can actually feel.",
+        "heading_size": "h1",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "whatsapp_9z7TK9",
+    "image_banner",
+    "text_scrolling_ncVfLj",
+    "manual_product_Lwcd79",
+    "parallax_sticky_6bb8ke",
+    "dual_banner_W7nVEL",
+    "ingredients_RELAjC",
+    "image_overlapping_AYzFaY",
+    "scrolling_text_bbHFqQ",
+    "image_banner_with_product_jhKW3j",
+    "review_pRLeXk"
+  ]
+}

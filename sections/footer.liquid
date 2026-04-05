@@ -1,0 +1,831 @@
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .footer {
+    margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .footer {
+      margin-top: {{ section.settings.margin_top }}px;
+    }
+
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Custom Elder Footer Styles */
+  .elder-footer {
+    background-color: #0a0a0a;
+    color: #fff;
+    font-family: inherit;
+  }
+
+  .elder-footer__content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 40px 40px;
+  }
+
+  .elder-footer__grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1.2fr;
+    gap: 40px;
+  }
+
+  .elder-footer__column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .elder-footer__heading {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #fff;
+    margin-bottom:0;
+  }
+
+  .elder-footer__newsletter-text {
+    font-size: 13px;
+    color:#94A3B8;
+    margin-bottom: 20px;
+  }
+
+  .elder-footer__newsletter-form {
+    display: flex;
+    gap: 0;
+    margin-bottom: 30px;
+  }
+
+  .elder-footer__newsletter-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-right: none;
+    border-radius: 0;
+    max-width:200px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 13px;
+  }
+
+  .elder-footer__newsletter-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .elder-footer__newsletter-input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .elder-footer__newsletter-button {
+    background: #d4f34a;
+    color: #0a0a0a;
+    border: none;
+    padding: 12px 24px;
+    font-family: 'NinetiesHeadliner' !important;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border-radius:5px;
+    transition: background 0.2s ease;
+  }
+
+  .elder-footer__newsletter-button:hover {
+    background: #c4e33a;
+  }
+
+  .elder-footer__description {
+    font-size: 13px;
+    line-height: 1.7;
+   color: #94A3B8;
+    max-width: 320px;
+  }
+
+  .elder-footer__social {
+    display: flex;
+    gap: 12px;
+    margin-bottom:20px;
+    margin-left:-10px;
+  }
+
+  .elder-footer__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    color: #94A3B8;
+    transition: all 0.2s ease;
+  }
+
+  .elder-footer__social-link:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .elder-footer__social-link svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .elder-footer__contact-heading {
+    font-size: 20px;
+    font-family:'NinetiesHeadliner';
+    font-weight: 600;
+    color: #A3E363;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .elder-footer__contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .elder-footer__contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94A3B8;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .elder-footer__contact-link:hover {
+    color: #fff;
+  }
+
+  .elder-footer__contact-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .elder-footer__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    margin-top:25px;
+    gap: 12px;
+    white-space:nowrap;
+  }
+
+  .elder-footer__link {
+    color: #94A3B8;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .elder-footer__link:hover {
+    color: #fff;
+  }
+
+  .elder-footer__product-link {
+    color: #94A3B8;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .elder-footer__product-link:hover {
+    color: #fff;
+  }
+
+  .elder-footer__badge {
+    display: inline-block;
+    background: #d4f34a;
+    color: #0a0a0a;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .elder-footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 40px;
+    padding-top: 30px;
+  }
+
+  .elder-footer__copyright {
+    font-size: 14px;
+    color: white;
+  }
+
+  .elder-footer__trademark {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 4px;
+  }
+
+  /* Mobile Styles */
+  @media screen and (max-width: 749px) {
+    .elder-footer__content {
+      padding: 50px 24px 30px;
+    }
+
+    .elder-footer__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .elder-footer__grid--desktop {
+      display: none;
+    }
+
+    .elder-footer__mobile-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .elder-footer__mobile-newsletter {
+      display: block;
+    }
+
+    .elder-footer__description {
+      max-width: 100%;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .elder-footer__mobile-top {
+      display: none;
+    }
+
+    .elder-footer__mobile-newsletter {
+      display: none;
+    }
+
+    .elder-footer__grid--desktop {
+      display: grid;
+    }
+  }
+
+  /* Newsletter success/error messages */
+  .elder-footer__newsletter-message {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+
+  .elder-footer__newsletter-message--success {
+    color: #d4f34a;
+  }
+
+  .elder-footer__newsletter-message--error {
+    color: #ff6b6b;
+  }
+{%- endstyle -%}
+
+<footer class="footer elder-footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="elder-footer__content">
+    <!-- Desktop Layout -->
+    <div class="elder-footer__grid elder-footer__grid--desktop">
+      <!-- Column 1: Stay in the Loop -->
+      <div class="elder-footer__column">
+        <h2 class="elder-footer__heading">{{ section.settings.newsletter_heading | default: 'Stay in the Loop' }}</h2>
+        <span class="elder-footer__newsletter-text">{{ section.settings.newsletter_subtext | default: 'Sign up to receive 10% off your first order' }}</span>
+        
+        {%- if section.settings.newsletter_enable -%}
+          {%- form 'customer', id: 'ContactFooterDesktop', class: 'elder-footer__newsletter-form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <input
+              type="email"
+              name="contact[email]"
+              class="elder-footer__newsletter-input"
+              value="{{ form.email }}"s
+              aria-required="true"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              placeholder="Enter Your Email"
+              required
+            >
+            <button type="submit" class="elder-footer__newsletter-button">
+              {{ section.settings.newsletter_button_text | default: 'Submit' }}
+            </button>
+            {%- if form.errors -%}
+              <p class="elder-footer__newsletter-message elder-footer__newsletter-message--error">
+                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+            {%- if form.posted_successfully? -%}
+              <p class="elder-footer__newsletter-message elder-footer__newsletter-message--success">
+                {{ 'newsletter.success' | t }}
+              </p>
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
+        
+        <span class="elder-footer__description">{{ section.settings.brand_description | default: "Elder™ is a lightly sparkling, low calorie, non alcoholic drink for modern living. Each of drinks are easy to enjoy with food, during workdays, social gatherings, and relaxed evenings. Thoughtfully crafted in India, Elder™ fits effortlessly into everyday moments." }}</span>
+      </div>
+
+      <!-- Column 2: Follow Us -->
+      <div class="elder-footer__column">
+        <h2 class="elder-footer__heading">{{ section.settings.social_heading | default: 'Follow Us' }}</h2>
+        
+        <div class="elder-footer__social">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" class="elder-footer__social-link" target="_blank" rel="noopener" aria-label="Instagram">
+              {{- 'icon-instagram.svg' | inline_asset_content -}}
+            </a>
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+            <a href="{{ settings.social_youtube_link }}" class="elder-footer__social-link" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.8001 20.112V11.184C15.9681 12.6752 18.4225 14.1152 21.3281 15.6704C18.9345 16.9984 15.9713 18.4864 12.8001 20.112ZM30.4609 6.74561C29.9137 6.02561 28.9825 5.46561 27.9905 5.28001C25.0753 4.72641 6.88646 4.72641 3.97126 5.28001C3.17446 5.43041 2.46726 5.78881 1.85926 6.34881C-0.703941 8.72961 0.0992586 21.4912 0.716859 23.5584C0.976059 24.4544 1.31206 25.0976 1.73446 25.5232C2.27846 26.0832 3.02726 26.4704 3.88166 26.6432C6.28166 27.1392 18.6497 27.4176 27.9361 26.7168C28.7905 26.5664 29.5489 26.1696 30.1473 25.5872C32.5185 23.216 32.3553 9.73761 30.4577 6.74881" fill="currentColor"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <div class="elder-footer__contact-heading">
+          {{ section.settings.contact_heading | default: 'Collaborations<br>Bulk Orders<br>Questions or Concerns' }}
+        </div>
+        
+        <div class="elder-footer__contact-links">
+          {%- if section.settings.whatsapp_number != blank -%}
+            <span href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}" class="elder-footer__contact-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              WhatsApp
+            </span>
+          {%- endif -%}
+          {%- if section.settings.contact_email != blank -%}
+            <span href="mailto:{{ section.settings.contact_email }}" class="elder-footer__contact-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              Email
+            </span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Column 3: Info -->
+      <div class="elder-footer__column">
+        <h2 class="elder-footer__heading">{{ section.settings.info_heading | default: 'Info' }}</h2>
+        <ul class="elder-footer__links">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'info_link' -%}
+              <li>
+                <span href="{{ block.settings.link_url }}" class="elder-footer__link">
+                  {{ block.settings.link_text }}
+                </span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <!-- Column 4: Products -->
+      <div class="elder-footer__column">
+        <h2 class="elder-footer__heading">{{ section.settings.products_heading | default: 'Products' }}</h2>
+        <ul class="elder-footer__links">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'product_link' -%}
+              <li>
+                <span href="{{ block.settings.link_url }}" class="elder-footer__product-link">
+                  {{ block.settings.link_text }}
+                  {%- if block.settings.badge_text != blank -%}
+                    <span class="elder-footer__badge">{{ block.settings.badge_text }}</span>
+                  {%- endif -%}
+                </span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mobile Layout -->
+    <div class="elder-footer__mobile-top">
+      <!-- Column 1: Follow Us -->
+      <div class="elder-footer__column">
+        <h2 class="elder-footer__heading">{{ section.settings.social_heading | default: 'Follow Us' }}</h2>
+        
+        <div class="elder-footer__social">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" class="elder-footer__social-link" target="_blank" rel="noopener" aria-label="Instagram">
+              {{- 'icon-instagram.svg' | inline_asset_content -}}
+            </a>
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+            <a href="{{ settings.social_youtube_link }}" class="elder-footer__social-link" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.8001 20.112V11.184C15.9681 12.6752 18.4225 14.1152 21.3281 15.6704C18.9345 16.9984 15.9713 18.4864 12.8001 20.112ZM30.4609 6.74561C29.9137 6.02561 28.9825 5.46561 27.9905 5.28001C25.0753 4.72641 6.88646 4.72641 3.97126 5.28001C3.17446 5.43041 2.46726 5.78881 1.85926 6.34881C-0.703941 8.72961 0.0992586 21.4912 0.716859 23.5584C0.976059 24.4544 1.31206 25.0976 1.73446 25.5232C2.27846 26.0832 3.02726 26.4704 3.88166 26.6432C6.28166 27.1392 18.6497 27.4176 27.9361 26.7168C28.7905 26.5664 29.5489 26.1696 30.1473 25.5872C32.5185 23.216 32.3553 9.73761 30.4577 6.74881" fill="currentColor"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <div class="elder-footer__contact-heading">
+          {{ section.settings.contact_heading | default: 'Collaborations<br>Bulk Orders<br>Questions or Concerns' }}
+        </div>
+        
+        <div class="elder-footer__contact-links">
+          {%- if section.settings.whatsapp_number != blank -%}
+            <a href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}" class="elder-footer__contact-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              WhatsApp
+            </a>
+          {%- endif -%}
+          {%- if section.settings.contact_email != blank -%}
+            <a href="mailto:{{ section.settings.contact_email }}" class="elder-footer__contact-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              Email
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Column 2: Info -->
+      <div class="elder-footer__column">
+        <h2 class="elder-footer__heading">{{ section.settings.info_heading | default: 'Info' }}</h2>
+        <ul class="elder-footer__links">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'info_link' -%}
+              <li>
+                <a href="{{ block.settings.link_url }}" class="elder-footer__link">
+                  {{ block.settings.link_text }}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mobile Newsletter Section -->
+    <div class="elder-footer__mobile-newsletter">
+      <div class="elder-footer__column">
+        <h2 class="elder-footer__heading">{{ section.settings.newsletter_heading | default: 'Stay in the Loop' }}</h2>
+        <span class="elder-footer__newsletter-text">{{ section.settings.newsletter_subtext | default: 'Sign up to receive 10% off your first order' }}</span>
+        
+        {%- if section.settings.newsletter_enable -%}
+          {%- form 'customer', id: 'ContactFooterMobile', class: 'elder-footer__newsletter-form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <input
+              type="email"
+              name="contact[email]"
+              class="elder-footer__newsletter-input"
+              value="{{ form.email }}"
+              aria-required="true"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              placeholder="{{ 'newsletter.label' | t | default: 'Enter your email' }}"
+              required
+            >
+            <button type="submit" class="elder-footer__newsletter-button">
+              {{ section.settings.newsletter_button_text | default: 'Submit' }}
+            </button>
+            {%- if form.errors -%}
+              <p class="elder-footer__newsletter-message elder-footer__newsletter-message--error">
+                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+            {%- if form.posted_successfully? -%}
+              <p class="elder-footer__newsletter-message elder-footer__newsletter-message--success">
+                {{ 'newsletter.success' | t }}
+              </p>
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
+        
+        <span class="elder-footer__description">{{ section.settings.brand_description | default: "Elder™ is a lightly sparkling, low calorie, non alcoholic drink for modern living. Each of drinks are easy to enjoy with food, during workdays, social gatherings, and relaxed evenings. Thoughtfully crafted in India, Elder™ fits effortlessly into everyday moments." }}</span>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="elder-footer__bottom">
+      <p class="elder-footer__copyright">{{ section.settings.copyright_text | default: '©2026 Zenzove Ventures Pvt. Ltd. All Rights Reserved.' }}</p>
+      <p class="elder-footer__trademark">{{ section.settings.trademark_text | default: 'Elder™ is a registered trademark.' }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "blocks": [
+    {
+      "type": "info_link",
+      "name": "Info Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "About us"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    },
+    {
+      "type": "product_link",
+      "name": "Product Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "Product Name"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text (optional)",
+          "info": "Leave blank for no badge"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "default": true,
+      "label": "Enable Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "default": "STAY IN THE LOOP",
+      "label": "Newsletter Heading"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_subtext",
+      "default": "Sign up to receive 10% off your first order",
+      "label": "Newsletter Subtext"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_text",
+      "default": "SUBMIT",
+      "label": "Newsletter Button Text"
+    },
+    {
+      "type": "header",
+      "content": "Brand Description"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "default": "Elder™ is a lightly sparkling, low calorie, non alcoholic drink for modern living. Each of drinks are easy to enjoy with food, during workdays, social gatherings, and relaxed evenings. Thoughtfully crafted in India, Elder™ fits effortlessly into everyday moments.",
+      "label": "Brand Description"
+    },
+    {
+      "type": "header",
+      "content": "Social & Contact"
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "default": "FOLLOW US",
+      "label": "Social Heading"
+    },
+    {
+      "type": "html",
+      "id": "contact_heading",
+      "default": "Collaborations<br>Bulk Orders<br>Questions or Concerns",
+      "label": "Contact Heading (HTML allowed)"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp Number",
+      "info": "Include country code (e.g., +919876543210)"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact Email"
+    },
+    {
+      "type": "header",
+      "content": "Column Headings"
+    },
+    {
+      "type": "text",
+      "id": "info_heading",
+      "default": "INFO",
+      "label": "Info Column Heading"
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "default": "PRODUCTS",
+      "label": "Products Column Heading"
+    },
+    {
+      "type": "header",
+      "content": "Footer Bottom"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "default": "©2026 Zenzove Ventures Pvt. Ltd. All Rights Reserved.",
+      "label": "Copyright Text"
+    },
+    {
+      "type": "text",
+      "id": "trademark_text",
+      "default": "Elder™ is a registered trademark.",
+      "label": "Trademark Text"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Margin",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 0
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "info_link",
+        "settings": {
+          "link_text": "About us",
+          "link_url": "/pages/about-us"
+        }
+      },
+      {
+        "type": "info_link",
+        "settings": {
+          "link_text": "Shipping & Delivery",
+          "link_url": "/pages/shipping-delivery"
+        }
+      },
+      {
+        "type": "info_link",
+        "settings": {
+          "link_text": "Refunds & Returns",
+          "link_url": "/pages/refunds-returns"
+        }
+      },
+      {
+        "type": "info_link",
+        "settings": {
+          "link_text": "Terms & Conditions",
+          "link_url": "/pages/terms-conditions"
+        }
+      },
+      {
+        "type": "info_link",
+        "settings": {
+          "link_text": "Privacy Policy",
+          "link_url": "/pages/privacy-policy"
+        }
+      },
+      {
+        "type": "info_link",
+        "settings": {
+          "link_text": "Contact Us",
+          "link_url": "/pages/contact"
+        }
+      },
+      {
+        "type": "product_link",
+        "settings": {
+          "link_text": "Brighter Mood | Citrus Elderflower",
+          "link_url": "/products/brighter-mood"
+        }
+      },
+      {
+        "type": "product_link",
+        "settings": {
+          "link_text": "Steady State | Peach Hibiscus",
+          "link_url": "/products/steady-state"
+        }
+      },
+      {
+        "type": "product_link",
+        "settings": {
+          "link_text": "Bounce Back | Lime Watermelon",
+          "link_url": "/products/bounce-back"
+        }
+      },
+      {
+        "type": "product_link",
+        "settings": {
+          "link_text": "Easy Going | Blueberry Bluepea",
+          "link_url": "/products/easy-going"
+        }
+      },
+      {
+        "type": "product_link",
+        "settings": {
+          "link_text": "Discovery Pack",
+          "link_url": "/products/discovery-pack",
+          "badge_text": "LIMITED STOCK"
+        }
+      },
+      {
+        "type": "product_link",
+        "settings": {
+          "link_text": "Momentum Pack",
+          "link_url": "/products/momentum-pack"
+        }
+      },
+      {
+        "type": "product_link",
+        "settings": {
+          "link_text": "Balance Pack",
+          "link_url": "/products/balance-pack"
+        }
+      },
+      {
+        "type": "product_link",
+        "settings": {
+          "link_text": "Super-host Pack",
+          "link_url": "/products/super-host-pack"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,552 @@
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .product-details-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .product-details-split {
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+  }
+
+  .product-details-split__left {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .product-details-split__heading {
+    font-family: var(--font-heading-family);
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: #0F172A;
+    margin: 0 0 10px 0;
+    
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-details-split__heading {
+      font-size: 3rem;
+    }
+  }
+
+  .product-details-split__list {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .product-details-split__list li {
+    font-size: 1.4rem;
+    color: #475569;
+    line-height: 1.6;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-details-split__list li {
+      font-size: 1.5rem;
+    }
+  }
+
+  .product-details-split__icons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 30px;
+    margin-top: 20px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-details-split__icons {
+      grid-template-columns: repeat(4, auto);
+      justify-content: flex-start;
+      gap: 40px;
+    }
+  }
+
+  .product-details-split__icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .product-details-split__icon-wrapper {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-details-split__icon-wrapper img,
+  .product-details-split__icon-wrapper svg {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .product-details-split__icon-label {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #0F172A;
+    line-height: 1.3;
+    max-width: 96px;
+  }
+
+  .product-details-split__botanicals-wrapper {
+    position: relative;
+  }
+
+  .product-details-split__botanicals {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 5px;
+    margin: 0 -1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .product-details-split__botanicals::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-details-split__botanicals .product-details-split__botanical-card {
+    flex: 0 0 75%;
+    scroll-snap-align: start;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-details-split__botanicals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      overflow-x: visible;
+      margin: 0;
+      padding-left: 0;
+      padding-right: 0;
+      padding-bottom: 0;
+    }
+
+    .product-details-split__botanicals .product-details-split__botanical-card {
+      flex: none;
+    }
+  }
+
+  .product-details-split__botanical-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .product-details-split__botanical-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .product-details-split__botanical-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-details-split__botanical-title {
+    font-family: var(--font-heading-family);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0;
+  }
+
+  .product-details-split__botanical-description {
+    font-size: 1.2rem;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-details-split__botanical-description {
+      font-size: 1.3rem;
+    }
+  }
+
+  .product-details-split__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-details-split__dots {
+      display: none;
+    }
+  }
+
+  .product-details-split__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #d1d5db;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .product-details-split__dot.active {
+    background-color: #1a2456;
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="product-details-split">
+      
+      {%- comment -%} Left Column - Taste Profile {%- endcomment -%}
+      <div class="product-details-split__left">
+        {%- if section.settings.left_heading != blank -%}
+          <div>
+            <h2 class="product-details-split__heading">{{ section.settings.left_heading }}</h2>
+            
+            {%- assign bullet_points = section.settings.bullet_points | split: '|' -%}
+            {%- if bullet_points.size > 0 -%}
+              <span class="product-details-split__list">
+                {%- for point in bullet_points -%}
+                  <li>{{ point | strip }}</li>
+                {%- endfor -%}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Icons Section {%- endcomment -%}
+        <div class="product-details-split__icons">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'icon' -%}
+              <div class="product-details-split__icon-item" {{ block.shopify_attributes }}>
+                <div class="product-details-split__icon-wrapper">
+                  {%- if block.settings.icon_image != blank -%}
+                    {{ block.settings.icon_image | image_url: width: 120 | image_tag: loading: 'lazy' }}
+                  {%- else -%}
+                    <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="25" cy="25" r="24" stroke="#1a2456" stroke-width="2"/>
+                    </svg>
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.icon_label != blank -%}
+                  <h2 class="product-details-split__icon-label">{{ block.settings.icon_label }}</h2>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- comment -%} Right Column - Key Botanicals {%- endcomment -%}
+      <div class="product-details-split__right">
+        {%- if section.settings.right_heading != blank -%}
+          <h2 class="product-details-split__heading" style="margin-bottom: 25px;">{{ section.settings.right_heading }}</h2>
+        {%- endif -%}
+        
+        {%- assign botanical_count = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'botanical' -%}
+            {%- assign botanical_count = botanical_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        <div class="product-details-split__botanicals-wrapper">
+          <div class="product-details-split__botanicals" id="botanicals-slider-{{ section.id }}">
+            {%- assign botanical_index = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'botanical' -%}
+                <div class="product-details-split__botanical-card" data-index="{{ botanical_index }}" {{ block.shopify_attributes }}>
+                  {%- if block.settings.botanical_image != blank -%}
+                    <div class="product-details-split__botanical-image">
+                      {{ block.settings.botanical_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 300px, (min-width: 750px) 250px, 100vw' }}
+                    </div>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.botanical_title != blank -%}
+                    <span class="product-details-split__botanical-title">{{ block.settings.botanical_title }}</span>
+                  {%- endif -%}
+                  
+                  {%- if block.settings.botanical_description != blank -%}
+                    <span class="product-details-split__botanical-description">{{ block.settings.botanical_description }}</span>
+                  {%- endif -%}
+                </div>
+                {%- assign botanical_index = botanical_index | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          {%- if botanical_count > 1 -%}
+            <div class="product-details-split__dots" id="botanicals-dots-{{ section.id }}">
+              {%- for i in (1..botanical_count) -%}
+                <button 
+                  class="product-details-split__dot{% if forloop.first %} active{% endif %}" 
+                  data-index="{{ forloop.index0 }}"
+                  aria-label="Go to slide {{ forloop.index }}"
+                ></button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const slider = document.getElementById('botanicals-slider-{{ section.id }}');
+    const dotsContainer = document.getElementById('botanicals-dots-{{ section.id }}');
+    
+    if (!slider || !dotsContainer) return;
+    
+    const dots = dotsContainer.querySelectorAll('.product-details-split__dot');
+    const cards = slider.querySelectorAll('.product-details-split__botanical-card');
+    
+    if (dots.length === 0 || cards.length === 0) return;
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', function() {
+        const index = parseInt(this.dataset.index);
+        const card = cards[index];
+        if (card) {
+          slider.scrollTo({
+            left: card.offsetLeft - slider.offsetLeft,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    const updateActiveDot = () => {
+      const scrollLeft = slider.scrollLeft;
+      const sliderWidth = slider.offsetWidth;
+      
+      let activeIndex = 0;
+      let minDistance = Infinity;
+      
+      cards.forEach((card, index) => {
+        const cardCenter = card.offsetLeft - slider.offsetLeft + (card.offsetWidth / 2);
+        const sliderCenter = scrollLeft + (sliderWidth / 2);
+        const distance = Math.abs(cardCenter - sliderCenter);
+        
+        if (distance < minDistance) {
+          minDistance = distance;
+          activeIndex = index;
+        }
+      });
+      
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === activeIndex);
+      });
+    };
+
+    let scrollTimeout;
+    slider.addEventListener('scroll', function() {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(updateActiveDot, 50);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Details Split",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left Column - Taste Profile"
+    },
+    {
+      "type": "text",
+      "id": "left_heading",
+      "label": "Left heading",
+      "default": "Taste profile"
+    },
+    {
+      "type": "textarea",
+      "id": "bullet_points",
+      "label": "Bullet points",
+      "info": "Separate each point with a | character",
+      "default": "Juicy watermelon. Clean lime finish.|Fresh, not sweet.|Restoring in feel, without tipping into intensity."
+    },
+    {
+      "type": "header",
+      "content": "Right Column - Key Botanicals"
+    },
+    {
+      "type": "text",
+      "id": "right_heading",
+      "label": "Right heading",
+      "default": "Key botanicals in this blend"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon image"
+        },
+        {
+          "type": "text",
+          "id": "icon_label",
+          "label": "Icon label",
+          "default": "FEATURE"
+        }
+      ]
+    },
+    {
+      "type": "botanical",
+      "name": "Botanical",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "botanical_image",
+          "label": "Botanical image"
+        },
+        {
+          "type": "text",
+          "id": "botanical_title",
+          "label": "Botanical title",
+          "default": "L-Theanine"
+        },
+        {
+          "type": "textarea",
+          "id": "botanical_description",
+          "label": "Botanical description",
+          "default": "Cordyceps is often associated with stamina and sustained energy. It has been studied for its relationship with ATP production, the body's primary source of cellular energy."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Details Split",
+      "blocks": [
+        {
+          "type": "icon",
+          "settings": {
+            "icon_label": "REAL JUICE & NATURAL FLAVOURS"
+          }
+        },
+        {
+          "type": "icon",
+          "settings": {
+            "icon_label": "LOW CAL <20"
+          }
+        },
+        {
+          "type": "icon",
+          "settings": {
+            "icon_label": "NO ADDED SUGAR"
+          }
+        },
+        {
+          "type": "icon",
+          "settings": {
+            "icon_label": "NO ADDED CAFFEINE"
+          }
+        },
+        {
+          "type": "botanical",
+          "settings": {
+            "botanical_title": "L-Theanine",
+            "botanical_description": "Cordyceps is often associated with stamina and sustained energy. It has been studied for its relationship with ATP production, the body's primary source of cellular energy."
+          }
+        },
+        {
+          "type": "botanical",
+          "settings": {
+            "botanical_title": "L-Theanine",
+            "botanical_description": "Cordyceps is often associated with stamina and sustained energy. It has been studied for its relationship with ATP production, the body's primary source of cellular energy."
+          }
+        },
+        {
+          "type": "botanical",
+          "settings": {
+            "botanical_title": "L-Theanine",
+            "botanical_description": "Cordyceps is often associated with stamina and sustained energy. It has been studied for its relationship with ATP production, the body's primary source of cellular energy."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
