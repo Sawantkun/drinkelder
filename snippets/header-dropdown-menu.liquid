@@ -14,10 +14,14 @@
             assign submenu_uses_media = false
             assign submenu_has_featured = false
             for media_block in section.blocks
-              if media_block.type == 'menu_dropdown_item' and media_block.settings.image != blank and media_block.settings.parent_menu_handle != blank
+              assign block_has_media = false
+              if media_block.settings.image != blank or media_block.settings.product != blank
+                assign block_has_media = true
+              endif
+              if media_block.type == 'menu_dropdown_item' and block_has_media and media_block.settings.parent_menu_handle != blank
                 assign raw_parent_h = media_block.settings.parent_menu_handle | strip
                 assign norm_parent_h = raw_parent_h | handleize
-                if raw_parent_h == link.handle or norm_parent_h == link.handle
+                if raw_parent_h == link.handle or norm_parent_h == link.handle or link.handle contains norm_parent_h or link.title == raw_parent_h
                   assign submenu_uses_media = true
                   if media_block.settings.featured_layout
                     assign submenu_has_featured = true
@@ -43,7 +47,7 @@
               </summary>
               <ul
                 id="HeaderMenu-MenuList-{{ forloop.index }}"
-                class="header__submenu list-menu list-menu--disclosure color-{{ section.settings.menu_color_scheme }} gradient caption-large motion-reduce global-settings-popup{% if submenu_uses_media %} header__submenu--with-media{% if submenu_has_featured %} header__submenu--with-featured{% endif %}{% endif %}"
+                class="header__submenu list-menu list-menu--disclosure{% unless submenu_uses_media %} color-{{ section.settings.menu_color_scheme }} gradient{% endunless %} caption-large motion-reduce global-settings-popup{% if submenu_uses_media %} header__submenu--with-media{% if submenu_has_featured %} header__submenu--with-featured{% endif %}{% endif %}"
                 role="list"
                 tabindex="-1"
               >

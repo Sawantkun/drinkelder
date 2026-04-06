@@ -20,12 +20,12 @@
   #ImageBannerProduct-{{ section.id }} .banner__media {
     position: relative;
     width: 100%;
-    min-height: 500px;
+    min-height: 680px;
   }
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__media {
-      min-height: 600px;
+      min-height: 750px;
     }
   }
 
@@ -68,243 +68,175 @@
     }
   }
 
+  /* Full overlay — header at top, product block at bottom */
   #ImageBannerProduct-{{ section.id }} .banner__content {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding: 40px 20px 30px;
+    justify-content: space-between;
+    padding: 48px 24px 40px;
     z-index: 3;
+    text-align: center;
   }
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__content {
-      padding: 60px 40px 40px;
+      padding: 64px 48px 56px;
     }
   }
 
-  #ImageBannerProduct-{{ section.id }} .banner__text {
-    text-align: center;
-    max-width: 600px;
-    margin-bottom: auto;
+  /* ---- Header block (heading + subheading) ---- */
+  #ImageBannerProduct-{{ section.id }} .banner__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
   }
 
+  /* Heading: NinetiesHeadliner, NOT italic */
   #ImageBannerProduct-{{ section.id }} .banner__heading {
-    font-family: var(--font-heading-family);
-    font-style: var(--font-heading-style);
-    font-weight: var(--font-heading-weight);
-    font-size: 31px;
-    line-height: 1.2;
-    margin: 0 0 16px;
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.12;
     color: {{ section.settings.text_color }};
+    margin: 0;
   }
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__heading {
-      font-size: 3rem;
+      font-size: 52px;
     }
   }
 
-  @media screen and (min-width: 990px) {
-    #ImageBannerProduct-{{ section.id }} .banner__heading {
-      font-size: 65px;
-    }
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__heading--letter-animate .banner__heading-char {
-    margin: 0;
-    font: inherit;
-    display: inline-block;
-    opacity: 0;
-    color:white;
-    transform: translate3d(0, 0.35em, 0);
-    animation: imageBannerHeadingChar-{{ section.id }} 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(var(--char-i, 0) * 0.05s);
-  }
-
-  @keyframes imageBannerHeadingChar-{{ section.id }} {
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #ImageBannerProduct-{{ section.id }} .banner__heading--letter-animate .banner__heading-char {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-  }
-
+  /* Subheading: PerfectlyNineties italic */
   #ImageBannerProduct-{{ section.id }} .banner__subheading {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
-    margin: 0;
+    font-family: 'PerfectlyNineties', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 19px;
+    line-height: 1.4;
     color: {{ section.settings.text_color }};
-    opacity: 0.9;
+    opacity: 0.95;
+    margin: 0;
   }
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__subheading {
-      font-size: 2rem;
+      font-size: 22px;
     }
   }
 
-  #ImageBannerProduct-{{ section.id }} .banner__product-card {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #fff;
-    padding: 16px;
+  /* ---- Product block (badge → big title → desc → price → button) ---- */
+  #ImageBannerProduct-{{ section.id }} .banner__product-block {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    max-width: 380px;
-    width: calc(100% - 40px);
-    z-index: 4;
-  }
-
-  @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__product-card {
-      bottom: 60px;
-      padding: 20px;
-      max-width: 350px;
-    }
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__product-card-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     width: 100%;
+    max-width: 460px;
   }
 
-  @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__product-card-top {
-      gap: 20px;
-    }
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__product-card-bottom {
-    width: 100%;
-    margin-top: 0;
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__product-image {
-    width: 100px;
-    min-width: 100px;
-    max-width: 100px;
-    height: 100px;
-    min-height: 100px;
-    max-height: 100px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__product-image {
-      width: 120px;
-      min-width: 120px;
-      max-width: 120px;
-      height: 120px;
-      min-height: 120px;
-      max-height: 120px;
-    }
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__product-image img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    position: relative !important;
-    max-width: 100% !important;
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__product-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__product-title {
+  /* Badge */
+  #ImageBannerProduct-{{ section.id }} .banner__badge {
+    font-family: 'BasierCircle', sans-serif;
+    font-size: 11px;
     font-weight: 700;
-    font-size: 1rem;
-    line-height: 1.3;
-    margin: 0 0 4px;
-    color: #000;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    color: #a3e363;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 6px 14px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* Large product name */
+  #ImageBannerProduct-{{ section.id }} .banner__product-name {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 700;
+    font-size: 68px;
+    line-height: 1.0;
+    color: {{ section.settings.text_color }};
+    margin: 0;
   }
 
   @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__product-title {
-      font-size: 20px;
+    #ImageBannerProduct-{{ section.id }} .banner__product-name {
+      font-size: 84px;
     }
   }
 
+  /* Description */
   #ImageBannerProduct-{{ section.id }} .banner__product-description {
-    font-size: 0.8125rem;
-    line-height: 1.15;
-    margin: 0 0 8px;
-    color: #333;
+    font-family: 'BasierCircle', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: {{ section.settings.text_color }};
+    opacity: 0.9;
+    margin: 0;
   }
 
-  @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__product-description {
-      font-size: 12px;
-      line-height: 1.15;
-    }
-  }
-
+  /* Price */
   #ImageBannerProduct-{{ section.id }} .banner__product-price {
     display: flex;
     align-items: center;
-    margin-bottom: 0;
+    justify-content: center;
+    gap: 8px;
   }
 
   #ImageBannerProduct-{{ section.id }} .banner__price-compare {
-    font-size: 12PX;
-    color: #999;
+    font-family: 'BasierCircle', sans-serif;
+    font-size: 16px;
+    color: {{ section.settings.text_color }};
+    opacity: 0.55;
     text-decoration: line-through;
   }
 
   #ImageBannerProduct-{{ section.id }} .banner__price-current {
-    font-size: 13px;
+    font-family: 'BasierCircle', sans-serif;
+    font-size: 24px;
     font-weight: 600;
-    color: #000;
+    color: {{ section.settings.text_color }};
   }
 
+  /* Form fills container width */
+  #ImageBannerProduct-{{ section.id }} .banner__form {
+    width: 100%;
+  }
+
+  /* Add to cart button */
   #ImageBannerProduct-{{ section.id }} .banner__add-to-cart {
     display: block;
     width: 100%;
     background: #E6FE52;
-    color: black;
+    color: #0f1015;
     border: none;
-    border-radius: 5px;
-    padding: 10px 24px;
-    font-size:18px;
+    border-radius: 4px;
+    padding: 14px 24px;
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-size: 18px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
+    line-height: 1.08;
     cursor: pointer;
     transition: opacity 0.2s ease;
     text-align: center;
     text-decoration: none;
-    font-family: 'NinetiesHeadliner' !important;
   }
 
   #ImageBannerProduct-{{ section.id }} .banner__add-to-cart:hover {
-   color: #E6FE52;
-   background:black;
+    opacity: 0.88;
+  }
+
+  #ImageBannerProduct-{{ section.id }} .banner__add-to-cart[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 {%- endstyle -%}
 
@@ -356,120 +288,63 @@
     {%- endif -%}
 
     <div class="banner__content">
-      <div class="banner__text">
+      <!-- Top: heading + subheading -->
+      <div class="banner__header">
         {%- if section.settings.heading != blank -%}
-          {%- if section.settings.animate_heading -%}
-            <div class="banner__heading banner__heading--letter-animate" role="heading" aria-level="2">
-              {{ section.settings.heading }}
-            </div>
-          {%- else -%}
-            <h2 class="banner__heading">
-              {{ section.settings.heading }}
-            </h2>
-          {%- endif -%}
+          <div class="banner__heading">{{ section.settings.heading }}</div>
         {%- endif -%}
-        {%- if section.settings.subheading != blank -%}
-          <span class="banner__subheading">{{ section.settings.subheading }}</span>
+            {%- if section.settings.subheading != blank -%}
+          <div class="banner__subheading">{{ section.settings.subheading }}</div>
         {%- endif -%}
       </div>
 
+      <!-- Bottom: product info (badge, large title, desc, price, button) -->
       {%- assign product = section.settings.product -%}
-      {%- if product != blank -%}
-        <div class="banner__product-card">
-          <div class="banner__product-card-top">
-            <div class="banner__product-image">
-              {%- if product.featured_media != blank -%}
-                <img
-                  src="{{ product.featured_media | image_url: width: 240 }}"
-                  srcset="{{ product.featured_media | image_url: width: 120 }} 120w,
-                          {{ product.featured_media | image_url: width: 240 }} 240w"
-                  sizes="120px"
-                  alt="{{ product.featured_media.alt | default: product.title | escape }}"
-                  loading="lazy"
-                  width="{{ product.featured_media.width }}"
-                  height="{{ product.featured_media.height }}"
-                >
+      <div class="banner__product-block">
+        {%- if section.settings.badge_text != blank -%}
+          <div class="banner__badge">✦ {{ section.settings.badge_text }} ✦</div>
+        {%- endif -%}
+
+        <div class="banner__product-name">
+          {%- if section.settings.product_title != blank -%}
+            {{ section.settings.product_title }}
+          {%- elsif product != blank -%}
+            {{ product.title }}
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.product_description != blank -%}
+          <div class="banner__product-description">{{ section.settings.product_description }}</div>
+        {%- endif -%}
+
+        {%- if product != blank -%}
+          <div class="banner__product-price">
+            {%- if product.compare_at_price > product.price -%}
+              <span class="banner__price-compare">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+            <span class="banner__price-current">{{ product.price | money_without_trailing_zeros }}</span>
+          </div>
+
+          {%- form 'product', product, id: 'product-form-banner-{{ section.id }}', class: 'banner__form' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button
+              type="submit"
+              name="add"
+              class="banner__add-to-cart"
+              {%- unless product.selected_or_first_available_variant.available %} disabled{%- endunless -%}
+            >
+              {%- if product.selected_or_first_available_variant.available -%}
+                {{ section.settings.button_text | default: 'ADD TO CART' }}
               {%- else -%}
-                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                Sold Out
               {%- endif -%}
-            </div>
-            <div class="banner__product-info">
-              <h5 class="banner__product-title">
-                {%- if section.settings.product_title != blank -%}
-                  {{ section.settings.product_title }}
-                {%- else -%}
-                  {{ product.title }}
-                {%- endif -%}
-              </h5>
-              {%- if section.settings.product_description != blank -%}
-                <span class="banner__product-description">{{ section.settings.product_description }}</span>
-              {%- endif -%}
-              <div class="banner__product-price">
-                {%- if product.compare_at_price > product.price -%}
-                  <span class="banner__price-compare">{{ product.compare_at_price | money }}</span>
-                {%- endif -%}
-                <span class="banner__price-current">{{ product.price | money }}</span>
-              </div>
-            </div>
-          </div>
-          <div class="banner__product-card-bottom">
-            {%- form 'product', product, id: 'product-form-banner', class: 'banner__form' -%}
-              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-              <button type="submit" name="add" class="banner__add-to-cart">
-                {{ section.settings.button_text | default: 'Add to Cart' }}
-              </button>
-            {%- endform -%}
-          </div>
-        </div>
-      {%- elsif section.settings.show_placeholder_card -%}
-        <div class="banner__product-card">
-          <div class="banner__product-card-top">
-            <div class="banner__product-image">
-              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
-            </div>
-            <div class="banner__product-info">
-              <h3 class="banner__product-title">{{ section.settings.product_title | default: 'Product Title' }}</h3>
-              <p class="banner__product-description">{{ section.settings.product_description | default: 'Product description goes here.' }}</p>
-              <div class="banner__product-price">
-                <span class="banner__price-compare">₹36003240</span>
-                <span class="banner__price-current">₹36003240</span>
-              </div>
-            </div>
-          </div>
-          <div class="banner__product-card-bottom">
-            <a href="#" class="banner__add-to-cart">{{ section.settings.button_text | default: 'Add to Cart' }}</a>
-          </div>
-        </div>
-      {%- endif -%}
+            </button>
+          {%- endform -%}
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </div>
-
-{%- if section.settings.heading != blank and section.settings.animate_heading -%}
-  <script>
-    (function () {
-      var root = document.getElementById('ImageBannerProduct-{{ section.id }}');
-      if (!root) return;
-      var heading = root.querySelector('.banner__heading--letter-animate');
-      if (!heading) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var text = heading.textContent.trim();
-      if (!text) return;
-      heading.setAttribute('aria-label', text);
-      heading.textContent = '';
-      var frag = document.createDocumentFragment();
-      Array.from(text).forEach(function (ch, i) {
-        var charEl = document.createElement('h2');
-        charEl.className = 'banner__heading-char';
-        charEl.setAttribute('aria-hidden', 'true');
-        charEl.style.setProperty('--char-i', String(i));
-        charEl.textContent = ch === ' ' ? '\u00A0' : ch;
-        frag.appendChild(charEl);
-      });
-      heading.appendChild(frag);
-    })();
-  </script>
-{%- endif -%}
 
 {% schema %}
 {
@@ -530,14 +405,15 @@
       "default": "#ffffff"
     },
     {
-      "type": "checkbox",
-      "id": "animate_heading",
-      "label": "Animate heading (letters appear one by one)",
-      "default": true
+      "type": "header",
+      "content": "Product Block"
     },
     {
-      "type": "header",
-      "content": "Product Card"
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "LIMITED STOCK",
+      "info": "Leave blank to hide badge"
     },
     {
       "type": "product",

@@ -56,45 +56,6 @@
       transform: none;
       transition: none;
     }
-
-    #shopify-section-{{ section.id }} .bundle-packs__heading--animate .bundle-packs__heading-char {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  /* Letter-by-letter heading (script adds .bundle-packs__heading--animate) */
-  #shopify-section-{{ section.id }} .bundle-packs__heading--animate .bundle-packs__heading-chars {
-    display: inline;
-  }
-
-  /* Per-char is inline-block for animation; nowrap on words avoids mid-word line breaks */
-  #shopify-section-{{ section.id }} .bundle-packs__heading--animate .bundle-packs__heading-word {
-    white-space: nowrap;
-  }
-
-  #shopify-section-{{ section.id }} .bundle-packs__heading--animate .bundle-packs__heading-char {
-    margin: 0;
-    font: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
-    display: inline-block;
-    opacity: 0;
-    transform: translate3d(0, 0.4em, 0);
-  }
-
-  #shopify-section-{{ section.id }} .bundle-packs__header.is-visible .bundle-packs__heading--animate .bundle-packs__heading-char {
-    animation: bundle-packs-heading-char-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(var(--char-index) * 0.08s);
-  }
-
-  @keyframes bundle-packs-heading-char-in {
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
   }
 
   #shopify-section-{{ section.id }} .bundle-packs__header {
@@ -115,6 +76,13 @@
     margin: 0;
     white-space: nowrap;
     text-align: center;
+    font-weight:400;
+    line-height:1.08;
+    font-size:49px;
+    letter-spacing:0%;
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+
+
   }
 
   #shopify-section-{{ section.id }} .bundle-packs__subtitle {
@@ -123,10 +91,12 @@
     box-sizing: border-box;
     text-align: center;
     font-style: italic;
-    font-family: Georgia, 'Times New Roman', serif;
+    padding-top:10px;
+    font-family: 'Perfectly Nineties' !important;
     margin-top: 0.35rem;
-    font-size: 16px;
-    line-height: 1.4;
+    font-size: 20px;
+    line-height: 1.38;
+    font-weight:300;
     color: inherit;
     opacity: 0.85;
   }
@@ -202,8 +172,8 @@
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__title {
-    font-size:60px;
-    font-weight: 700;
+    font-size:61px;
+    font-weight: 400;
     line-height: 1.1;
     margin: 80px 0 1rem;
     text-transform: none;
@@ -219,13 +189,16 @@
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__contents {
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 138%;
     margin: 0;
+    font-weight:400;
     opacity: 0.95;
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__contents p {
+    font-family: 'BasierCircle' !important;
+
     margin: 0;
   }
 
@@ -258,7 +231,7 @@
     justify-content: center;
     width: 100%;
     max-width: 450px;
-    padding:12px 25px;;
+    padding:8px 32px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -268,6 +241,12 @@
     transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     background-color: {{ section.settings.button_background }};
     color: {{ section.settings.button_text_color }};
+
+  }
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn span{
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+  font-size:18px;
+  font-weight:400;
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__add-btn:hover:not(:disabled) {
@@ -320,13 +299,10 @@
     {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
       <div class="bundle-packs__header lazy-load" data-lazy-load>
         {%- if section.settings.heading != blank -%}
-          {%- assign bundle_packs_heading_plain = section.settings.heading | strip_html | strip -%}
           <div
             class="title inline-richtext {{ section.settings.heading_size }}"
             role="heading"
             aria-level="2"
-            aria-label="{{ bundle_packs_heading_plain | escape }}"
-            data-bundle-packs-heading-animate
           >
             {{ section.settings.heading }}
           </div>
@@ -511,46 +487,6 @@
         el.classList.add('is-visible');
       });
       return;
-    }
-
-    const heading = section.querySelector('[data-bundle-packs-heading-animate]');
-    if (heading) {
-      const ariaLabel = {{ section.settings.heading | strip_html | json }};
-      heading.setAttribute('aria-label', ariaLabel);
-      const temp = document.createElement('div');
-      temp.innerHTML = heading.innerHTML;
-      const plainText = temp.textContent || '';
-      const wrap = document.createElement('span');
-      wrap.className = 'bundle-packs__heading-chars';
-      wrap.setAttribute('aria-hidden', 'true');
-      let charIndex = 0;
-      plainText.split(/(\s+)/).filter(Boolean).forEach((segment) => {
-        if (/^\s+$/.test(segment)) {
-          Array.from(segment).forEach((char) => {
-            const charEl = document.createElement('h2');
-            charEl.className = 'bundle-packs__heading-char';
-            charEl.setAttribute('aria-hidden', 'true');
-            charEl.style.setProperty('--char-index', String(charIndex++));
-            charEl.textContent = char === ' ' ? '\u00A0' : char;
-            wrap.appendChild(charEl);
-          });
-        } else {
-          const wordWrap = document.createElement('span');
-          wordWrap.className = 'bundle-packs__heading-word';
-          Array.from(segment).forEach((char) => {
-            const charEl = document.createElement('h2');
-            charEl.className = 'bundle-packs__heading-char';
-            charEl.setAttribute('aria-hidden', 'true');
-            charEl.style.setProperty('--char-index', String(charIndex++));
-            charEl.textContent = char;
-            wordWrap.appendChild(charEl);
-          });
-          wrap.appendChild(wordWrap);
-        }
-      });
-      heading.textContent = '';
-      heading.appendChild(wrap);
-      heading.classList.add('bundle-packs__heading--animate');
     }
 
     const observerOptions = {

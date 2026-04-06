@@ -2882,20 +2882,10 @@ details[open] > .header__submenu {
 .header__menu-item span,
 .header__menu-item p {
   margin: 0;
-  transition: text-decoration var(--duration-short) ease;
-}
-
-.header__menu-item:hover span,
-.header__menu-item:hover p {
-  text-underline-offset: 0.3rem;
 }
 
 details[open] > .header__menu-item {
 
-}
-
-details[open]:hover > .header__menu-item {
-  text-decoration-thickness: 0.2rem;
 }
 
 details[open] > .header__menu-item .icon-caret {
@@ -2903,13 +2893,7 @@ details[open] > .header__menu-item .icon-caret {
 }
 
 .header__active-menu-item {
-  transition: text-decoration-thickness var(--duration-short) ease;
   color: rgb(var(--color-foreground));
-  text-underline-offset: 0.3rem;
-}
-
-.header__menu-item:hover .header__active-menu-item {
-  text-decoration-thickness: 0.2rem;
 }
 
 .header__submenu {
@@ -2942,13 +2926,9 @@ details[open] > .header__menu-item .icon-caret {
 }
 
 .header__submenu .header__menu-item {
-  justify-content: space-between;
   padding: 0.8rem 2rem;
 }
 
-.header__submenu .header__menu-item:hover {
-  text-decoration-line: underline;
-}
 
 .header__menu-item .icon-caret {
   right: 0.8rem;

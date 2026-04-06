@@ -1,0 +1,186 @@
+{{ 'section-collection-bento.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    <div
+      class="bento-collection-wrapper page-width"
+      id="ProductGridContainer"
+    >
+      {%- if collection.products.size == 0 -%}
+        <div class="collection collection--empty" id="product-grid" data-id="{{ section.id }}">
+          <div class="title-wrapper center">
+            <h2 class="title title--primary">
+              {{ 'sections.collection_template.empty' | t -}}
+              <br>
+              {{
+                'sections.collection_template.use_fewer_filters_html'
+                | t: link: collection.url, class: 'underlined-link link'
+              }}
+            </h2>
+          </div>
+        </div>
+      {%- else -%}
+        {%- assign featured_tag = section.settings.featured_tag | default: 'bento-featured' -%}
+
+        <ul
+          id="product-grid"
+          data-id="{{ section.id }}"
+          class="bento-grid list-unstyled"
+        >
+          {%- comment -%} Render regular (non-featured) products first so CSS auto-placement fills cols 1–4 {%- endcomment -%}
+          {%- for product in collection.products -%}
+            {%- unless product.tags contains featured_tag -%}
+              {%- assign lazy_load = false -%}
+              {%- if forloop.index > 4 -%}{%- assign lazy_load = true -%}{%- endif -%}
+              <li class="bento-grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}data-cascade style="--animation-order: {{ forloop.index }};"{% endif %}
+              >
+                <a href="{{ product.url }}" class="bento-card">
+                  <div class="bento-card__image-wrapper">
+                    {%- if product.featured_media -%}
+                      <img
+                        srcset="
+                          {%- if product.featured_media.width >= 400 -%}{{ product.featured_media | image_url: width: 400 }} 400w,{%- endif -%}
+                          {%- if product.featured_media.width >= 600 -%}{{ product.featured_media | image_url: width: 600 }} 600w,{%- endif -%}
+                          {%- if product.featured_media.width >= 800 -%}{{ product.featured_media | image_url: width: 800 }} 800w,{%- endif -%}
+                          {{ product.featured_media | image_url }} {{ product.featured_media.width }}w
+                        "
+                        src="{{ product.featured_media | image_url: width: 600 }}"
+                        sizes="(min-width: 990px) calc((100vw - 13rem) / 5), (min-width: 750px) calc((100vw - 10rem) / 3), calc((100vw - 3rem) / 2)"
+                        alt="{{ product.featured_media.alt | escape }}"
+                        width="{{ product.featured_media.width }}"
+                        height="{{ product.featured_media.height }}"
+                        {% if lazy_load %}loading="lazy"{% endif %}
+                        class="motion-reduce"
+                      >
+                    {%- else -%}
+                      {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </div>
+                  <div class="bento-card__info">
+                    <p class="bento-card__title">{{ product.title | escape }}</p>
+                    {%- if product.product_type != blank -%}
+                      <p class="bento-card__subtitle">{{ product.product_type | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                </a>
+              </li>
+            {%- endunless -%}
+          {%- endfor -%}
+
+          {%- comment -%} Render featured product(s) last — CSS places them at col 5 spanning 2 rows {%- endcomment -%}
+          {%- for product in collection.products -%}
+            {%- if product.tags contains featured_tag -%}
+              <li class="bento-grid__item bento-grid__item--featured{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}data-cascade{% endif %}
+              >
+                <a href="{{ product.url }}" class="bento-card">
+                  <div class="bento-card__image-wrapper">
+                    {%- if product.featured_media -%}
+                      <img
+                        srcset="
+                          {%- if product.featured_media.width >= 600 -%}{{ product.featured_media | image_url: width: 600 }} 600w,{%- endif -%}
+                          {%- if product.featured_media.width >= 900 -%}{{ product.featured_media | image_url: width: 900 }} 900w,{%- endif -%}
+                          {%- if product.featured_media.width >= 1200 -%}{{ product.featured_media | image_url: width: 1200 }} 1200w,{%- endif -%}
+                          {{ product.featured_media | image_url }} {{ product.featured_media.width }}w
+                        "
+                        src="{{ product.featured_media | image_url: width: 900 }}"
+                        sizes="(min-width: 990px) calc((100vw - 13rem) / 5), (min-width: 750px) calc((100vw - 10rem) / 3), 50vw"
+                        alt="{{ product.featured_media.alt | escape }}"
+                        width="{{ product.featured_media.width }}"
+                        height="{{ product.featured_media.height }}"
+                        loading="lazy"
+                        class="motion-reduce"
+                      >
+                    {%- else -%}
+                      {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </div>
+                  <div class="bento-card__info">
+                    <p class="bento-card__title">{{ product.title | escape }}</p>
+                    {%- if product.product_type != blank -%}
+                      <p class="bento-card__subtitle">{{ product.product_type | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- if paginate.pages > 1 -%}
+          {% render 'pagination', paginate: paginate, anchor: '' %}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Bento Product Grid",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 16,
+      "label": "Products per page"
+    },
+    {
+      "type": "text",
+      "id": "featured_tag",
+      "label": "Featured product tag",
+      "default": "bento-featured",
+      "info": "Products with this tag will be displayed as the large featured card on the right."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

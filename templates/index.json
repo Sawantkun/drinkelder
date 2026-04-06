@@ -146,7 +146,7 @@
             "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
             "card_title": "BRIGHTER MOOD",
             "flavor": "Citrus Elderflower",
-            "description": "For light, upbeat moments"
+            "description": "For light, upbeat moments",
           }
         },
         "card_fLhQP3": {
@@ -196,7 +196,7 @@
         "columns_desktop": 4,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
-        "padding_top": 52,
+        "padding_top": 120,
         "padding_bottom": 40
       }
     },

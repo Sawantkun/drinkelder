@@ -7,60 +7,27 @@
   margin-bottom: 4rem;
 }
 
-/* Per-letter h5s — scoped styles override theme heading defaults on each glyph */
-.testimonials-grid__heading-char {
-letter-spacing: -0.391px;
+.testimonials-grid__heading {
+  letter-spacing: 0%;
+  font-family: "NinetiesHeadliner" !important;
   font-weight: 400;
-  line-height: 1.2;
-  margin: 0;
-  font-size: inherit;
+  font-size:39px;
 }
 
-/* Keeps letters of a word on one line; breaks only between words */
-.testimonials-grid__heading-word {
-  white-space: nowrap;
-  display: inline-block;
-}
-
-.testimonials-grid__heading em {
-  font-style: italic;
-}
-
-.testimonials-grid__heading--animate {
-  word-break: normal;
-  overflow-wrap: normal;
-}
-
-/* Letter-by-letter heading reveal (see testimonials-grid.liquid script) */
-.testimonials-grid__heading--animate .testimonials-grid__heading-chars {
-  display: inline;
-  word-break: normal;
-  overflow-wrap: normal;
-}
-
-.testimonials-grid__heading--animate .testimonials-grid__heading-char {
-  display: inline-block;
+/* Fade in when scrolled into view */
+.testimonials-grid__header {
   opacity: 0;
-  transform: translate3d(0, 0.22em, 0);
+  transition: opacity 0.6s ease-out;
 }
 
-.testimonials-grid__heading--animate.is-visible .testimonials-grid__heading-char {
-  animation: testimonials-grid-heading-char-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--char-index) * 0.042s);
-}
-
-@keyframes testimonials-grid-heading-char-in {
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.testimonials-grid__header.is-visible {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .testimonials-grid__heading--animate .testimonials-grid__heading-char {
-    animation: none;
+  .testimonials-grid__header {
     opacity: 1;
-    transform: none;
+    transition: none;
   }
 }
 
@@ -142,17 +109,18 @@ letter-spacing: -0.391px;
 }
 
 .testimonial-card__title {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 500;
   margin: 0;
   line-height: 1.3;
   color:black;
 }
 
 .testimonial-card__text {
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.5;
   margin: 0;
+  font-weight:400;
   color: #475569;
   opacity: 0.85;
 }

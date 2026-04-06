@@ -27,15 +27,8 @@
   <div class="page-width section-{{ section.id }}-padding">
     {%- unless section.settings.heading == blank -%}
       {%- assign heading_plain = section.settings.heading | strip_html | strip -%}
-      <div class="testimonials-grid__header">
-        {%- if heading_plain != blank -%}
-          <h2 class="visually-hidden">{{ heading_plain | escape }}</h2>
-        {%- endif -%}
-        <div
-          class="testimonials-grid__heading {{ section.settings.heading_size }}"
-          data-testimonials-heading-animate
-          {% if heading_plain != blank %}aria-hidden="true"{% endif %}
-        >
+      <div class="testimonials-grid__header" data-testimonials-header>
+        <div class="testimonials-grid__heading {{ section.settings.heading_size }}">
           {{ section.settings.heading }}
         </div>
       </div>
@@ -145,67 +138,25 @@
 
 <script>
   (function () {
-    var sectionId = '{{ section.id }}';
-    var sectionEl = document.getElementById('shopify-section-' + sectionId);
+    var sectionEl = document.getElementById('shopify-section-{{ section.id }}');
     if (!sectionEl) return;
-
-    var heading = sectionEl.querySelector('[data-testimonials-heading-animate]');
-    if (!heading) return;
-
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sectionEl.querySelectorAll('[data-testimonials-header]').forEach(function (el) {
+        el.classList.add('is-visible');
+      });
       return;
     }
-
-    var temp = document.createElement('div');
-    temp.innerHTML = heading.innerHTML;
-    var plainText = temp.textContent || '';
-
-    var wrap = document.createElement('div');
-    wrap.className = 'testimonials-grid__heading-chars';
-    wrap.setAttribute('aria-hidden', 'true');
-
-    /* Split on whitespace; keep words as units so inline-block letters cannot break mid-word.
-       Use real spaces between words (not NBSP) so lines wrap naturally on mobile. */
-    var charIndex = 0;
-    plainText.split(/(\s+)/).forEach(function (segment) {
-      if (segment === '') return;
-      if (/^\s+$/.test(segment)) {
-        wrap.appendChild(document.createTextNode(segment.replace(/\s+/g, ' ')));
-        return;
-      }
-      var wordEl = document.createElement('span');
-      wordEl.className = 'testimonials-grid__heading-word';
-      Array.from(segment).forEach(function (ch) {
-        var charEl = document.createElement('h5');
-        charEl.className = 'testimonials-grid__heading-char';
-        charEl.style.setProperty('--char-index', String(charIndex));
-        charIndex += 1;
-        charEl.textContent = ch;
-        wordEl.appendChild(charEl);
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
       });
-      wrap.appendChild(wordEl);
+    }, { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.1 });
+    sectionEl.querySelectorAll('[data-testimonials-header]').forEach(function (el) {
+      observer.observe(el);
     });
-
-    heading.textContent = '';
-    heading.appendChild(wrap);
-    heading.classList.add('testimonials-grid__heading--animate');
-
-    var headerEl = sectionEl.querySelector('.testimonials-grid__header');
-    var target = headerEl || heading;
-
-    var observer = new IntersectionObserver(
-      function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            heading.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.15 }
-    );
-
-    observer.observe(target);
   })();
 </script>
 

@@ -34,43 +34,6 @@
     --ingredient-gap: {{ section.settings.item_gap }}px;
   }
 
-  #shopify-section-{{ section.id }} .ingredient-showcase__heading-char {
-    display: inline-block;
-    opacity: 0;
-    transform: translate3d(0, 0.2em, 0);
-  }
-
-  #shopify-section-{{ section.id }} .ingredient-showcase__inner.scroll-trigger:not(.scroll-trigger--offscreen) .ingredient-showcase__heading-char,
-  #shopify-section-{{ section.id }} .ingredient-showcase__inner:not(.scroll-trigger) .ingredient-showcase__heading-char {
-    animation: ingredient-showcase-char-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(var(--char-index) * 0.042s);
-  }
-
-  #shopify-section-{{ section.id }} .ingredient-showcase__inner.scroll-trigger.scroll-trigger--design-mode .ingredient-showcase__heading-char,
-  #shopify-section-{{ section.id }} .ingredient-showcase__inner.scroll-trigger.scroll-trigger--cancel .ingredient-showcase__heading-char {
-    opacity: 1;
-    transform: none;
-    animation: none !important;
-  }
-
-  @keyframes ingredient-showcase-char-in {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 0.22em, 0);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #shopify-section-{{ section.id }} .ingredient-showcase__heading-char {
-      opacity: 1;
-      transform: none;
-      animation: none !important;
-    }
-  }
 {%- endstyle -%}
 
 <div
@@ -79,26 +42,13 @@
 >
   <div
     class="page-width section-{{ section.id }}-padding isolate ingredient-showcase__inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    style="overflow: visible;"
   >
     {%- unless section.settings.heading == blank and section.settings.subheading == blank -%}
       <header class="ingredient-showcase__header">
         {%- unless section.settings.heading == blank -%}
-          {%- assign heading_plain = section.settings.heading | strip_html | strip -%}
-          {%- if heading_plain != blank -%}
-            <h2 class="visually-hidden">{{ heading_plain | escape }}</h2>
-          {%- endif -%}
-          <div
-            class="ingredient-showcase__heading inline-richtext {{ section.settings.heading_size }}"
-            {% if heading_plain != blank %}aria-hidden="true"{% endif %}
-          >
-            {%- if heading_plain != blank -%}
-              {%- assign h_len = heading_plain.size -%}
-              {%- for i in (1..h_len) -%}
-                {%- assign idx = i | minus: 1 -%}
-                {%- assign char = heading_plain | slice: idx, 1 -%}
-                <h2 class="ingredient-showcase__heading-char" style="--char-index: {{ idx }}">{%- if char == ' ' -%}&nbsp;{%- else -%}{{ char | escape }}{%- endif -%}</h2>
-              {%- endfor -%}
-            {%- endif -%}
+          <div class="ingredient-showcase__heading inline-richtext {{ section.settings.heading_size }}">
+            {{ section.settings.heading }}
           </div>
         {%- endunless -%}
         {%- unless section.settings.subheading == blank -%}

@@ -10,13 +10,17 @@
   assign dd_media_block = false
   if childlink.links == blank
     for m_block in section.blocks
-      if m_block.type == 'menu_dropdown_item' and m_block.settings.image != blank and m_block.settings.parent_menu_handle != blank and m_block.settings.menu_item_handle != blank
+      assign m_block_has_media = false
+      if m_block.settings.image != blank or m_block.settings.product != blank
+        assign m_block_has_media = true
+      endif
+      if m_block.type == 'menu_dropdown_item' and m_block_has_media and m_block.settings.parent_menu_handle != blank and m_block.settings.menu_item_handle != blank
         assign raw_p = m_block.settings.parent_menu_handle | strip
         assign norm_p = raw_p | handleize
         assign raw_c = m_block.settings.menu_item_handle | strip
         assign norm_c = raw_c | handleize
         assign parent_ok = false
-        if raw_p == parent_link.handle or norm_p == parent_link.handle
+        if raw_p == parent_link.handle or norm_p == parent_link.handle or parent_link.handle contains norm_p or parent_link.title == raw_p
           assign parent_ok = true
         endif
         assign child_ok = false
@@ -45,20 +49,30 @@
     {% endif %}
   >
     {%- if childlink.links == blank -%}
+      {%- assign link_href = childlink.url -%}
+      {%- if dd_media_block and dd_media_block.settings.product != blank -%}
+        {%- assign link_href = dd_media_block.settings.product.url -%}
+      {%- endif -%}
       <a
         id="HeaderMenu-{{ parent_link.handle }}-{{ childlink.handle }}"
-        href="{{ childlink.url }}"
+        href="{{ link_href }}"
         class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if submenu_uses_media %} header__submenu-link{% endif %}{% if dd_media_block %} header__submenu-link--media{% endif %}{% if childlink.current %} list-menu__item--active{% endif %}"
         {% if childlink.current %}
           aria-current="page"
         {% endif %}
       >
         {%- if dd_media_block -%}
+          {%- liquid
+            assign dd_image = dd_media_block.settings.image
+            if dd_image == blank and dd_media_block.settings.product != blank
+              assign dd_image = dd_media_block.settings.product.featured_media
+            endif
+            assign media_alt = dd_image.alt | default: childlink.title
+          -%}
           <span class="header__submenu-link__figure{% if is_featured_item %} header__submenu-link__figure--featured{% endif %}">
-            {%- assign media_alt = dd_media_block.settings.image.alt | default: childlink.title -%}
             {%- if is_featured_item -%}
               {{
-                dd_media_block.settings.image
+                dd_image
                 | image_url: width: 900
                 | image_tag:
                   loading: 'lazy',
@@ -69,16 +83,17 @@
               }}
             {%- else -%}
               {{
-                dd_media_block.settings.image
-                | image_url: width: 534
+                dd_image
+                | image_url: width: 712
                 | image_tag:
                   loading: 'lazy',
                   class: 'header__submenu-link__image',
-                  widths: '178,356,534',
+                  widths: '178,356,534,712',
                   sizes: '178px',
                   alt: media_alt
               }}
             {%- endif -%}
+            <span class="header__submenu-link__overlay" aria-hidden="true"></span>
           </span>
           <span class="header__submenu-link__text">
             <span class="header__submenu-link__title">{{ childlink.title | escape }}</span>

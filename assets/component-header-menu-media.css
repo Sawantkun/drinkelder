@@ -1,25 +1,39 @@
-/* Dropdown submenu: image cards + optional featured column (matches mega-style promos) */
+/* ============================================================
+   Dropdown: full-width image-card mega panel (Figma: Shop dropdown)
+   ============================================================ */
+
+/* Remove default border for media submenu */
+.header__submenu--with-media.list-menu--disclosure {
+  border: none;
+}
+
 @media screen and (min-width: 990px) {
+  /* Full-width panel */
   .header__submenu.list-menu--disclosure.header__submenu--with-media {
-    width: 100%;
-    max-width: none;
+    background: #fcf8f2;
+    padding: 40px 96px;
+    min-height: 580px;
+    overflow: hidden;
+    border: none;
     min-width: 0;
-    padding: 1.25rem 5rem;
+    width: 100%;
+
+    /* Grid: 4 fixed cols (178px) + 1 featured right col */
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem 1.25rem;
-    /* row (not dense): 4 tiles in row 1, next 3 in row 2 cols 1–3; column 4 row 2 stays empty */
+    grid-template-columns: repeat(4, 178px);
+    grid-template-rows: auto auto;
+    column-gap: 24px;
+    row-gap: 40px;
+    align-items: start;
     grid-auto-flow: row;
   }
 
+  /* With featured: add the right column */
   .header__submenu--with-media.header__submenu--with-featured {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(18rem, 1.1fr);
+    grid-template-columns: repeat(4, 178px) 1fr;
   }
 
-  .header__submenu--with-media > li:has(> details) {
-    grid-column: 1 / -1;
-  }
-
+  /* Featured item: right column, span all rows */
   .header__submenu--with-featured > li.header__submenu-item--featured {
     grid-column: 5;
     grid-row: 1 / -1;
@@ -28,22 +42,53 @@
 
   .header__submenu--with-featured > li.header__submenu-item--featured .header__submenu-link--media {
     height: 100%;
-    min-height: 0;
-    align-items: center;
+    align-items: stretch;
   }
 
-  /* ~2× small tiles (178px), scales down if the column is narrow */
-  .header__submenu--with-featured > li.header__submenu-item--featured .header__submenu-link__figure--featured {
-    width: min(100%, 22.25rem);
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    flex: 1 1 auto;
-    min-height: min(22.25rem, 100%);
-    margin-inline: auto;
+  .header__submenu--with-featured > li.header__submenu-item--featured .header__submenu-link__figure--featured {    width: 100%;
+    height: 448px;
+    min-height: 0;
+  }
+
+  .header__submenu--with-media > li:has(> details) {
+    grid-column: 1 / -1;
   }
 }
 
+/* ---- Slide animation: enter from top, exit to top ---- */
+@keyframes shop-menu-reveal {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shop-menu-hide {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+}
+
+@media screen and (min-width: 990px) and (prefers-reduced-motion: no-preference) {
+  details[open] .header__submenu--with-media {
+    animation: shop-menu-reveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  details[open].is-closing .header__submenu--with-media {
+    animation: shop-menu-hide 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+
+/* ---- Card link ---- */
 .header__submenu-link {
   display: block;
   padding: 0.8rem 1.25rem;
@@ -56,60 +101,112 @@
 }
 
 .header__submenu--with-media .header__submenu-link {
-  padding: 0.5rem 0.35rem;
+  padding: 0;
 }
 
 .header__submenu-link--media {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0.65rem;
-  padding: 0.35rem;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+  text-decoration: none;
+  transition: none;
 }
 
+/* ---- Card image figure ---- */
 .header__submenu-link__figure {
   width: 178px;
   height: 178px;
   flex-shrink: 0;
-  margin-inline: auto;
+  position: relative;
   overflow: hidden;
-  border-radius: var(--product-card-corner-radius, 0.6rem);
   background-color: rgba(var(--color-foreground), 0.06);
+  margin-inline: 0;
 }
 
 .header__submenu-link__image {
+  position: absolute;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: 149.92%;
+  top: -24.96%;
+  left: 0;
+  object-fit: contain;
   display: block;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 
+/* ---- Overlay (white flash on hover, matches manual-product cards) ---- */
+.header__submenu-link__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgb(255 255 255);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* ---- Hover: image scale + overlay ---- */
+@media (hover: hover) {
+  .header__submenu-link--media:hover .header__submenu-link__image {
+    transform: scale(1.06);
+  }
+
+  .header__submenu-link--media:hover .header__submenu-link__overlay {
+    opacity: 0.32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__submenu-link__image {
+    transition: none;
+  }
+  .header__submenu-link__overlay {
+    transition: none;
+  }
+}
+
+/* ---- Card text ---- */
 .header__submenu-link__text {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  text-align: center;
-  padding: 0 0.25rem 0.35rem;
+  gap: 4px;
+  text-align: left;
+  padding: 0;
 }
 
 .header__submenu-link__title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  line-height: calc(1 + 0.2 / var(--font-body-scale));
-  letter-spacing: 0.06rem;
+  font-family: 'NinetiesHeadliner', sans-serif !important;
+  font-size: 22.5px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: rgb(var(--color-foreground));
+  color: #0e1318;
 }
 
 .header__submenu-link__subtitle {
-  font-size: 1.1rem;
-  line-height: calc(1 + 0.35 / var(--font-body-scale));
-  letter-spacing: 0.05rem;
+  font-family: var(--font-body-family, 'BasierCircle', sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
   text-transform: uppercase;
-  color: rgba(var(--color-foreground), 0.85);
+  color: #475569;
 }
 
-/* Drawer: compact row with thumbnail */
+/* ---- Featured figure (tall right card) ---- */
+.header__submenu-link__figure--featured {
+  width: 100%;
+  height: auto;
+  margin-inline: 0;
+}
+
+/* ============================================================
+   Drawer (mobile): compact row with thumbnail
+   ============================================================ */
 .menu-drawer__menu-item--with-thumb {
   display: flex;
   align-items: center;

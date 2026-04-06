@@ -18,9 +18,7 @@
   text-underline-offset: 0.3rem;
 }
 
-.list-menu__item--active:hover {
-  text-decoration-thickness: 0.2rem;
-}
+
 
 .list-menu--disclosure.localization-selector {
   max-height: 18rem;
@@ -28,7 +26,9 @@
   width: 10rem;
   padding: 0.5rem;
 }
-
+.food-square-bg{
+  background-color: #FFFFFF;
+}
 /* Dropdown header menus: span full header section width (same containing block as mega-menu) */
 @media screen and (min-width: 990px) {
   header-menu > details:not(.mega-menu) {
@@ -45,5 +45,11 @@
     border-left-width: 0;
     border-right-width: 0;
     padding: 1rem 5rem;
+  }
+
+  /* Full-width media dropdown overrides */
+  header-menu > details:not(.mega-menu) > .header__submenu--with-media.list-menu--disclosure {
+    padding: 40px 96px;
+    border: none;
   }
 }

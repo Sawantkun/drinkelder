@@ -51,6 +51,7 @@
   padding: 40px 20px;
   max-width: 600px;
   margin: 0 auto;
+  transform: translateY(30px);
 }
 
 .product-reveal-banner__header {
@@ -58,10 +59,9 @@
 }
 
 .product-reveal-banner__heading {
-  font-family: var(--font-heading-family, Georgia, serif);
+  font-family:"Nineties Headliner";
   font-size: clamp(28px, 5vw, 42px);
   font-weight: 700;
-  font-style: italic;
   color: white;
   margin: 0 0 10px 0;
   line-height: 1.2;
@@ -73,6 +73,7 @@
   font-style: italic;
   color: white;
   margin: 0;
+  font-family: "Perfectly Nineties" !important;
   opacity: 0.9;
 }
 
@@ -81,15 +82,15 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding-top:80px;
+  padding-top:50px;
 }
 
 .product-reveal-banner__badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 400;
   letter-spacing: 0.15em;
   font-family:'NinetiesHeadliner';
   text-transform: uppercase;
@@ -119,11 +120,12 @@
   line-height: 1.5;
   opacity: 0.85;
   max-width: 300px;
+  padding-bottom: 50px;
 }
 
 .product-reveal-banner__price {
-  font-size: clamp(20px, 3vw, 24px);
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   color: white;
   margin: 8px 0;
 }
@@ -147,8 +149,9 @@
   justify-content: center;
   width: 100%;
   max-width: 320px;
-  padding: 16px 48px;
-  font-size: 14px;
+  padding: 8px 32px;
+  font-size: 18px;
+  font-family: "NinetiesHeadliner" !important;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
