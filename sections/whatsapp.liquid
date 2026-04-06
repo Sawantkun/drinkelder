@@ -1,16 +1,16 @@
 <style>
   .whatsapp-announcement {
     background-color: {{ section.settings.background_color }};
-    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
   }
 
   .whatsapp-announcement__container {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
     padding: 0 15px;
+    height:30px;
   }
 
   .whatsapp-announcement__icon {
@@ -31,14 +31,14 @@
     color: {{ section.settings.text_color }};
     margin: 0;
     font-weight: 400;
-    letter-spacing: 0.02em;
+    letter-spacing: 0em;
   }
 
   .whatsapp-announcement__link {
    color: #0F1015;
-font-family: "Basier Circle";
-font-size:14px;
-font-style: normal;
+font-family: "BasierCircle" !important;
+font-size:12px;
+font-style: medium;
 font-weight: 500;
 line-height: 100%; /* 12.8px */
 text-decoration-line: underline;
@@ -167,7 +167,7 @@ text-underline-offset: auto;
       "step": 1,
       "unit": "px",
       "label": "Icon size",
-      "default": 16
+      "default": 12
     },
     {
       "type": "header",
@@ -181,7 +181,7 @@ text-underline-offset: auto;
       "step": 2,
       "unit": "px",
       "label": "Padding top",
-      "default": 10
+      "default": 8
     },
     {
       "type": "range",
@@ -191,7 +191,7 @@ text-underline-offset: auto;
       "step": 2,
       "unit": "px",
       "label": "Padding bottom",
-      "default": 10
+      "default": 8
     }
   ],
   "presets": [

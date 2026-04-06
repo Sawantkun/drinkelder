@@ -1,6 +1,6 @@
 /* Space between Bag link and circle */
 .header__icon--cart-bag + .header__icon--discount-trigger {
-  margin-left: 0.6rem;
+  margin-left: 0;
 }
 
 /* Trigger: circle with moon (after Bag) */
@@ -8,7 +8,7 @@
   width: auto;
   min-width: unset;
   height: 4.4rem;
-  padding: 0 0.4rem;
+  padding: 0;
   margin: 0;
   border: none;
   background: transparent;
@@ -28,9 +28,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.2rem;
   height: 3.2rem;
   flex-shrink: 0;
+  padding-left: 24px;
 }
 
 .header__icon-discount-circle svg {

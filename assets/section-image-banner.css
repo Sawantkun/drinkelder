@@ -1,9 +1,22 @@
+/* Sticky-behind parallax: banner pins at top while following sections scroll over it */
+.shopify-section:has(.banner) {
+  position: sticky;
+  top: 56px;
+  z-index: 0;
+}
+
+.shopify-section:has(.banner) ~ .shopify-section {
+  position: relative;
+  z-index: 1;
+}
+
 .banner {
   display: flex;
   position: relative;
   flex-direction: column;
   z-index: auto;
   isolation: isolate;
+  max-height: 680px;
 }
 
 .banner__box {
@@ -277,6 +290,11 @@
 }
 
 @media screen and (min-width: 750px) {
+  .banner--desktop-transparent .banner__content {
+    padding-top: 5rem;
+    padding-bottom: 9rem;
+  }
+
   .banner__content {
     padding: 5rem;
   }
@@ -368,7 +386,7 @@
   }
 
   .banner--desktop-transparent .button--secondary {
-    --alpha-button-background: 0;
+    --alpha-button-background: 1;
   }
 
   .banner--desktop-transparent .content-container:after {
@@ -395,22 +413,21 @@
   height: 100%;
 }
 
-.banner__box > * + .banner__text {
-  margin-top: 1.5rem;
-}
 
-@media screen and (min-width: 750px) {
-  .banner__box > * + .banner__text {
-    margin-top: 2rem;
-  }
-}
+
+
 
 .banner__box > * + * {
-  margin-top: 1rem;
+  margin-top: 1.6rem;
 }
 
 .banner__box > *:first-child {
   margin-top: 0;
+}
+
+/* Larger gap before the CTA button */
+.banner__box .banner__buttons {
+  margin-top: 2.4rem;
 }
 
 @media screen and (max-width: 749px) {
@@ -444,8 +461,37 @@
 .banner__box .banner__heading + * {
   color:#fff;
   font-weight: 400;
-  font-size:30px;
-  margin-top:0px;
+  font-size:31.25px;
+  margin-top: 1.6rem;
+  font-family: "Perfectly Nineties", var(--font-heading-family);
+  font-style: italic;
+  letter-spacing: 0.3125px;
+  line-height: 1.2;
+}
+
+.banner--desktop-transparent .banner__heading {
+  text-shadow: 0px 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.banner .banner__buttons .button--secondary {
+  background: #E6FE52;
+  color: #0f1015;
+  border-color: #E6FE52;
+  --alpha-button-background: 1;
+  text-transform: uppercase;
+  font-family: "Nineties Headliner", var(--font-heading-family);
+  font-size: 1.8rem;
+  letter-spacing: 0.018em;
+  border-radius: 4px;
+  padding: 0.9rem 3.2rem;
+  min-width: auto;
+  min-height: auto;
+  width: auto;
+}
+
+.banner .banner__buttons .button--secondary:hover {
+  background: #0e172a;
+  color: #E6FE52;
 }
 
 .banner__buttons {
@@ -479,9 +525,7 @@
   }
 }
 
-.banner__box > * + .banner__buttons {
-  margin-top: 2rem;
-}
+
 
 @media screen and (max-width: 749px) {
   .banner:not(.slideshow) .rte a,

@@ -56,7 +56,7 @@
     list-style: none;
     padding: 0;
     margin: 0;
-  
+
   }
 
   .list-menu--inline {
@@ -71,15 +71,10 @@
   .list-menu__item {
     display: flex;
     align-items: center;
-    line-height: calc(1 + 0.3 / var(--font-body-scale));
+    line-height: 100%;
   }
 
-  .list-menu__item--link {
-    text-decoration: none;
-    padding-bottom: 1rem;
-    padding-top: 1rem;
-    line-height: calc(1 + 0.8 / var(--font-body-scale));
-  }
+ 
 
   @media screen and (min-width: 750px) {
     .list-menu__item--link {
@@ -110,7 +105,6 @@
       justify-content: center;
     }
   }
-
 </style>
 
 {%- style -%}
@@ -276,59 +270,33 @@
     {%- endif -%}
 
     <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
-      <div class="desktop-localization-wrapper">
-        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
-          <localization-form class="small-hide medium-hide" data-prevent-hide>
-            {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
-              <div>
-                <h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
-                {%- render 'country-localization', localPosition: 'HeaderCountry' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {% endif %}
-
-        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-          <localization-form class="small-hide medium-hide" data-prevent-hide>
-            {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
-              <div>
-                <h2 class="visually-hidden" id="HeaderLanguageLabel">{{ 'localization.language_label' | t }}</h2>
-                {%- render 'language-localization', localPosition: 'HeaderLanguage' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {%- endif -%}
-      </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
-
-      {%- if shop.customer_accounts_enabled -%}
-        <a
-          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
-          rel="nofollow"
-        >
-          {%- if section.settings.enable_customer_avatar -%}
-            <account-icon>
-              {%- if customer and customer.has_avatar? -%}
-                {{ customer | avatar }}
-              {%- else -%}
-                <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-              {%- endif -%}
-            </account-icon>
-          {%- else -%}
-            <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+      {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 or section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+        <div class="desktop-localization-wrapper">
+          {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+            <localization-form class="small-hide medium-hide" data-prevent-hide>
+              {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
+                <div>
+                  <h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
+                  {%- render 'country-localization', localPosition: 'HeaderCountry' -%}
+                </div>
+              {%- endform -%}
+            </localization-form>
           {%- endif -%}
-          <span class="visually-hidden">
-            {%- liquid
-              if customer
-                echo 'customer.account_fallback' | t
-              else
-                echo 'customer.log_in' | t
-              endif
-            -%}
-          </span>
-        </a>
+          {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+            <localization-form class="small-hide medium-hide" data-prevent-hide>
+              {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
+                <div>
+                  <h2 class="visually-hidden" id="HeaderLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+                  {%- render 'language-localization', localPosition: 'HeaderLanguage' -%}
+                </div>
+              {%- endform -%}
+            </localization-form>
+          {%- endif -%}
+        </div>
       {%- endif -%}
+      <a href="/pages/contact" class="header__menu-item list-menu__item link link--text focus-inset small-hide">
+        <p>Get in touch</p>
+      </a>
 
       {%- for block in section.blocks -%}
         {%- case block.type -%}
@@ -373,7 +341,9 @@
             />
           </svg>
         </span>
-        <span class="visually-hidden">{{ section.settings.discount_modal_trigger_label | default: 'Open promotional offer' }}</span>
+        <span class="visually-hidden">
+          {{- section.settings.discount_modal_trigger_label | default: 'Open promotional offer' -}}
+        </span>
       </button>
     </div>
   </header>
@@ -393,10 +363,10 @@
         &times;
       </button>
       <h2 class="header-discount-modal__title" id="header-discount-modal-title">
-        {{ section.settings.discount_modal_heading | default: "We like to keep things light!" }}
+        {{ section.settings.discount_modal_heading | default: 'We like to keep things light!' }}
       </h2>
       <p class="header-discount-modal__sub">
-        {{ section.settings.discount_modal_subtext | default: "Would you like a 10% discount instead?" }}
+        {{ section.settings.discount_modal_subtext | default: 'Would you like a 10% discount instead?' }}
       </p>
       {%- form 'customer', id: 'ContactHeaderDiscount', class: 'header-discount-modal__form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
@@ -418,7 +388,8 @@
         </button>
         {%- if form.errors -%}
           <p class="header-discount-modal__message header-discount-modal__message--error" role="alert">
-            {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+            {{ form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email }}
           </p>
         {%- endif -%}
         {%- if form.posted_successfully? -%}

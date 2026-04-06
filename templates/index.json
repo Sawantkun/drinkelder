@@ -16,14 +16,15 @@
         "announcement_text": "WhatsApp orders available in Mumbai. Quick delivery!",
         "link_text": "Order here.",
         "phone_number": "49i395",
-        "background_color": "#f5f3ec",
+        "background_color": "#FCF8F2",
         "text_color": "#475569",
         "link_color": "#121212",
-        "icon_color": "#a1ff61",
-        "text_size": 13,
-        "icon_size": 16,
-        "padding_top": 10,
-        "padding_bottom": 10
+        "icon_color": "#25D366",
+        "text_size": 12,
+        "icon_size": 12,
+        "padding_top": 8,
+        "padding_bottom": 8,
+        "show_separator":false
       }
     },
     "image_banner": {
@@ -119,7 +120,7 @@
         "header_spacing": 24,
         "container": "w-full",
         "direction": "left",
-        "speed": 30,
+        "speed": 15,
         "item_gap": 60,
         "item_gap_mobile": 30,
         "logo_height": 24,

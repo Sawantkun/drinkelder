@@ -190,7 +190,7 @@
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'heading' -%}
-            <h2
+            <h1
               class="banner__heading inline-richtext {{ block.settings.heading_size }}"
               {{ block.shopify_attributes }}
             >
@@ -199,7 +199,7 @@
                 <br>
                 {{- block.settings.heading_line_2 -}}
               {%- endif -%}
-            </h2>
+            </h1>
           {%- when 'text' -%}
             <div class="banner__text rte {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
               <p>{{ block.settings.text }}</p>
@@ -239,6 +239,21 @@
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    var banner = document.querySelector('.banner');
+    var bannerSection = banner && banner.closest('[id^="shopify-section"]');
+    if (!bannerSection) return;
+
+    function updateSticky() {
+      var threshold = bannerSection.offsetTop + bannerSection.offsetHeight;
+      bannerSection.style.position = window.scrollY >= threshold ? 'relative' : '';
+    }
+
+    window.addEventListener('scroll', updateSticky, { passive: true });
+  })();
+</script>
 
 {% schema %}
 {

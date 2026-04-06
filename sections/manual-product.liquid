@@ -21,6 +21,9 @@
 -%}
 
 {%- style -%}
+.list-padding{
+  padding:0 16px;
+}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
@@ -100,45 +103,15 @@
   #shopify-section-{{ section.id }} .manual-product-showcase__heading {
     margin: 0;
     white-space: nowrap;
-    font-size:50px;
+    font-size:48px;
+    font-family: "NinetiesHeadliner";
+    font-weight:400;
+    line-height:108%;
+    font-style:regular;
+
+
   }
 
-  #shopify-section-{{ section.id }} .manual-product-showcase__heading-char {
-    margin: 0;
-    font: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
-    display: inline-block;
-    /* Lone U+0020 in inline-block collapses to zero width without this */
-    white-space: pre;
-    opacity: 0;
-    transform: translate3d(0, 0.2em, 0);
-  }
-
-  #shopify-section-{{ section.id }} .manual-product-showcase__header.is-visible .manual-product-showcase__heading-char {
-    animation: manual-product-showcase-char-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(var(--char-index) * 0.042s);
-  }
-
-  @keyframes manual-product-showcase-char-in {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 0.22em, 0);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #shopify-section-{{ section.id }} .manual-product-showcase__heading-char {
-      opacity: 1;
-      transform: none;
-      animation: none !important;
-    }
-  }
 
   #shopify-section-{{ section.id }} .manual-product-showcase__header {
     text-align: center;
@@ -146,16 +119,19 @@
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 3.5rem;
+    
   }
 
   #shopify-section-{{ section.id }} .manual-product-showcase__subtitle {
     font-style: italic;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: 'Perfectly Nineties' !important;
     margin-top: 0.75rem;
-    font-size: 1.5rem;
     color:#475569;
-    font-size:18px;
-    line-height: 1.4;
+    letter-spacing:0px;
+    color:#475569;
+    font-size:20px;
+    font-weight:300;
+    line-height: 138%;
   }
 
   @media screen and (max-width: 749px) {
@@ -334,11 +310,15 @@
 
   #shopify-section-{{ section.id }} .manual-product-showcase__description {
     font-style: italic;
-    font-size: 15px;
-    line-height: 1.4;
+    font-size: 16px;
+    line-height: 138%;
+    font-wight:200;
     margin: 0;
+    color:#475569;
     font-weight:500;
+    font-family: 'Perfectly Nineties' !important;
     max-width: 22rem;
+    letter-spacing:0;
     color:#475569;
 
   }
@@ -453,21 +433,12 @@
     {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
       <div class="manual-product-showcase__header lazy-load{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}" data-lazy-load>
         {%- if section.settings.heading != blank -%}
-          {%- assign heading_plain = section.settings.heading | strip_html | strip -%}
           <div
             class="title inline-richtext manual-product-showcase__heading {{ section.settings.heading_size }}"
             role="heading"
             aria-level="2"
-            aria-label="{{ heading_plain | escape }}"
           >
-            {%- if heading_plain != blank -%}
-              {%- assign h_len = heading_plain.size -%}
-              {%- for i in (1..h_len) -%}
-                {%- assign idx = i | minus: 1 -%}
-                {%- assign char = heading_plain | slice: idx, 1 -%}
-                <h2 class="manual-product-showcase__heading-char" style="--char-index: {{ idx }}" aria-hidden="true">{{ char }}</h2>
-              {%- endfor -%}
-            {%- endif -%}
+            {{ section.settings.heading }}
           </div>
         {%- endif -%}
         {%- if section.settings.subheading != blank -%}
@@ -476,7 +447,7 @@
       </div>
     {%- endif -%}
 
-    <slider-component class="slider-mobile-gutter">
+    <slider-component class="slider-mobile-gutter list-padding">
       <ul
         id="Slider-{{ section.id }}"
         data-id="{{ section.id }}"
