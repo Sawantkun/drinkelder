@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "main": {
+      "type": "terms-of-use",
+      "blocks": {
+        "privacy_policy": {
+          "type": "content_section",
+          "settings": {
+            "heading": "Privacy Policy",
+            "body": "<p>This Privacy Policy describes how California Naturals (the \"Site\", \"we\", \"us\", or \"our\") collects, uses, and discloses your personal information when you visit, use our services, or make a purchase from thecalifornianaturals.com (the \"Site\") or otherwise communicate with us regarding the Site (collectively, the \"Services\"). For purposes of this Privacy Policy, \"you\" and \"your\" means you as the user of the Services, whether you are a customer, website visitor, or another individual whose information we have collected pursuant to this Privacy Policy.</p><p>Please read this Privacy Policy carefully. By using and accessing any of the Services, you agree to the collection, use, and disclosure of your information as described in this Privacy Policy. If you do not agree to this Privacy Policy, please do not use or access any of the Services.</p>"
+          }
+        },
+        "changes_policy": {
+          "type": "content_section",
+          "settings": {
+            "heading": "Changes to This Privacy Policy",
+            "body": "<p>We may update this Privacy Policy from time to time, including to reflect changes to our practices or for other operational, legal, or regulatory reasons. We will post the revised Privacy Policy on the Site, update the \"Last updated\" date and take any other steps required by applicable law.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "privacy_policy",
+        "changes_policy"
+      ],
+      "settings": {
+        "page_title": "Privacy Policy / Terms of Use",
+        "last_updated": "Last updated: February 21, 2025",
+        "hero_padding_top": 120,
+        "hero_padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

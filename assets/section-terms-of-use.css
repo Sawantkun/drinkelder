@@ -1,0 +1,60 @@
+.terms-of-use__hero {
+  text-align: center;
+}
+
+.terms-of-use__title {
+  margin: 0 0 0.8rem;
+}
+
+.terms-of-use__date {
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .terms-of-use__date {
+    font-size: 1.8rem;
+  }
+}
+
+.terms-of-use__content {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .terms-of-use__content {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+.terms-of-use__inner {
+  max-width: 82rem;
+  margin: 0 auto;
+}
+
+.terms-of-use__section {
+  margin-bottom: 4rem;
+}
+
+.terms-of-use__section:last-child {
+  margin-bottom: 0;
+}
+
+.terms-of-use__section-heading {
+  font-family: 'Nineties Headliner', var(--font-heading-family);
+  margin: 0 0 2.4rem;
+}
+
+.terms-of-use__section-body p {
+  line-height: 1.42;
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
+  margin-bottom: 1.6rem;
+}
+
+.terms-of-use__section-body p:last-child {
+  margin-bottom: 0;
+}
