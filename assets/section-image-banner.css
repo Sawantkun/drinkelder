@@ -456,17 +456,34 @@
 
 .banner__heading {
   margin-bottom: 0;
+  font-family: 'NinetiesHeadliner', sans-serif;
+  font-weight: 400;
+  font-size: 61.04px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+@media screen and (max-width: 749px) {
+  .banner__heading {
+    font-size: 39.06px;
+  }
 }
 
 .banner__box .banner__heading + * {
-  color:#fff;
-  font-weight: 400;
-  font-size:31.25px;
+  color: #fff;
+  font-weight: 300;
+  font-size: 31.25px;
   margin-top: 1.6rem;
-  font-family: "Perfectly Nineties", var(--font-heading-family);
+  font-family: 'Perfectly Nineties', sans-serif;
   font-style: italic;
   letter-spacing: 0.3125px;
   line-height: 1.2;
+}
+
+@media screen and (max-width: 749px) {
+  .banner__box .banner__heading + * {
+    font-size: 22.5px;
+  }
 }
 
 .banner--desktop-transparent .banner__heading {
@@ -479,9 +496,10 @@
   border-color: #E6FE52;
   --alpha-button-background: 1;
   text-transform: uppercase;
-  font-family: "Nineties Headliner", var(--font-heading-family);
-  font-size: 1.8rem;
-  letter-spacing: 0.018em;
+  font-family: 'NinetiesHeadliner', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.18px;
   border-radius: 4px;
   padding: 0.9rem 3.2rem;
   min-width: auto;

@@ -81,6 +81,16 @@
                   sizes: '(min-width: 990px) min(22.25rem, 28vw), 90vw',
                   alt: media_alt
               }}
+              {{
+                dd_image
+                | image_url: width: 900
+                | image_tag:
+                  loading: 'lazy',
+                  class: 'header__submenu-link__image header__submenu-link__image--hover',
+                  widths: '356,534,712,900',
+                  sizes: '(min-width: 990px) min(22.25rem, 28vw), 90vw',
+                  alt: ''
+              }}
             {%- else -%}
               {{
                 dd_image
@@ -91,6 +101,16 @@
                   widths: '178,356,534,712',
                   sizes: '178px',
                   alt: media_alt
+              }}
+              {{
+                dd_image
+                | image_url: width: 712
+                | image_tag:
+                  loading: 'lazy',
+                  class: 'header__submenu-link__image header__submenu-link__image--hover',
+                  widths: '178,356,534,712',
+                  sizes: '178px',
+                  alt: ''
               }}
             {%- endif -%}
             <span class="header__submenu-link__overlay" aria-hidden="true"></span>

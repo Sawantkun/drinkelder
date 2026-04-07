@@ -1,45 +1,203 @@
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
-  <link rel="preload" href="https://cdn.shopify.com/s/files/1/0727/9509/5277/files/NinetiesHeadliner-Regular.woff2?v=1774619797" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="https://cdn.shopify.com/s/files/1/0727/9509/5277/files/PerfectlyNineties-Regular.woff?v=1774622118" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="https://cdn.shopify.com/s/files/1/0727/9509/5277/files/BasierCircle-Regular_9ddb3a45-044b-426e-a218-8e75395fd850.otf?v=1774622120" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="{{ 'fonts/NinetiesHeadliner-Regular.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'fonts/WOFF/PerfectlyNineties-Regular.woff' | asset_url }}" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="{{ 'fonts/Basier_Circle_Desktop/BasierCircle-Regular.otf' | asset_url }}" as="font" type="font/otf" crossorigin>
 
 <style>
+/* ── NinetiesHeadliner ───────────────────────────────── */
 @font-face {
   font-family: 'NinetiesHeadliner';
-  src: url('https://cdn.shopify.com/s/files/1/0727/9509/5277/files/NinetiesHeadliner-Regular.woff2?v=1774619797') format('woff2');
-  font-weight: normal;
+  src: url('{{ 'fonts/NinetiesHeadliner-Regular.woff2' | asset_url }}') format('woff2'),
+       url('{{ 'fonts/NinetiesHeadliner-Regular.woff' | asset_url }}') format('woff');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'PerfectlyNineties';
-  src: url('https://cdn.shopify.com/s/files/1/0727/9509/5277/files/PerfectlyNineties-Regular.woff?v=1774622118') format('woff');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
+/* ── BasierCircle ────────────────────────────────────── */
 @font-face {
   font-family: 'BasierCircle';
-  src: url('https://cdn.shopify.com/s/files/1/0727/9509/5277/files/BasierCircle-Regular_9ddb3a45-044b-426e-a218-8e75395fd850.otf?v=1774622120') format('opentype');
-  font-weight: normal;
+  src: url('{{ 'fonts/Basier_Circle_Desktop/BasierCircle-Regular.otf' | asset_url }}') format('opentype');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'BasierCircle';
+  src: url('{{ 'fonts/Basier_Circle_Desktop/BasierCircle-RegularItalic.otf' | asset_url }}') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BasierCircle';
+  src: url('{{ 'fonts/Basier_Circle_Desktop/BasierCircle-Medium.otf' | asset_url }}') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BasierCircle';
+  src: url('{{ 'fonts/Basier_Circle_Desktop/BasierCircle-MediumItalic.otf' | asset_url }}') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BasierCircle';
+  src: url('{{ 'fonts/Basier_Circle_Desktop/BasierCircle-SemiBold.otf' | asset_url }}') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BasierCircle';
+  src: url('{{ 'fonts/Basier_Circle_Desktop/BasierCircle-SemiBoldItalic.otf' | asset_url }}') format('opentype');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BasierCircle';
+  src: url('{{ 'fonts/Basier_Circle_Desktop/BasierCircle-Bold.otf' | asset_url }}') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BasierCircle';
+  src: url('{{ 'fonts/Basier_Circle_Desktop/BasierCircle-BoldItalic.otf' | asset_url }}') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
 
-/* Apply Fonts */
+/* ── Perfectly Nineties ──────────────────────────────── */
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Thin.woff' | asset_url }}') format('woff');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-ThinItalic.woff' | asset_url }}') format('woff');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Extralight.woff' | asset_url }}') format('woff');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-ExtralightItalic.woff' | asset_url }}') format('woff');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Light.woff' | asset_url }}') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-LightItalic.woff' | asset_url }}') format('woff');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Regular.woff' | asset_url }}') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Italic.woff' | asset_url }}') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Semibold.woff' | asset_url }}') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-SemiboldItalic.woff' | asset_url }}') format('woff');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Bold.woff' | asset_url }}') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-BoldItalic.woff' | asset_url }}') format('woff');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Extrabold.woff' | asset_url }}') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-ExtraboldItalic.woff' | asset_url }}') format('woff');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-Black.woff' | asset_url }}') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Perfectly Nineties';
+  src: url('{{ 'fonts/WOFF/PerfectlyNineties-BlackItalic.woff' | asset_url }}') format('woff');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ── Global font assignments ─────────────────────────── */
 h1, h2, a, h5 {
   font-family: 'NinetiesHeadliner' !important;
 }
 
 p {
-  font-family: 'PerfectlyNineties' !important;
+  font-family: 'Perfectly Nineties' !important;
 }
 
 span {
-  font-family: 'BasierCircle' ;
+  font-family: 'BasierCircle';
 }
 </style>
   <head>

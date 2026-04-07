@@ -17,92 +17,86 @@
     overflow: hidden;
   }
 
+  /* Background image + glow gradients as CSS background layers.
+     Gradients (listed first) always paint ON TOP of the image URL (listed last).
+     This is the only approach guaranteed to work regardless of stacking contexts. */
   #ImageBannerProduct-{{ section.id }} .banner__media {
     position: relative;
     width: 100%;
-    min-height: 680px;
-  }
-
-  @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__media {
-      min-height: 750px;
-    }
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__media > img,
-  #ImageBannerProduct-{{ section.id }} .banner__media > picture img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: {{ section.settings.image_position }};
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__gradient-left,
-  #ImageBannerProduct-{{ section.id }} .banner__gradient-right {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 80px;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__gradient-left {
-    left: 0;
-    background: linear-gradient(to right, {{ section.settings.gradient_color }} 0%, transparent 100%);
-  }
-
-  #ImageBannerProduct-{{ section.id }} .banner__gradient-right {
-    right: 0;
-    background: linear-gradient(to left, {{ section.settings.gradient_color }} 0%, transparent 100%);
+    min-height: 670px;
+    display: flex;
+    align-items: stretch;
+    background-color: #1a1a1a;
+    {%- liquid
+      assign banner_image = 'Finisher_banner_visual_2.0_desktop.png.png' | asset_url
+      if section.settings.image != blank
+        assign banner_image = section.settings.image | image_url: width: 2000
+      endif
+    -%}
+    background-image: url('{{ banner_image }}');
+    background-size: cover;
+    background-position: {{ section.settings.image_position }};
+    background-repeat: no-repeat;
+    box-shadow: 
+      inset 0 0 60px 0 #E6FE52, 
+      inset 0 0 80px 36px rgba(167, 241, 117, 0.9);
   }
 
   @media screen and (max-width: 749px) {
-    #ImageBannerProduct-{{ section.id }} .banner__gradient-left,
-    #ImageBannerProduct-{{ section.id }} .banner__gradient-right {
-      width: 40px;
+    {%- if section.settings.mobile_image != blank -%}
+    #ImageBannerProduct-{{ section.id }} .banner__media {
+      background-image:
+        linear-gradient(to right,  rgba(167, 241, 117, 0.85) 0%, transparent 15%),
+        linear-gradient(to left,   rgba(167, 241, 117, 0.85) 0%, transparent 15%),
+        linear-gradient(to bottom, rgba(167, 241, 117, 0.85) 0%, transparent 15%),
+        linear-gradient(to top,    rgba(167, 241, 117, 0.85) 0%, transparent 15%),
+        url('{{ section.settings.mobile_image | image_url: width: 800 }}');
     }
+    {%- endif -%}
   }
 
-  /* Full overlay — header at top, product block at bottom */
+  /* ── Full overlay: column, space-between ── */
   #ImageBannerProduct-{{ section.id }} .banner__content {
     position: absolute;
-    inset: 0;
+    top: 0; left: 0; right: 0; bottom: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 48px 24px 40px;
-    z-index: 3;
-    text-align: center;
+    padding: 48px 16px 48px;
   }
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__content {
-      padding: 64px 48px 56px;
+      padding: 80px 48px 80px;
     }
   }
 
-  /* ---- Header block (heading + subheading) ---- */
+
+  /* ── Heading block ── */
   #ImageBannerProduct-{{ section.id }} .banner__header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 16px;
+    text-align: center;
+    max-width: 550px;
+    width: 100%;
   }
 
-  /* Heading: NinetiesHeadliner, NOT italic */
+  @media screen and (min-width: 750px) {
+    #ImageBannerProduct-{{ section.id }} .banner__header {
+      gap: 24px;
+    }
+  }
+
   #ImageBannerProduct-{{ section.id }} .banner__heading {
     font-family: 'NinetiesHeadliner', sans-serif !important;
     font-style: normal !important;
-    font-weight: 700;
-    font-size: 38px;
-    line-height: 1.12;
-    color: {{ section.settings.text_color }};
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.0;
+    color: #ffffff;
     margin: 0;
   }
 
@@ -112,237 +106,302 @@
     }
   }
 
-  /* Subheading: PerfectlyNineties italic */
+  @media screen and (min-width: 1200px) {
+    #ImageBannerProduct-{{ section.id }} .banner__heading {
+      font-size: 61px;
+    }
+  }
+
   #ImageBannerProduct-{{ section.id }} .banner__subheading {
-    font-family: 'PerfectlyNineties', serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: 19px;
-    line-height: 1.4;
-    color: {{ section.settings.text_color }};
-    opacity: 0.95;
+    font-family: 'BasierCircle', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.38;
+    color: rgba(255, 255, 255, 0.8);
     margin: 0;
+    max-width: 420px;
   }
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__subheading {
-      font-size: 22px;
+      font-size: 16px;
     }
   }
 
-  /* ---- Product block (badge → big title → desc → price → button) ---- */
-  #ImageBannerProduct-{{ section.id }} .banner__product-block {
+  /* ── Product card ── */
+  #ImageBannerProduct-{{ section.id }} .banner__card {
+    background: #ffffff;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 12px;
+    gap: 16px;
+    padding: 16px;
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
+    flex-shrink: 0;
+    align-self: center;
   }
 
-  /* Badge */
-  #ImageBannerProduct-{{ section.id }} .banner__badge {
-    font-family: 'BasierCircle', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #a3e363;
-    background: rgba(255, 255, 255, 0.18);
-    padding: 6px 14px;
-    border-radius: 4px;
-    display: inline-block;
+  @media screen and (min-width: 750px) {
+    #ImageBannerProduct-{{ section.id }} .banner__card {
+      gap: 24px;
+      padding: 24px;
+    }
   }
 
-  /* Large product name */
-  #ImageBannerProduct-{{ section.id }} .banner__product-name {
+  #ImageBannerProduct-{{ section.id }} .banner__card-inner {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    #ImageBannerProduct-{{ section.id }} .banner__card-inner {
+      gap: 24px;
+    }
+  }
+
+  /* Product image: square, fixed size */
+  #ImageBannerProduct-{{ section.id }} .banner__card-image {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 750px) {
+    #ImageBannerProduct-{{ section.id }} .banner__card-image {
+      width: 140px;
+      height: 140px;
+    }
+  }
+
+  #ImageBannerProduct-{{ section.id }} .banner__card-image img,
+  #ImageBannerProduct-{{ section.id }} .banner__card-image svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Right-side content column */
+  #ImageBannerProduct-{{ section.id }} .banner__card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    #ImageBannerProduct-{{ section.id }} .banner__card-content {
+      gap: 16px;
+    }
+  }
+
+  #ImageBannerProduct-{{ section.id }} .banner__card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  #ImageBannerProduct-{{ section.id }} .banner__card-title {
     font-family: 'NinetiesHeadliner', sans-serif !important;
     font-style: normal !important;
-    font-weight: 700;
-    font-size: 68px;
+    font-weight: 400;
+    font-size: 20px;
     line-height: 1.0;
-    color: {{ section.settings.text_color }};
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #0f1015;
     margin: 0;
   }
 
   @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__product-name {
-      font-size: 84px;
+    #ImageBannerProduct-{{ section.id }} .banner__card-title {
+      font-size: 31px;
     }
   }
 
-  /* Description */
-  #ImageBannerProduct-{{ section.id }} .banner__product-description {
+  #ImageBannerProduct-{{ section.id }} .banner__card-desc {
     font-family: 'BasierCircle', sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
-    color: {{ section.settings.text_color }};
-    opacity: 0.9;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.38;
+    color: #334155;
     margin: 0;
   }
 
-  /* Price */
-  #ImageBannerProduct-{{ section.id }} .banner__product-price {
+  @media screen and (min-width: 750px) {
+    #ImageBannerProduct-{{ section.id }} .banner__card-desc {
+      font-size: 16px;
+    }
+  }
+
+  /* Price row */
+  #ImageBannerProduct-{{ section.id }} .banner__card-price {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    align-items: baseline;
+    font-family: 'BasierCircle', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.08;
+    text-transform: uppercase;
+    color: #0f1015;
   }
 
-  #ImageBannerProduct-{{ section.id }} .banner__price-compare {
-    font-family: 'BasierCircle', sans-serif;
-    font-size: 16px;
-    color: {{ section.settings.text_color }};
-    opacity: 0.55;
+  @media screen and (min-width: 750px) {
+    #ImageBannerProduct-{{ section.id }} .banner__card-price {
+      font-size: 16px;
+    }
+  }
+
+  #ImageBannerProduct-{{ section.id }} .banner__card-price-compare {
     text-decoration: line-through;
+    opacity: 0.6;
+    margin-right: 4px;
   }
 
-  #ImageBannerProduct-{{ section.id }} .banner__price-current {
-    font-family: 'BasierCircle', sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    color: {{ section.settings.text_color }};
-  }
-
-  /* Form fills container width */
-  #ImageBannerProduct-{{ section.id }} .banner__form {
+  /* CTA button — full width */
+  #ImageBannerProduct-{{ section.id }} .banner__card-form {
     width: 100%;
   }
 
-  /* Add to cart button */
-  #ImageBannerProduct-{{ section.id }} .banner__add-to-cart {
+  #ImageBannerProduct-{{ section.id }} .banner__card-cta {
     display: block;
     width: 100%;
-    background: #E6FE52;
-    color: #0f1015;
+    background: {{ section.settings.button_color }};
+    color: {{ section.settings.button_text_color }};
     border: none;
     border-radius: 4px;
-    padding: 14px 24px;
+    padding: 8px 32px;
     font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
     font-size: 18px;
-    font-weight: 700;
+    line-height: 1.38;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    line-height: 1.08;
+    letter-spacing: 0.18px;
     cursor: pointer;
-    transition: opacity 0.2s ease;
     text-align: center;
     text-decoration: none;
+    transition: opacity 0.2s ease;
   }
 
-  #ImageBannerProduct-{{ section.id }} .banner__add-to-cart:hover {
+  #ImageBannerProduct-{{ section.id }} .banner__card-cta:hover {
     opacity: 0.88;
   }
 
-  #ImageBannerProduct-{{ section.id }} .banner__add-to-cart[disabled] {
+  #ImageBannerProduct-{{ section.id }} .banner__card-cta[disabled] {
     opacity: 0.6;
     cursor: not-allowed;
   }
+
+  /* Placeholder card when no product selected */
+  #ImageBannerProduct-{{ section.id }} .banner__card--placeholder .banner__card-image {
+    background: #f1f5f9;
+  }
 {%- endstyle -%}
+
+{%- assign product = section.settings.product -%}
 
 <div id="ImageBannerProduct-{{ section.id }}" class="image-banner-product section-{{ section.id }}-padding">
   <div class="banner__media">
-    {%- if section.settings.image != blank -%}
-      {%- if section.settings.mobile_image != blank -%}
-        <picture>
-          <source media="(max-width: 749px)" srcset="{{ section.settings.mobile_image | image_url: width: 800 }} 800w,
-                                                      {{ section.settings.mobile_image | image_url: width: 1200 }} 1200w"
-                  sizes="100vw">
-          <img
-            src="{{ section.settings.image | image_url: width: 2000 }}"
-            srcset="{{ section.settings.image | image_url: width: 1200 }} 1200w,
-                    {{ section.settings.image | image_url: width: 1600 }} 1600w,
-                    {{ section.settings.image | image_url: width: 2000 }} 2000w,
-                    {{ section.settings.image | image_url: width: 2400 }} 2400w,
-                    {{ section.settings.image | image_url: width: 3000 }} 3000w"
-            sizes="100vw"
-            width="{{ section.settings.image.width }}"
-            height="{{ section.settings.image.height }}"
-            alt="{{ section.settings.image.alt | escape }}"
-            loading="lazy"
-          >
-        </picture>
-      {%- else -%}
-        <img
-          src="{{ section.settings.image | image_url: width: 2000 }}"
-          srcset="{{ section.settings.image | image_url: width: 800 }} 800w,
-                  {{ section.settings.image | image_url: width: 1200 }} 1200w,
-                  {{ section.settings.image | image_url: width: 1600 }} 1600w,
-                  {{ section.settings.image | image_url: width: 2000 }} 2000w,
-                  {{ section.settings.image | image_url: width: 2400 }} 2400w,
-                  {{ section.settings.image | image_url: width: 3000 }} 3000w"
-          sizes="100vw"
-          width="{{ section.settings.image.width }}"
-          height="{{ section.settings.image.height }}"
-          alt="{{ section.settings.image.alt | escape }}"
-          loading="lazy"
-        >
-      {%- endif -%}
-    {%- else -%}
-      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
-    {%- endif -%}
-
-    {%- if section.settings.show_gradient -%}
-      <div class="banner__gradient-left"></div>
-      <div class="banner__gradient-right"></div>
-    {%- endif -%}
+    {%- comment -%}Background image + glow are handled via CSS background-image layers above{%- endcomment -%}
 
     <div class="banner__content">
-      <!-- Top: heading + subheading -->
+
+      <!-- Heading block -->
       <div class="banner__header">
         {%- if section.settings.heading != blank -%}
           <div class="banner__heading">{{ section.settings.heading }}</div>
         {%- endif -%}
-            {%- if section.settings.subheading != blank -%}
+        {%- if section.settings.subheading != blank -%}
           <div class="banner__subheading">{{ section.settings.subheading }}</div>
         {%- endif -%}
       </div>
 
-      <!-- Bottom: product info (badge, large title, desc, price, button) -->
-      {%- assign product = section.settings.product -%}
-      <div class="banner__product-block">
-        {%- if section.settings.badge_text != blank -%}
-          <div class="banner__badge">✦ {{ section.settings.badge_text }} ✦</div>
-        {%- endif -%}
+      <!-- Product card -->
+      {%- if product != blank or section.settings.show_placeholder_card -%}
+        <div class="banner__card{% if product == blank %} banner__card--placeholder{% endif %}">
+          <div class="banner__card-inner">
 
-        <div class="banner__product-name">
-          {%- if section.settings.product_title != blank -%}
-            {{ section.settings.product_title }}
-          {%- elsif product != blank -%}
-            {{ product.title }}
-          {%- endif -%}
-        </div>
+            <!-- Product image -->
+            <div class="banner__card-image">
+              {%- if product != blank and product.featured_image != blank -%}
+                <img
+                  src="{{ product.featured_image | image_url: width: 340 }}"
+                  srcset="{{ product.featured_image | image_url: width: 200 }} 200w,
+                          {{ product.featured_image | image_url: width: 340 }} 340w,
+                          {{ product.featured_image | image_url: width: 500 }} 500w"
+                  sizes="(min-width: 750px) 140px, 100px"
+                  width="{{ product.featured_image.width }}"
+                  height="{{ product.featured_image.height }}"
+                  alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
 
-        {%- if section.settings.product_description != blank -%}
-          <div class="banner__product-description">{{ section.settings.product_description }}</div>
-        {%- endif -%}
+            <!-- Text content -->
+            <div class="banner__card-content">
+              <div class="banner__card-text">
+                <div class="banner__card-title">
+                  {%- if section.settings.product_title != blank -%}
+                    {{ section.settings.product_title }}
+                  {%- elsif product != blank -%}
+                    {{ product.title }}
+                  {%- else -%}
+                    Super-host pack
+                  {%- endif -%}
+                </div>
 
-        {%- if product != blank -%}
-          <div class="banner__product-price">
-            {%- if product.compare_at_price > product.price -%}
-              <span class="banner__price-compare">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
-            {%- endif -%}
-            <span class="banner__price-current">{{ product.price | money_without_trailing_zeros }}</span>
+                {%- if section.settings.product_description != blank -%}
+                  <div class="banner__card-desc">{{ section.settings.product_description }}</div>
+                {%- endif -%}
+              </div>
+
+              {%- if product != blank -%}
+                <div class="banner__card-price">
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="banner__card-price-compare">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                  {%- endif -%}
+                  <span class="banner__card-price-current">{{ product.price | money_without_trailing_zeros }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+
           </div>
 
-          {%- form 'product', product, id: 'product-form-banner-{{ section.id }}', class: 'banner__form' -%}
-            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-            <button
-              type="submit"
-              name="add"
-              class="banner__add-to-cart"
-              {%- unless product.selected_or_first_available_variant.available %} disabled{%- endunless -%}
-            >
-              {%- if product.selected_or_first_available_variant.available -%}
-                {{ section.settings.button_text | default: 'ADD TO CART' }}
-              {%- else -%}
-                Sold Out
-              {%- endif -%}
-            </button>
-          {%- endform -%}
-        {%- endif -%}
-      </div>
+          <!-- CTA button -->
+          {%- if product != blank -%}
+            {%- form 'product', product, id: 'product-form-banner-{{ section.id }}', class: 'banner__card-form' -%}
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              <button
+                type="submit"
+                name="add"
+                class="banner__card-cta"
+                {%- unless product.selected_or_first_available_variant.available %} disabled{%- endunless -%}
+              >
+                {%- if product.selected_or_first_available_variant.available -%}
+                  {{ section.settings.button_text | default: 'ADD TO CART' }}
+                {%- else -%}
+                  Sold Out
+                {%- endif -%}
+              </button>
+            {%- endform -%}
+          {%- else -%}
+            <a href="#" class="banner__card-cta">{{ section.settings.button_text | default: 'ADD TO CART' }}</a>
+          {%- endif -%}
+
+        </div>
+      {%- endif -%}
+
     </div>
+
+
   </div>
 </div>
 
@@ -363,13 +422,13 @@
       "type": "image_picker",
       "id": "image",
       "label": "Desktop Image",
-      "info": "Recommended: 2000px wide"
+      "info": "Recommended: 2000px wide. Falls back to Finisher_banner_visual_2.0_desktop.png.png if blank."
     },
     {
       "type": "image_picker",
       "id": "mobile_image",
       "label": "Mobile Image (Optional)",
-      "info": "Optional: Different image for mobile"
+      "info": "Falls back to Desktop Image if blank."
     },
     {
       "type": "select",
@@ -399,21 +458,8 @@
       "default": "At work, after movement, with food, between meetings, alone or with friends."
     },
     {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text Color",
-      "default": "#ffffff"
-    },
-    {
       "type": "header",
-      "content": "Product Block"
-    },
-    {
-      "type": "text",
-      "id": "badge_text",
-      "label": "Badge Text",
-      "default": "LIMITED STOCK",
-      "info": "Leave blank to hide badge"
+      "content": "Product Card"
     },
     {
       "type": "product",
@@ -424,13 +470,13 @@
       "type": "text",
       "id": "product_title",
       "label": "Product Title Override",
-      "info": "Leave blank to use product title"
+      "info": "Leave blank to use the product title"
     },
     {
       "type": "textarea",
       "id": "product_description",
       "label": "Product Description",
-      "default": "Four flavours. Four states. One 24-pack."
+      "default": "Six of each in a 24-pack for your inner circle."
     },
     {
       "type": "text",
@@ -442,35 +488,19 @@
       "type": "color",
       "id": "button_color",
       "label": "Button Color",
-      "default": "#E4F54A"
+      "default": "#E6FE52"
     },
     {
       "type": "color",
       "id": "button_text_color",
       "label": "Button Text Color",
-      "default": "#000000"
+      "default": "#0f1015"
     },
     {
       "type": "checkbox",
       "id": "show_placeholder_card",
       "label": "Show placeholder card when no product selected",
       "default": true
-    },
-    {
-      "type": "header",
-      "content": "Gradient Overlay"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_gradient",
-      "label": "Show side gradients",
-      "default": true
-    },
-    {
-      "type": "color",
-      "id": "gradient_color",
-      "label": "Gradient Color",
-      "default": "#C5E87C"
     },
     {
       "type": "header",

@@ -44,6 +44,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    padding-bottom: 40px;
   }
 
   /* Left newsletter column — fixed 380px */
@@ -77,14 +78,15 @@
   }
 
   .elder-footer__column--products {
-    width: 224px;
+    width: 280px;
+    white-space: nowrap;
   }
 
   /* Column headings: NinetiesHeadliner 22.5px, white, uppercase, tracking */
   .elder-footer__heading {
     font-family: 'NinetiesHeadliner', sans-serif !important;
     font-size: 22.5px;
-    font-weight: 700;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.225px;
     line-height: 1.08;
@@ -96,17 +98,18 @@
   .elder-footer__newsletter-text {
     font-family: 'BasierCircle', sans-serif;
     font-size: 14px;
-    line-height: 1.42;
+    line-height: 1.38;
     color: #94a3b8;
-    margin: 8px 0 16px;
+    margin: 8px 0 0;
   }
 
-  /* Email input + submit row: gap 4px */
+  /* Email input + submit row: gap 4px, 16px top (from subtext), 40px bottom (to description) */
   .elder-footer__newsletter-form {
     display: flex;
     gap: 4px;
     align-items: center;
-    margin-bottom: 24px;
+    margin-top: 16px;
+    margin-bottom: 40px;
   }
 
   /* Input: 260px wide, bg #0f1015, rounded 4px, padding 12px 16px */
@@ -161,18 +164,16 @@
   .elder-footer__description {
     font-family: 'BasierCircle', sans-serif;
     font-size: 14px;
-    line-height: 1.42;
+    line-height: 1.38;
     color: #94a3b8;
     margin: 0;
   }
 
-  /* Social icons row: 32px icons, 16px gap between */
+  /* Social icons row: 32px icons, 40px gap between — matches Figma icon spacing */
   .elder-footer__social {
     display: flex;
-    justify-content:space-between;
-    width:110px;
-    gap: 16px;
-    margin: 16px 0 24px;
+    gap: 40px;
+    margin: 16px 0 40px;
   }
 
   .elder-footer__social-link {
@@ -199,14 +200,15 @@
     font-weight: 400;
     color: #a3e363;
     line-height: 1.08;
+    letter-spacing: 0.225px;
     margin: 0;
   }
 
-  /* Contact links: icon 18px + BasierCircle 14px #94a3b8, gap 8px */
+  /* Contact links: icon 18px + BasierCircle 14px #94a3b8, gap 16px between items */
   .elder-footer__contact-links {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
     margin-top: 16px;
   }
 
@@ -232,7 +234,7 @@
     flex-shrink: 0;
   }
 
-  /* Info & product links: BasierCircle 14px, #94a3b8 */
+  /* Info links: BasierCircle 14px, #94a3b8, 24px gap from heading, 10px between items */
   .elder-footer__links {
     list-style: none;
     padding: 0;
@@ -242,8 +244,10 @@
     gap: 10px;
   }
 
+  /* Products links: 32px gap from heading, 16px between items */
   .elder-footer__links--products {
     gap: 16px;
+    margin-top: 32px;
   }
 
   .elder-footer__link,
@@ -279,14 +283,14 @@
     white-space: nowrap;
   }
 
-  /* Bottom bar: 1px border rgba(100,116,139,0.4), 25px padding-top */
+  /* Bottom bar: 1px border rgba(100,116,139,0.4), 25px padding-top — no extra margin, grid has pb-40px */
   .elder-footer__bottom {
     border-top: 1px solid rgba(100, 116, 139, 0.4);
-    margin-top: 80px;
+    margin-top: 0;
     padding-top: 25px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0;
   }
 
   /* Copyright: BasierCircle 12.8px, #f4fbf3 */
@@ -360,6 +364,12 @@
 
     .elder-footer__bottom {
       margin-top: 40px;
+      gap: 0;
+    }
+
+    .elder-footer__social {
+      gap: 16px;
+      margin-bottom: 24px;
     }
   }
 

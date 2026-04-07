@@ -74,7 +74,7 @@
     line-height: 100%;
   }
 
- 
+
 
   @media screen and (min-width: 750px) {
     .list-menu__item--link {
@@ -104,6 +104,60 @@
     .header--top-left .header__inline-menu > .list-menu--inline {
       justify-content: center;
     }
+  }
+
+  /* ── Header fonts ─────────────────────────────────────── */
+
+  /* Nav links — Perfectly Nineties Regular 18px per Figma */
+  .header__inline-menu .list-menu__item,
+  .header__inline-menu .list-menu__item--link,
+  .header__inline-menu a {
+    font-family: 'Perfectly Nineties', sans-serif !important;
+    font-weight: 400;
+    font-style: normal !important;
+    font-size: 18px;
+    letter-spacing: 0.18px;
+  }
+
+  /* "Get in touch" utility link */
+  .header__menu-item,
+  .header__menu-item p {
+    font-family: 'Perfectly Nineties', sans-serif !important;
+    font-weight: 400;
+    font-style: normal !important;
+    font-size: 18px;
+    letter-spacing: 0.18px;
+  }
+
+  /* Cart "Bag (x)" label */
+  .header__icon-cart-label {
+    font-family: 'Perfectly Nineties', sans-serif !important;
+    font-weight: 400;
+    font-style: normal !important;
+    font-size: 18px;
+    letter-spacing: 0.18px;
+  }
+
+  /* Discount modal */
+  .header-discount-modal__title {
+    font-family: 'NinetiesHeadliner', sans-serif;
+    font-weight: 400;
+  }
+
+  .header-discount-modal__sub {
+    font-family: 'Perfectly Nineties', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .header-discount-modal__submit {
+    font-family: 'NinetiesHeadliner', sans-serif;
+    font-weight: 400;
+  }
+
+  .header-discount-modal__input {
+    font-family: 'NinetiesHeadliner', sans-serif;
+    font-weight: 400;
   }
 </style>
 
@@ -270,7 +324,11 @@
     {%- endif -%}
 
     <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
-      {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 or section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+      {%- if section.settings.enable_country_selector
+        and localization.available_countries.size > 1
+        or section.settings.enable_language_selector
+        and localization.available_languages.size > 1
+      -%}
         <div class="desktop-localization-wrapper">
           {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
             <localization-form class="small-hide medium-hide" data-prevent-hide>

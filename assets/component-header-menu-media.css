@@ -45,9 +45,11 @@
     align-items: stretch;
   }
 
-  .header__submenu--with-featured > li.header__submenu-item--featured .header__submenu-link__figure--featured {    width: 100%;
+  .header__submenu--with-featured > li.header__submenu-item--featured .header__submenu-link__figure--featured {
+    width: 100%;
     height: 448px;
-    min-height: 0;
+    flex-shrink: 0;
+    overflow: hidden;
   }
 
   .header__submenu--with-media > li:has(> details) {
@@ -125,6 +127,7 @@
   margin-inline: 0;
 }
 
+/* ---- Base image (layer 1 — always visible, no scale) ---- */
 .header__submenu-link__image {
   position: absolute;
   width: 100%;
@@ -133,37 +136,41 @@
   left: 0;
   object-fit: contain;
   display: block;
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
+  z-index: 1;
 }
 
-/* ---- Overlay (white flash on hover, matches manual-product cards) ---- */
+/* ---- Hover image (layer 2 — scaled, fades in on hover) ---- */
+.header__submenu-link__image--hover {
+  transform: scale(1.1);
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+}
+
+/* ---- White overlay (layer 3 — fades in on hover) ---- */
 .header__submenu-link__overlay {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
-  background: rgb(255 255 255);
+  background: rgba(255, 255, 255, 0.18);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
 }
 
-/* ---- Hover: image scale + overlay ---- */
+/* ---- Hover: fade in scaled image + white overlay together ---- */
 @media (hover: hover) {
-  .header__submenu-link--media:hover .header__submenu-link__image {
-    transform: scale(1.06);
+  .header__submenu-link--media:hover .header__submenu-link__image--hover {
+    opacity: 1;
   }
 
   .header__submenu-link--media:hover .header__submenu-link__overlay {
-    opacity: 0.32;
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header__submenu-link__image {
-    transition: none;
-  }
-  .header__submenu-link__overlay {
+  .header__submenu-link__image--hover {
     transition: none;
   }
 }
@@ -179,6 +186,7 @@
 
 .header__submenu-link__title {
   font-family: 'NinetiesHeadliner', sans-serif !important;
+  font-style: normal !important;
   font-size: 22.5px;
   font-weight: 400;
   line-height: 1.08;
@@ -188,11 +196,12 @@
 }
 
 .header__submenu-link__subtitle {
-  font-family: var(--font-body-family, 'BasierCircle', sans-serif);
+  font-family: 'BasierCircle', sans-serif !important;
+  font-style: normal !important;
   font-size: 16px;
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
+  line-height: 1.38;
+  letter-spacing: 0em;
   text-transform: uppercase;
   color: #475569;
 }
@@ -202,6 +211,13 @@
   width: 100%;
   height: auto;
   margin-inline: 0;
+}
+
+.header__submenu-link__figure--featured .header__submenu-link__image,
+.header__submenu-link__figure--featured .header__submenu-link__image--hover {
+  height: 100%;
+  top: 0;
+  object-fit: cover;
 }
 
 /* ============================================================

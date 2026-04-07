@@ -61,11 +61,14 @@
 
   #m-section--{{ section.id }} .m-logo-text-item__text {
     margin: 0;
+    font-family: 'BasierCircle', sans-serif;
+    font-weight: 400;
     color: rgb(var(--color-foreground));
     line-height: 1.2;
     white-space: nowrap;
     font-size: {{ section.settings.text_size }}px;
-    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   @media screen and (max-width: 749px) {
@@ -342,7 +345,7 @@
       "min": 12,
       "max": 80,
       "unit": "px",
-      "default": 24,
+      "default": 20,
       "step": 2
     },
     {

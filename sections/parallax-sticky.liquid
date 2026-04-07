@@ -7,23 +7,79 @@
 -%}
 
 {%- style -%}
+  {%- liquid
+    assign bg_color = '#BCF569'
+  -%}
   #ParallaxSticky-{{ section.id }} {
-    --parallax-sticky-bg: {{ section.settings.background_color }};
+    --parallax-sticky-bg: {{ bg_color }};
     --parallax-sticky-panel-min: {{ panel_min_vh }}vh;
     --parallax-text-align: {{ section.settings.text_alignment }};
     --content-z-index: {{ section.settings.content_z_index }};
     --page-width: {{ settings.page_width | divided_by: 10 }}rem;
   }
 
+  #ParallaxSticky-{{ section.id }} .parallax-sticky__sticky {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(to right, #E6FE52, #A7F175);
+    box-shadow: 
+      inset 0 0 60px 0 #E6FE52, 
+      inset 0 0 80px 36px rgba(167, 241, 117, 0.9);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
   #ParallaxSticky-{{ section.id }} .parallax-sticky__heading-line--primary {
     color: {{ section.settings.heading_primary_color }};
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-size: 68px;
+    text-transform: uppercase;
+    letter-spacing: 0em;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0%;
+    transform: rotate(-2.5deg);
+    display: block;
   }
 
   #ParallaxSticky-{{ section.id }} .parallax-sticky__heading-line--secondary {
     color: {{ section.settings.heading_secondary_color }};
-    font-family: var(--font-heading-family);
+    font-family: 'Perfectly Nineties', serif !important;
+    font-size: 48px;
     font-style: italic;
+    font-weight: 100;
+    line-height: 100%;
+    letter-spacing: -1%;
+    transform: rotate(-2.5deg);
+    display: block;
+  }
+
+
+
+  #ParallaxSticky-{{ section.id }} .parallax-sticky__text p{
+    color: #121212;
+    font-family: 'BasierCircle', sans-serif !important;
+    font-size: 16px;
+    line-height: 139%;
+    font-weight:400;
+    letter-spacing:0em;
+    margin: 2.5rem auto 3rem;
+  }
+
+  #ParallaxSticky-{{ section.id }} .parallax-sticky__link {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
     font-weight: 400;
+    font-size: 16px;
+    letter-spacing: -2%;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #121212;
+    transition: opacity 0.2s ease;
+  }
+
+  #ParallaxSticky-{{ section.id }} .parallax-sticky__link:hover {
+    opacity: 0.7;
   }
 
   #ParallaxSticky-{{ section.id }} .section-{{ section.id }}-padding {
@@ -41,13 +97,13 @@
 
 <div
   id="ParallaxSticky-{{ section.id }}"
-  class="parallax-sticky color-{{ section.settings.color_scheme }} gradient"
+  class="parallax-sticky"
   data-parallax-sticky-root
   data-parallax-max="{{ section.settings.parallax_max_distance }}"
   style="min-height: {{ section_height_vh }}vh;"
 >
   <div class="parallax-sticky__sticky">
-    <div class="parallax-sticky__bg" aria-hidden="true"></div>
+    {%- comment -%}Background color and border-glow gradient are handled via ID-specific CSS above on the sticky panel{%- endcomment -%}
 
     <div class="parallax-sticky__canvas">
       <div class="parallax-sticky__layers">
@@ -98,7 +154,10 @@
                       class: 'parallax-sticky__img'
                   }}
                 {%- else -%}
-                  <div class="parallax-sticky__placeholder" style="aspect-ratio: 3/4;background:rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;">
+                  <div
+                    class="parallax-sticky__placeholder"
+                    style="aspect-ratio: 3/4;background:rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;"
+                  >
                     {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
                   </div>
                 {%- endif -%}
@@ -121,12 +180,18 @@
           </h2>
         {%- endif -%}
         {%- if section.settings.heading_primary != blank -%}
-          <div class="parallax-sticky__heading h1 parallax-sticky__heading-line parallax-sticky__heading-line--primary" aria-hidden="true">
+          <div
+            class="parallax-sticky__heading h1 parallax-sticky__heading-line parallax-sticky__heading-line--primary"
+            aria-hidden="true"
+          >
             {{ section.settings.heading_primary }}
           </div>
         {%- endif -%}
         {%- if section.settings.heading_secondary != blank -%}
-          <div class="parallax-sticky__heading h1 parallax-sticky__heading-line parallax-sticky__heading-line--secondary" aria-hidden="true">
+          <div
+            class="parallax-sticky__heading h1 parallax-sticky__heading-line parallax-sticky__heading-line--secondary"
+            aria-hidden="true"
+          >
             {{ section.settings.heading_secondary }}
           </div>
         {%- endif -%}
@@ -163,7 +228,7 @@
       "type": "color",
       "id": "background_color",
       "label": "Background color",
-      "default": "#B6FF79"
+      "default": "#E6FE52"
     },
     {
       "type": "range",
@@ -333,8 +398,8 @@
           "type": "range",
           "id": "anchor_y",
           "min": 0,
-          "max": 100,
-          "step": 1,
+          "max": 200,
+          "step": 2,
           "unit": "%",
           "label": "Vertical anchor",
           "info": "0% = top, 100% = bottom of the sticky panel.",
@@ -407,7 +472,7 @@
           "type": "floating_image",
           "settings": {
             "anchor_x": 12,
-            "anchor_y": 55,
+            "anchor_y": 56,
             "image_width_percent": 22,
             "image_width_mobile_percent": 36,
             "parallax_speed": 0.6,

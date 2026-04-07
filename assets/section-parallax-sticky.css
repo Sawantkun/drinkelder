@@ -101,9 +101,12 @@
   pointer-events: auto;
 }
 
-.parallax-sticky__heading {
-  margin: 0 0 1rem;
-  line-height: 1.05;
+
+
+@media screen and (max-width: 749px) {
+  .parallax-sticky__heading {
+    font-size: 39.06px;
+  }
 }
 
 .parallax-sticky__heading-line {
@@ -117,19 +120,9 @@
   margin-right: auto;
 }
 
-.parallax-sticky__text {
-  margin: 0 0 1.6rem;
-  max-width: 36rem;
-  margin-left: auto;
-  margin-right: auto;
-}
 
-.parallax-sticky__link {
-  display: inline-block;
-  font-weight: 600;
-  text-decoration: none;
-  letter-spacing: 0.06em;
-}
+
+
 
 .parallax-sticky__link:hover {
   text-decoration: underline;

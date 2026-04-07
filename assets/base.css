@@ -875,14 +875,60 @@ summary::-webkit-details-marker {
   margin-top: 0;
 }
 
-.subtitle {
-  font-size: 1.8rem;
-  line-height: calc(1 + 0.8 / var(--font-body-scale));
-  letter-spacing: 0.06rem;
-  color: rgba(var(--color-foreground), 0.7);
+/* ── Homepage section headings — Figma type scale ──────────────
+   Section titles across best-sellers, packs, ingredients, as-seen
+   use NinetiesHeadliner 48.83px, line-height 1.08 per Figma.
+   ─────────────────────────────────────────────────────────────── */
+.collection__title .title,
+.collection__title h2,
+.title-wrapper .title {
+  font-family: 'NinetiesHeadliner', sans-serif !important;
+  font-weight: 400;
+  font-size: 48.83px;
+  line-height: 1.08;
+  letter-spacing: 0;
 }
-.subtitle p{
-  font-family: "Perfectly Ninetees"  !important;
+
+@media screen and (max-width: 749px) {
+  .collection__title .title,
+  .collection__title h2,
+  .title-wrapper .title {
+    font-size: 31.25px;
+  }
+}
+
+/* Section subtitle / description below the title */
+.collection__description,
+.collection__description p {
+  font-family: 'Perfectly Nineties', sans-serif !important;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.38;
+  color: #475569;
+  letter-spacing: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .collection__description,
+  .collection__description p {
+    font-size: 16px;
+  }
+}
+
+.subtitle {
+  font-family: 'Perfectly Nineties', sans-serif !important;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.38;
+  letter-spacing: 0;
+  color: #475569;
+}
+.subtitle p {
+  font-family: 'Perfectly Nineties', sans-serif !important;
+  font-style: italic;
+  font-weight: 300;
 }
 
 .subtitle--small {

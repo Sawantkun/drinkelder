@@ -1,3 +1,53 @@
+/* ── Statement section typography (Figma: Section - Statement) ── */
+.rich-text__heading {
+  font-family: 'NinetiesHeadliner', sans-serif !important;
+  font-weight: 400;
+  font-size: 61.04px;
+  line-height: 1;
+  color: inherit;
+}
+
+@media screen and (max-width: 749px) {
+  .rich-text__heading {
+    font-size: 39.06px;
+  }
+}
+
+/* Subtitle / caption in the statement section */
+.rich-text__caption {
+  font-family: 'Perfectly Nineties', sans-serif !important;
+  font-weight: 100;
+  font-style: italic;
+  font-size: 48.83px;
+  line-height: 1.08;
+  letter-spacing: -0.4883px;
+}
+
+@media screen and (max-width: 749px) {
+  .rich-text__caption {
+    font-size: 31.25px;
+  }
+}
+
+/* Body copy */
+.rich-text__text,
+.rich-text__text p {
+  font-family: 'BasierCircle', sans-serif !important;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.39;
+  letter-spacing: -0.32px;
+}
+
+/* "Read more" / text CTA links */
+.rich-text__blocks a {
+  font-family: 'NinetiesHeadliner', sans-serif !important;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.16px;
+  text-transform: uppercase;
+}
+
 .rich-text {
   z-index: 1;
 }

@@ -14,7 +14,7 @@
   }
   
   /* Pause on hover or when paused modifier is applied */
-  .m-scrolling-promotion-section:hover .m-promotion--animated,
+  .m-scrolling-promotion:hover .m-promotion--animated,
   .m-scrolling-promotion--paused .m-promotion--animated {
     animation-play-state: paused;
   }

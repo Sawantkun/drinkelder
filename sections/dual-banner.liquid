@@ -96,18 +96,18 @@
     margin-top: 0.35rem;
     font-size: 20px;
     line-height: 1.38;
-    font-weight:300;
+    font-weight:100;
     color: inherit;
     opacity: 0.85;
   }
 
   @media screen and (max-width: 749px) {
     #shopify-section-{{ section.id }} .bundle-packs__header .title {
-      font-size: 30px;
+      font-size: 31.25px;
     }
 
     #shopify-section-{{ section.id }} .bundle-packs__subtitle {
-      font-size:15px;
+      font-size: 16px;
     }
   }
 
@@ -143,15 +143,28 @@
     overflow: hidden;
   }
 
+  /* Base image — normal flow, gives media div its height */
   #shopify-section-{{ section.id }} .bundle-pack__media img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
   }
 
-  #shopify-section-{{ section.id }} .bundle-pack__card:hover .bundle-pack__media img {
-    transform: scale(1.02);
+  /* Hover image — absolute, pre-scaled at 1.2, fades in on hover */
+  #shopify-section-{{ section.id }} .bundle-pack__media .bundle-pack__img--hover {
+    position: absolute;
+    inset: 0;
+    transform: scale(1.1);
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.35s ease;
+  }
+
+  @media (hover: hover) {
+    #shopify-section-{{ section.id }} .bundle-pack__card:hover .bundle-pack__img--hover {
+      opacity: 1;
+    }
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__content {
@@ -164,6 +177,7 @@
     flex-direction: column;
     padding: 2rem;
     color: {{ section.settings.card_text_color }};
+    z-index: 2;
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__text-content {
@@ -172,19 +186,21 @@
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__title {
-    font-size:61px;
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal;
+    font-size: 61.04px;
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1;
     margin: 80px 0 1rem;
     text-transform: none;
-    color:white;
+    color: white;
     white-space: normal;
   }
 
   @media screen and (max-width: 749px) {
     #shopify-section-{{ section.id }} .bundle-pack__title {
-      font-size: 45px;
-          margin: 45px 0 1rem
+      font-size: 39.06px;
+      margin: 45px 0 1rem;
     }
   }
 
@@ -356,6 +372,23 @@
                   width="{{ block.settings.custom_image.width }}"
                   height="{{ block.settings.custom_image.height }}"
                 >
+                <img
+                  srcset="
+                    {%- if block.settings.custom_image.width >= 375 -%}{{ block.settings.custom_image | image_url: width: 375 }} 375w,{%- endif -%}
+                    {%- if block.settings.custom_image.width >= 550 -%}{{ block.settings.custom_image | image_url: width: 550 }} 550w,{%- endif -%}
+                    {%- if block.settings.custom_image.width >= 750 -%}{{ block.settings.custom_image | image_url: width: 750 }} 750w,{%- endif -%}
+                    {%- if block.settings.custom_image.width >= 1100 -%}{{ block.settings.custom_image | image_url: width: 1100 }} 1100w,{%- endif -%}
+                    {{ block.settings.custom_image | image_url }} {{ block.settings.custom_image.width }}w
+                  "
+                  src="{{ block.settings.custom_image | image_url: width: 750 }}"
+                  sizes="(min-width: 990px) calc((100vw - 100px) / 2), calc(100vw - 30px)"
+                  alt=""
+                  loading="lazy"
+                  width="{{ block.settings.custom_image.width }}"
+                  height="{{ block.settings.custom_image.height }}"
+                  class="bundle-pack__img--hover"
+                  aria-hidden="true"
+                >
               {%- elsif bundle_product != blank and bundle_product.featured_media != blank -%}
                 <img
                   srcset="
@@ -371,6 +404,23 @@
                   loading="lazy"
                   width="{{ bundle_product.featured_media.width }}"
                   height="{{ bundle_product.featured_media.height }}"
+                >
+                <img
+                  srcset="
+                    {%- if bundle_product.featured_media.width >= 375 -%}{{ bundle_product.featured_media | image_url: width: 375 }} 375w,{%- endif -%}
+                    {%- if bundle_product.featured_media.width >= 550 -%}{{ bundle_product.featured_media | image_url: width: 550 }} 550w,{%- endif -%}
+                    {%- if bundle_product.featured_media.width >= 750 -%}{{ bundle_product.featured_media | image_url: width: 750 }} 750w,{%- endif -%}
+                    {%- if bundle_product.featured_media.width >= 1100 -%}{{ bundle_product.featured_media | image_url: width: 1100 }} 1100w,{%- endif -%}
+                    {{ bundle_product.featured_media | image_url }} {{ bundle_product.featured_media.width }}w
+                  "
+                  src="{{ bundle_product.featured_media | image_url: width: 750 }}"
+                  sizes="(min-width: 990px) calc((100vw - 100px) / 2), calc(100vw - 30px)"
+                  alt=""
+                  loading="lazy"
+                  width="{{ bundle_product.featured_media.width }}"
+                  height="{{ bundle_product.featured_media.height }}"
+                  class="bundle-pack__img--hover"
+                  aria-hidden="true"
                 >
               {%- else -%}
                 {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
@@ -392,7 +442,7 @@
                     {{ block.settings.pack_title_line_2 }}
                   {%- endif -%}
                 </h2>
-                
+
                 {%- if block.settings.pack_contents != blank -%}
                   <div class="bundle-pack__contents">{{ block.settings.pack_contents }}</div>
                 {%- endif -%}
@@ -411,7 +461,11 @@
                     </span>
                   </div>
 
-                  {%- assign product_form_id = 'bundle-pack-form-' | append: section.id | append: '-' | append: block.id -%}
+                  {%- assign product_form_id = 'bundle-pack-form-'
+                    | append: section.id
+                    | append: '-'
+                    | append: block.id
+                  -%}
                   <product-form data-section-id="{{ section.id }}">
                     {%- form 'product',
                       bundle_product,
@@ -475,15 +529,15 @@
 </div>
 
 <script>
-  (function() {
+  (function () {
     const sectionId = '{{ section.id }}';
     const section = document.getElementById('shopify-section-' + sectionId);
     if (!section) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    
+
     if (prefersReducedMotion) {
-      section.querySelectorAll('.lazy-load, .lazy-load-card').forEach(el => {
+      section.querySelectorAll('.lazy-load, .lazy-load-card').forEach((el) => {
         el.classList.add('is-visible');
       });
       return;
@@ -492,11 +546,11 @@
     const observerOptions = {
       root: null,
       rootMargin: '0px 0px -50px 0px',
-      threshold: 0.1
+      threshold: 0.1,
     };
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
@@ -510,7 +564,7 @@
     }
 
     const cards = section.querySelectorAll('[data-lazy-load-card]');
-    cards.forEach(card => {
+    cards.forEach((card) => {
       observer.observe(card);
     });
   })();

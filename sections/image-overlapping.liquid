@@ -29,90 +29,104 @@
   "
 >
   <div class="product-reveal-banner__fixed">
+
+    {%- comment -%} Background image {%- endcomment -%}
     {%- if section.settings.background_image != blank -%}
       <div class="product-reveal-banner__bg-image">
-        <img 
+        <img
           src="{{ section.settings.background_image | image_url: width: 2000 }}"
           alt=""
-          loading="lazy"
+          loading="eager"
           width="{{ section.settings.background_image.width }}"
           height="{{ section.settings.background_image.height }}"
         >
       </div>
     {%- endif -%}
 
-    <div class="product-reveal-banner__container">
-      {%- comment -%} Header Text {%- endcomment -%}
-      <div class="product-reveal-banner__header">
-        {%- if section.settings.heading != blank -%}
-          <h2 class="product-reveal-banner__heading">{{ section.settings.heading }}</h2>
-        {%- endif -%}
-        {%- if section.settings.subheading != blank -%}
-          <p class="product-reveal-banner__subheading">{{ section.settings.subheading }}</p>
-        {%- endif -%}
-      </div>
+    {%- comment -%} Dark overlay {%- endcomment -%}
+    <div class="product-reveal-banner__overlay" aria-hidden="true"></div>
 
-      {%- comment -%} Product Card {%- endcomment -%}
-      <div class="product-reveal-banner__product-card">
-        {%- if section.settings.badge_text != blank -%}
-          <div class="product-reveal-banner__badge">
-            {% comment %} <span class="product-reveal-banner__badge-icon">✦</span> {% endcomment %}
-            {{ section.settings.badge_text }}
-            {% comment %} <span class="product-reveal-banner__badge-icon">✦</span> {% endcomment %}
-          </div>
-        {%- endif -%}
+    {%- comment -%} Main content: top (header + discovery) / bottom (price + CTA) {%- endcomment -%}
+    <div class="product-reveal-banner__content">
 
-        {%- if section.settings.product_title != blank -%}
-          <h2 class="product-reveal-banner__product-title">{{ section.settings.product_title }}</h2>
-        {%- elsif product != blank -%}
-          <h2 class="product-reveal-banner__product-title">{{ product.title }}</h2>
-        {%- else -%}
-          <h2 class="product-reveal-banner__product-title">Discovery Pack</h2>
-        {%- endif -%}
+      {%- comment -%} TOP: heading, subtitle, badge, product name, description {%- endcomment -%}
+      <div class="product-reveal-banner__top">
 
-        {%- if section.settings.product_description != blank -%}
-          <span class="product-reveal-banner__product-description">{{ section.settings.product_description }}</span>
-        {%- elsif product != blank and product.description != blank -%}
-          <span class="product-reveal-banner__product-description">{{ product.description | strip_html | truncate: 100 }}</span>
-        {%- else -%}
-          <span class="product-reveal-banner__product-description">All four flavours. All four states.<br>One easy starting point.</span>
-        {%- endif -%}
-
-        <div class="product-reveal-banner__price">
-          {%- if product != blank -%}
-            {{ current_variant.price | money }}
-            {%- if current_variant.compare_at_price > current_variant.price -%}
-              <span class="product-reveal-banner__compare-price">{{ current_variant.compare_at_price | money }}</span>
-            {%- endif -%}
-          {%- else -%}
-            ₹600
+        <div class="product-reveal-banner__header">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="product-reveal-banner__heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.subheading != blank -%}
+            <p class="product-reveal-banner__subheading">{{ section.settings.subheading }}</p>
           {%- endif -%}
         </div>
 
-        {%- if product != blank and product.available -%}
-          {%- if product.variants.size == 1 -%}
-            <form action="{{ routes.cart_add_url }}" method="post" class="product-reveal-banner__form" id="product-reveal-form-{{ section.id }}">
-              <input type="hidden" name="id" value="{{ current_variant.id }}">
-              <input type="hidden" name="quantity" value="1">
-              <button type="submit" class="product-reveal-banner__button">
-                {{ section.settings.button_text | default: 'ADD TO CART' }}
-              </button>
-            </form>
-          {%- else -%}
-            <a href="{{ product.url }}" class="product-reveal-banner__button">
-              {{ section.settings.button_text | default: 'VIEW OPTIONS' }}
-            </a>
+        <div class="product-reveal-banner__discovery">
+          {%- if section.settings.badge_text != blank -%}
+            <div class="product-reveal-banner__badge">{{ section.settings.badge_text }}</div>
           {%- endif -%}
-        {%- elsif product != blank -%}
-          <button type="button" class="product-reveal-banner__button product-reveal-banner__button--disabled" disabled>
-            SOLD OUT
-          </button>
-        {%- else -%}
-          <button type="button" class="product-reveal-banner__button">
-            {{ section.settings.button_text | default: 'ADD TO CART' }}
-          </button>
-        {%- endif -%}
+
+          {%- if section.settings.product_title != blank -%}
+            <h2 class="product-reveal-banner__product-title">{{ section.settings.product_title }}</h2>
+          {%- elsif product != blank -%}
+            <h2 class="product-reveal-banner__product-title">{{ product.title }}</h2>
+          {%- else -%}
+            <h2 class="product-reveal-banner__product-title">Discovery Pack</h2>
+          {%- endif -%}
+
+          {%- if section.settings.product_description != blank -%}
+            <p class="product-reveal-banner__product-description">{{ section.settings.product_description }}</p>
+          {%- elsif product != blank and product.description != blank -%}
+            <p class="product-reveal-banner__product-description">{{ product.description | strip_html | truncate: 100 }}</p>
+          {%- else -%}
+            <p class="product-reveal-banner__product-description">All four flavours. All four states.<br>One easy starting point.</p>
+          {%- endif -%}
+        </div>
+
       </div>
+
+      {%- comment -%} BOTTOM: price + CTA button {%- endcomment -%}
+      <div class="product-reveal-banner__bottom">
+
+        <div class="product-reveal-banner__price">
+          {%- if product != blank -%}
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="product-reveal-banner__compare-price">{{ current_variant.compare_at_price | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+            <span>{{ current_variant.price | money_without_trailing_zeros }}</span>
+          {%- else -%}
+            <span>₹600</span>
+          {%- endif -%}
+        </div>
+
+        <div class="product-reveal-banner__cta-wrap">
+          {%- if product != blank and product.available -%}
+            {%- if product.variants.size == 1 -%}
+              <form action="{{ routes.cart_add_url }}" method="post" id="product-reveal-form-{{ section.id }}">
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="product-reveal-banner__button">
+                  {{ section.settings.button_text | default: 'ADD TO CART' }}
+                </button>
+              </form>
+            {%- else -%}
+              <a href="{{ product.url }}" class="product-reveal-banner__button">
+                {{ section.settings.button_text | default: 'VIEW OPTIONS' }}
+              </a>
+            {%- endif -%}
+          {%- elsif product != blank -%}
+            <button type="button" class="product-reveal-banner__button product-reveal-banner__button--disabled" disabled>
+              SOLD OUT
+            </button>
+          {%- else -%}
+            <button type="button" class="product-reveal-banner__button">
+              {{ section.settings.button_text | default: 'ADD TO CART' }}
+            </button>
+          {%- endif -%}
+        </div>
+
+      </div>
+
     </div>
   </div>
 </section>

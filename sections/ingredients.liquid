@@ -94,6 +94,17 @@
                           widths: '200, 300, 400, 500, 600, 800',
                           alt: block.settings.image.alt | default: block.settings.title | escape
                       }}
+                      {{
+                        block.settings.image
+                        | image_url: width: img_w
+                        | image_tag:
+                          loading: 'lazy',
+                          class: 'ingredient-showcase__img ingredient-showcase__img--hover',
+                          sizes: '(min-width: 990px) 200px, 30vw',
+                          widths: '200, 300, 400, 500, 600, 800',
+                          alt: '',
+                          aria-hidden: 'true'
+                      }}
                     {%- else -%}
                       {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
                     {%- endif -%}
@@ -118,8 +129,7 @@
                         <p class="ingredient-showcase__item-desc">{{ block.settings.description | escape }}</p>
                       {%- endif -%}
                     </div>
-                    {%- if block.settings.full_description != blank -%}
-                      <button type="button" class="ingredient-showcase__toggle" aria-label="Toggle description">
+                      <button type="button" class="ingredient-showcase__toggle{% if block.settings.full_description == blank %} ingredient-showcase__toggle--no-action{% endif %}" aria-label="Toggle description">
                         <svg class="ingredient-showcase__arrow ingredient-showcase__arrow--expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <line x1="7" y1="17" x2="17" y2="7"></line>
                           <polyline points="7 7 17 7 17 17"></polyline>
@@ -129,7 +139,6 @@
                           <polyline points="17 17 7 17 7 7"></polyline>
                         </svg>
                       </button>
-                    {%- endif -%}
                   </div>
                 </div>
               </li>
