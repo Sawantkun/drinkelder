@@ -1,3 +1,34 @@
+{%- if section.settings.show_breadcrumb -%}
+  <nav class="pdp-breadcrumb " aria-label="breadcrumb">
+    <ol class="pdp-breadcrumb__list page-width">
+      <li class="pdp-breadcrumb__item">
+        <a href="/" class="pdp-breadcrumb__link">Home</a>
+      </li>
+      <li class="pdp-breadcrumb__separator" aria-hidden="true">
+        <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L1 9" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </li>
+      {%- if collection -%}
+        <li class="pdp-breadcrumb__item">
+          <a href="{{ collection.url }}" class="pdp-breadcrumb__link">{{ collection.title | escape }}</a>
+        </li>
+        <li class="pdp-breadcrumb__separator" aria-hidden="true">
+          <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L1 9" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </li>
+      {%- else -%}
+        <li class="pdp-breadcrumb__item">
+          <a href="/collections/all" class="pdp-breadcrumb__link">Shop all</a>
+        </li>
+        <li class="pdp-breadcrumb__separator" aria-hidden="true">
+          <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L1 9" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </li>
+      {%- endif -%}
+      <li class="pdp-breadcrumb__item">
+        <span class="pdp-breadcrumb__current">{{ product.title | escape }}</span>
+      </li>
+    </ol>
+  </nav>
+{%- endif -%}
+
 <product-info
   id="MainProduct-{{ section.id }}"
   class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
@@ -29,6 +60,7 @@
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
       padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+      border-bottom:0px !important;
     }
 
     @media screen and (min-width: 750px) {
@@ -73,6 +105,7 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
+
   <div class="page-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper">
@@ -732,6 +765,71 @@
                 </product-recommendations>
               {%- when 'icon-with-text' -%}
                 {% render 'icon-with-text', block: block %}
+
+              {%- when 'purchase_options' -%}
+                <div class="pdp-purchase-options" {{ block.shopify_attributes }}>
+                  <div class="pdp-purchase-options__box">
+                    <label class="pdp-purchase-options__option pdp-purchase-options__option--selected">
+                      <input class="pdp-purchase-options__input" type="radio" name="purchase_type_{{ section.id }}" value="bulk" checked>
+                      <span class="pdp-purchase-options__radio"></span>
+                      <span class="pdp-purchase-options__content">
+                        <span class="pdp-purchase-options__title">{{ block.settings.bulk_label | default: 'Buy in bulk and save 20%' }}</span>
+                        <span class="pdp-purchase-options__subtitle">{{ block.settings.bulk_subtitle | default: 'Pack of 24 delivered every month' }}</span>
+                      </span>
+                    </label>
+                    <label class="pdp-purchase-options__option">
+                      <input class="pdp-purchase-options__input" type="radio" name="purchase_type_{{ section.id }}" value="onetime">
+                      <span class="pdp-purchase-options__radio"></span>
+                      <span class="pdp-purchase-options__content">
+                        <span class="pdp-purchase-options__title">{{ block.settings.onetime_label | default: 'One-Time Purchase' }}</span>
+                        <span class="pdp-purchase-options__subtitle">{{ block.settings.onetime_subtitle | default: 'Pack sizes of choice' }}</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+              {%- when 'shipping_notice' -%}
+                <div class="pdp-shipping-notice" {{ block.shopify_attributes }}>
+                  <div class="pdp-shipping-notice__badge">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M10.667 2H1.333A.667.667 0 0 0 .667 2.667v8a.667.667 0 0 0 .666.666H2a2 2 0 1 0 4 0h4a2 2 0 1 0 4 0h.667a.667.667 0 0 0 .666-.666V7.333a.667.667 0 0 0-.133-.4L13.2 4.267a.667.667 0 0 0-.533-.267H10.667V2Z" stroke="#475569" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="4" cy="11.333" r="1" fill="#475569"/>
+                      <circle cx="12" cy="11.333" r="1" fill="#475569"/>
+                    </svg>
+                    <span>{{ block.settings.text | default: 'Free shipping on orders above ₹800' }}</span>
+                  </div>
+                </div>
+
+              {%- when 'other_skus' -%}
+                {%- liquid
+                  if block.settings.collection != blank
+                    assign other_skus_source = block.settings.collection.products
+                  elsif collection != blank
+                    assign other_skus_source = collection.products
+                  else
+                    assign other_skus_source = nil
+                  endif
+                -%}
+                {%- if other_skus_source != nil -%}
+                  <div class="pdp-other-skus" {{ block.shopify_attributes }}>
+                    <p class="pdp-other-skus__label">{{ block.settings.heading | default: 'Other options' }}</p>
+                    <div class="pdp-other-skus__grid">
+                      {%- assign shown = 0 -%}
+                      {%- for p in other_skus_source -%}
+                        {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+                        {%- unless p.id == product.id -%}
+                          <a href="{{ p.url }}" class="pdp-other-skus__item">
+                            {%- if p.featured_image -%}
+                              {{ p.featured_image | image_url: width: 220 | image_tag: loading: 'lazy', alt: p.title }}
+                            {%- endif -%}
+                          </a>
+                          {%- assign shown = shown | plus: 1 -%}
+                        {%- endunless -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+
             {%- endcase -%}
           {%- endfor -%}
           <a href="{{ product.url }}" class="link product__view-details animate-arrow">
@@ -2144,9 +2242,77 @@
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
       ]
+    },
+    {
+      "type": "purchase_options",
+      "name": "Purchase Options",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "bulk_label",
+          "label": "Bulk option label",
+          "default": "Buy in bulk and save 20%"
+        },
+        {
+          "type": "text",
+          "id": "bulk_subtitle",
+          "label": "Bulk option subtitle",
+          "default": "Pack of 24 delivered every month"
+        },
+        {
+          "type": "text",
+          "id": "onetime_label",
+          "label": "One-time option label",
+          "default": "One-Time Purchase"
+        },
+        {
+          "type": "text",
+          "id": "onetime_subtitle",
+          "label": "One-time option subtitle",
+          "default": "Pack sizes of choice"
+        }
+      ]
+    },
+    {
+      "type": "shipping_notice",
+      "name": "Shipping Notice",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Notice text",
+          "default": "Free shipping on orders above ₹800"
+        }
+      ]
+    },
+    {
+      "type": "other_skus",
+      "name": "Other Options",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Other options"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection to pull products from"
+        }
+      ]
     }
   ],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "default": true,
+      "label": "Show breadcrumb"
+    },
     {
       "type": "checkbox",
       "id": "enable_sticky_info",
@@ -2282,7 +2448,7 @@
           "label": "t:sections.main-product.settings.image_zoom.options__3.label"
         }
       ],
-      "default": "lightbox",
+      "default": "none",
       "label": "t:sections.main-product.settings.image_zoom.label"
     },
     {
@@ -2309,7 +2475,7 @@
       "step": 4,
       "unit": "px",
       "label": "t:sections.all.padding.padding_top",
-      "default": 36
+      "default": 0
     },
     {
       "type": "range",

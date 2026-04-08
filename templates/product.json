@@ -49,6 +49,13 @@
           "type": "price",
           "settings": {}
         },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "none"
+          }
+        },
         "quantity_selector": {
           "type": "quantity_selector",
           "settings": {}
@@ -58,6 +65,12 @@
           "settings": {
             "show_dynamic_checkout": true,
             "show_gift_card_recipient": true
+          }
+        },
+        "shipping_notice": {
+          "type": "shipping_notice",
+          "settings": {
+            "text": "Free shipping on orders above ₹800"
           }
         },
         "collapsible_tab_3U66tA": {
@@ -72,10 +85,25 @@
         "collapsible_tab_3fr94N": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Collapsible row",
+            "heading": "Nutritional facts",
             "icon": "none",
             "content": "",
             "page": ""
+          }
+        },
+        "collapsible_tab_w8xK2m": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "When it fits?",
+            "icon": "none",
+            "content": "",
+            "page": ""
+          }
+        },
+        "other_skus": {
+          "type": "other_skus",
+          "settings": {
+            "heading": "Other options"
           }
         }
       },
@@ -84,10 +112,14 @@
         "vendor",
         "description",
         "price",
+        "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "shipping_notice",
         "collapsible_tab_3U66tA",
-        "collapsible_tab_3fr94N"
+        "collapsible_tab_3fr94N",
+        "collapsible_tab_w8xK2m",
+        "other_skus"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -95,13 +127,13 @@
         "media_size": "medium",
         "constrain_to_viewport": true,
         "media_fit": "cover",
-        "gallery_layout": "stacked",
-        "mobile_thumbnails": "hide",
+        "gallery_layout": "thumbnail",
+        "mobile_thumbnails": "show",
         "media_position": "left",
-        "image_zoom": "lightbox",
+        "image_zoom": "none",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 36,
+        "padding_top": 0,
         "padding_bottom": 12
       }
     },
@@ -148,20 +180,20 @@
         "header_spacing": 24,
         "container": "w-full",
         "direction": "left",
-        "speed": 30,
+        "speed": 15,
         "item_gap": 60,
         "item_gap_mobile": 30,
-        "logo_height": 24,
+        "logo_height": 20,
         "logo_max_width": 60,
         "logo_text_gap": 12,
-        "text_size": 24,
-        "text_weight": "600",
+        "text_size": 20,
+        "text_weight": "400",
         "show_separator": false,
         "separator_text": "",
-        "color_scheme": "",
-        "padding_top": 16,
-        "padding_bottom": 16,
-        "custom_class": ""
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "custom_class": "", 
       }
     },
     "related-products": {
@@ -254,8 +286,8 @@
         "bullet_points": "Juicy watermelon. Clean lime finish.|Fresh, not sweet.|Restoring in feel, without tipping into intensity.",
         "right_heading": "Key botanicals in this blend",
         "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     },
     "manual_product_K4LB6B": {
@@ -316,10 +348,10 @@
         "card_cta_label": "Shop now",
         "color_scheme": "",
         "columns_desktop": 4,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "padding_top": 52,
-        "padding_bottom": 40
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 120,
+        "padding_bottom": 120
       }
     },
     "dual_banner_NmQyfh": {
@@ -360,8 +392,8 @@
         "card_text_color": "#ffffff",
         "button_background": "#e6fe52",
         "button_text_color": "#000000",
-        "padding_top": 52,
-        "padding_bottom": 52
+        "padding_top": 120,
+        "padding_bottom": 50
       }
     },
     "image_banner_with_product_hW84Ph": {

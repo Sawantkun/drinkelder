@@ -80,6 +80,31 @@
       additional_props: input_dataset
     %}
   {%- elsif picker_type == 'button' -%}
+    {%- liquid
+      assign variant_for_value = null
+      for variant in product.variants
+        assign match = true
+        for opt in product.options_with_values
+          assign opt_idx = forloop.index0
+          if opt.position == option.position
+            if variant.options[opt_idx] != value
+              assign match = false
+            endif
+          endif
+        endfor
+        if match
+          assign variant_for_value = variant
+          break
+        endif
+      endfor
+
+      assign show_discount = false
+      assign discount_pct = 0
+      if variant_for_value and variant_for_value.compare_at_price > variant_for_value.price
+        assign show_discount = true
+        assign discount_pct = variant_for_value.compare_at_price | minus: variant_for_value.price | times: 100 | divided_by: variant_for_value.compare_at_price | round
+      endif
+    -%}
     <input
       type="radio"
       id="{{ input_id }}"
@@ -95,7 +120,21 @@
       {{ input_dataset }}
     >
     <label for="{{ input_id }}">
-      {{ value -}}
+      <span class="variant-row__left">
+        <span class="variant-row__name">{{ value }}</span>
+        {%- if show_discount -%}
+          <span class="variant-row__badge">{{ discount_pct }}% Off</span>
+          <span class="variant-row__best-value">BEST VALUE</span>
+        {%- endif -%}
+      </span>
+      {%- if variant_for_value -%}
+        <span class="variant-row__price">
+          {%- if show_discount -%}
+            <span class="variant-row__compare-price">{{ variant_for_value.compare_at_price | money_without_trailing_zeros }}</span>
+          {%- endif -%}
+          <span class="variant-row__current-price">{{ variant_for_value.price | money_without_trailing_zeros }}</span>
+        </span>
+      {%- endif -%}
       {{ label_unavailable }}
     </label>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}

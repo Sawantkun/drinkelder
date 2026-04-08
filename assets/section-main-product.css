@@ -4,6 +4,7 @@ product-info {
 
 .product {
   margin: 0;
+  transform: translateY(-1px);
 }
 
 .product.grid {
@@ -23,7 +24,7 @@ product-info {
   .product__column-sticky {
     display: block;
     position: sticky;
-    top: 3rem;
+    top: 7rem;
     z-index: 2;
   }
 
@@ -193,18 +194,35 @@ product-info {
   margin-bottom: 1rem;
 }
 
-/* PDP only: lime + black Add to cart; hover inverts (matches Dawn button CSS variables). */
+/* PDP: Add to Cart / Sold Out — matches hero "Explore The Range" button */
 product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button {
-  --color-button: 230, 254, 82;
-  --color-button-text: 0, 0, 0;
-  --alpha-button-background: 1;
+  background-color: #e6fe52;
+  color: #1a1a1a;
+  border-radius: 4px;
+  padding: 8px 32px;
   font-family: 'NinetiesHeadliner', sans-serif;
+  font-weight: 400;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  border: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  /* Override Dawn CSS variable approach */
+  --color-button: 230, 254, 82;
+  --color-button-text: 26, 26, 26;
+  --alpha-button-background: 1;
+  --alpha-button-border: 0;
 }
 
-product-info[id^='MainProduct-']
-  .product-form__buttons
-  .product-form__submit.button:not([disabled]):not([aria-disabled='true']):hover {
-  --color-button: 0, 0, 0;
+product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button::after,
+product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button::before {
+  display: none;
+}
+
+product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button:not([disabled]):not([aria-disabled='true']):hover {
+  background-color: #0e172a;
+  color: #e6fe52;
+  --color-button: 14, 23, 42;
   --color-button-text: 230, 254, 82;
 }
 
@@ -1544,4 +1562,715 @@ a.product__text {
   .recipient-form > input[type='checkbox']:checked + label .icon-checkmark {
     border: none;
   }
+}
+
+/* ══════════════════════════════════════════════════
+   PDP — Figma: Elder 2026-03-16 node 1437:6356
+   ══════════════════════════════════════════════════ */
+
+/* ── Breadcrumb ─────────────────────────────────── */
+.pdp-breadcrumb {
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  padding: 8px 96px;
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 749px) {
+  .pdp-breadcrumb {
+    padding: 8px 16px;
+  }
+}
+
+.pdp-breadcrumb__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+}
+
+@media screen and (max-width: 749px) {
+  .pdp-breadcrumb__list {
+    padding: 0;
+  }
+}
+
+.pdp-breadcrumb__item {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.28rem;
+  color: #475569;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.pdp-breadcrumb__separator {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pdp-breadcrumb__link {
+  color: #475569;
+  text-decoration: none;
+  font-family: 'BasierCircle' !important;
+  font-size: 1.28rem;
+  font-weight: 400;
+}
+
+.pdp-breadcrumb__link:hover {
+  color: #0f172a;
+}
+
+.pdp-breadcrumb__current {
+  color: #0f172a;
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.28rem;
+  font-weight: 400;
+}
+
+/* ── Product title: NinetiesHeadliner 48.83px / lh 1.08 / ls -0.49px ── */
+.product__title h1,
+.product__title h2.h1 {
+  font-family: 'NinetiesHeadliner' !important;
+  font-size: 4.883rem;
+  line-height: 1.08;
+  letter-spacing: -0.049rem;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+/* ── Vendor/flavor: BasierCircle 20px uppercase ── */
+.product__text.caption-with-letter-spacing {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* ── Description: BasierCircle 16px / lh 1.38 / #475569 ── */
+.product__description.rte,
+.product__description.rte p {
+  font-family: 'BasierCircle' !important;
+  font-size: 1.6rem;
+  line-height: 1.38;
+  color: #475569;
+}
+
+/* ── Spacing between info blocks ── */
+.product__info-container > * + * {
+  margin-top: 1.6rem;
+  margin-bottom: 0;
+}
+
+/* ── Collapsible tabs ── */
+.product__accordion.accordion {
+  margin-top: 0;
+  border-top: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.product__accordion.accordion:first-of-type {
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.product__accordion.accordion + .product__accordion.accordion {
+  border-top: none;
+  margin-top: 0;
+}
+
+.product__accordion .accordion summary {
+  padding: 1.6rem 0;
+}
+
+.product__accordion .accordion__title {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.08;
+  color: #0f172a;
+}
+
+.product__accordion .summary__title .svg-wrapper {
+  display: none;
+}
+
+/* ── Thumbnail strip (thumbnail gallery layout) ── */
+.product--thumbnail .thumbnail-slider,
+.product--thumbnail_slider .thumbnail-slider {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+
+.product--thumbnail .thumbnail-list,
+.product--thumbnail_slider .thumbnail-list {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  grid-template-columns: none;
+}
+
+.product--thumbnail .thumbnail-list__item,
+.product--thumbnail_slider .thumbnail-list__item {
+  position: relative;
+  width: 4.8rem;
+  height: 4.8rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: #d9d9d9;
+}
+
+.product--thumbnail .thumbnail-list__item::before,
+.product--thumbnail_slider .thumbnail-list__item::before {
+  display: none;
+}
+
+.product--thumbnail .thumbnail,
+.product--thumbnail_slider .thumbnail {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 0.8rem;
+  box-shadow: none;
+}
+
+.product--thumbnail .thumbnail img,
+.product--thumbnail_slider .thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.8rem;
+}
+
+.product--thumbnail .thumbnail[aria-current],
+.product--thumbnail_slider .thumbnail[aria-current] {
+  box-shadow: 0 0 0 0.2rem #0f172a;
+}
+
+/* Hide slider prev/next arrows in thumbnail mode */
+.product--thumbnail .thumbnail-slider .slider-button,
+.product--thumbnail_slider .thumbnail-slider .slider-button {
+  display: none;
+}
+
+/* ── Purchase Options block ── */
+.pdp-purchase-options {
+  width: 100%;
+}
+
+.pdp-purchase-options__box {
+  background: #fff;
+  border-radius: 1.6rem;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pdp-purchase-options__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding: 1.6rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.pdp-purchase-options__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.pdp-purchase-options__radio {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid #0f172a;
+  border-radius: 0.8rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdp-purchase-options__radio::after {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #0f172a;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pdp-purchase-options__option--selected .pdp-purchase-options__radio::after,
+.pdp-purchase-options__input:checked + .pdp-purchase-options__radio::after {
+  opacity: 1;
+}
+
+.pdp-purchase-options__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pdp-purchase-options__title {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.08;
+  color: #0f172a;
+}
+
+.pdp-purchase-options__subtitle {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.38;
+  color: #475569;
+  letter-spacing: -0.014rem;
+}
+
+/* ── Shipping Notice block ── */
+.pdp-shipping-notice {
+  width: 100%;
+  padding-bottom: 25px;
+}
+
+.pdp-shipping-notice__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #fff;
+  border-radius: 0.4rem;
+  padding: 0.8rem 1.2rem;
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.28rem;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.38;
+  letter-spacing: -0.013rem;
+}
+
+.pdp-shipping-notice__badge svg {
+  flex-shrink: 0;
+}
+
+/* ── Other SKUs block ── */
+.pdp-other-skus {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding-top: 1.2rem;
+}
+
+.pdp-other-skus__label {
+  font-family: 'BasierCircle' !important;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.08;
+  color: #0f172a;
+  margin: 0;
+}
+
+.pdp-other-skus__grid {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.pdp-other-skus__item {
+  display: block;
+  width: 10.2rem;
+  height: 10.2rem;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.pdp-other-skus__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-other-skus__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5);
+  transition: opacity 0.15s ease;
+}
+
+.pdp-other-skus__item:hover::after {
+  opacity: 0;
+}
+
+.pdp-other-skus__item--active::after {
+  opacity: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   PDP REDESIGN v2 — 50/50 layout, variant rows, spacing
+   Figma node 3050:4370
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Section background: matches text-scrolling #fcf8f2 ── */
+product-info[id^='MainProduct-'] {
+  background-color: #fcf8f2;
+}
+
+/* ── 50/50 split at 990px+ ─────────────────────────────── */
+@media screen and (min-width: 990px) {
+  .product--medium:not(.product--no-media) .product__media-wrapper,
+  .product--small:not(.product--no-media) .product__media-wrapper,
+  .product--large:not(.product--no-media) .product__media-wrapper {
+    max-width: 50%;
+    width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2);
+  }
+
+  .product--medium:not(.product--no-media) .product__info-wrapper,
+  .product--small:not(.product--no-media) .product__info-wrapper,
+  .product--large:not(.product--no-media) .product__info-wrapper {
+    max-width: 50%;
+    width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2);
+    padding:  4.55rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .product__info-container {
+    max-width: none;
+  }
+
+  .product__info-wrapper {
+    padding: 0 0 0 4.55rem;
+  }
+}
+
+/* ── Remove width caps from form buttons + quantity row ── */
+.product-form__buttons {
+  max-width: none;
+}
+
+.product-form__quantity-add-row {
+  max-width: none;
+  gap: 0.8rem;
+}
+
+/* ── Variant picker: full-width row style ─────────────── */
+.product .product-form__input--pill {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Hide the option name legend */
+.product .product-form__input--pill .form__label {
+  display: none;
+}
+
+/* Each variant label: full-width row with radio indicator */
+.product .product-form__input--pill input[type='radio'] + label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  width: 100%;
+  background: #fff;
+  border: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0;
+  padding: 1.4rem 1.6rem;
+  margin: 0;
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #0f1015;
+  cursor: pointer;
+  text-align: left;
+  min-height: 5.4rem;
+  box-sizing: border-box;
+  transition: background 0.15s ease;
+  /* Reset Dawn's position-based ::before/::after */
+  position: relative;
+}
+
+/* Square radio indicator on the left */
+.product .product-form__input--pill input[type='radio'] + label::before {
+  content: '';
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  background: #fcf8f2;
+  border-radius: 0.4rem;
+  border: 1.5px solid rgba(15, 23, 42, 0.2);
+  position: static;
+  box-shadow: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+/* Remove Dawn's ::after overlay */
+.product .product-form__input--pill input[type='radio'] + label::after {
+  display: none;
+}
+
+/* Selected state */
+.product .product-form__input--pill input[type='radio']:checked + label::before {
+  background: #0f172a;
+  border-color: #0f172a;
+}
+
+.product .product-form__input--pill input[type='radio']:checked + label {
+  background: #fff;
+  color: #0f1015;
+}
+
+/* Hover */
+.product .product-form__input--pill input[type='radio'] + label:hover {
+  background: #fdfdf8;
+}
+
+/* Focus ring */
+.product .product-form__input--pill input[type='radio']:focus-visible + label,
+.product .product-form__input--pill input[type='radio'].focused + label {
+  box-shadow: 0 0 0 0.2rem #0f172a;
+}
+
+/* Disabled/unavailable */
+.product .product-form__input--pill input[type='radio'].disabled + label,
+.product .product-form__input--pill input[type='radio']:disabled + label {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Variant row inner layout ─────────────────────────── */
+.variant-row__left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 749px) {
+  .product .product-form__input--pill input[type='radio'] + label {
+    padding: 1.2rem 1.4rem;
+    gap: 0.6rem;
+  }
+}
+
+.variant-row__name {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #0f1015;
+  letter-spacing: -0.032rem;
+  white-space: nowrap;
+}
+
+.variant-row__badge {
+  display: inline-flex;
+  align-items: center;
+  background: #e6fe52;
+  color: #0f1015;
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.024rem;
+  font-weight: 500;
+  padding: 0.2rem 0.4rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.variant-row__best-value {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.024rem;
+  font-weight: 400;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.variant-row__price {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  font-family: 'BasierCircle', sans-serif;
+}
+
+.variant-row__compare-price {
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #0f1015;
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.variant-row__current-price {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #0f1015;
+}
+
+/* ── Price block: tighter style ────────────────────────── */
+.product .price--large .price__regular .price-item,
+.product .price--large .price__sale .price-item--sale {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+/* ── Description: style first <strong>/<em> as tagline ── */
+.product__description.rte > p:first-child > strong,
+.product__description.rte > p:first-child > em,
+.product__description.rte > p:first-child > b {
+  display: block;
+  font-family: 'Perfectly Nineties' !important;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: #475569;
+  margin-bottom: 0.8rem;
+}
+
+/* ── Product info gaps ─────────────────────────────────── */
+.product__info-container > * + * {
+  margin-top: 1.6rem;
+  margin-bottom: 0;
+}
+
+.product__title {
+  margin-bottom: 0;
+}
+
+/* ── Accordion: top border on first tab ─────────────────  */
+.product__accordion.accordion:first-of-type {
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+/* ── Quantity + CTA: stretch CTA to fill remaining width ─ */
+.product-form__quantity-add-row .product-form {
+  flex: 1 1 0%;
+}
+
+.product-form__quantity-add-row .product-form__submit {
+  width: 100%;
+  font-size: 1.8rem;
+  letter-spacing: 0.018rem;
+  text-transform: uppercase;
+  font-family: 'NinetiesHeadliner', sans-serif;
+}
+
+/* ── Quantity selector: matches Add to Cart button style ── */
+product-info[id^='MainProduct-'] .quantity {
+  background-color: white;
+  border: none;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.4rem;
+  width: auto;
+  box-shadow: none;
+  max-width: 121px;
+}
+
+product-info[id^='MainProduct-'] .quantity::before,
+product-info[id^='MainProduct-'] .quantity::after {
+  display: none;
+}
+
+product-info[id^='MainProduct-'] .quantity__button {
+  width: auto;
+  height: 4.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #1a1a1a;
+  cursor: pointer;
+  padding: 0 1.2rem;
+  flex-shrink: 0;
+}
+
+product-info[id^='MainProduct-'] .quantity__button .svg-wrapper svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke: #1a1a1a;
+}
+
+product-info[id^='MainProduct-'] .quantity__input {
+  flex: 1 1 0%;
+  text-align: center;
+  font-family: 'NinetiesHeadliner', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #1a1a1a;
+  background: transparent;
+  border: none;
+  width: auto;
+  min-width: 3rem;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* ── "View full details" link: hide it ─────────────────── */
+.product__view-details {
+  display: none;
+}
+
+/* ── Price block: hide the built-in "Sold out" badge pill ── */
+.product .price .badge--sold-out {
+  display: none;
+}
+
+/* ── Swatch fieldset: hide entirely (we force button rows) ── */
+.product .product-form__input--swatch {
+  display: none;
+}
+
+/* ── "Taxes included" text: BasierCircle, muted ─────────── */
+.product__tax {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.28rem;
+  color: #475569;
+  margin-top: 0.4rem;
+}
+
+/* ── Price item: BasierCircle, correct weight ────────────── */
+.product .price__regular .price-item--regular,
+.product .price__sale .price-item--sale {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.product .price__sale .price-item--regular {
+  font-family: 'BasierCircle', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #475569;
+  opacity: 0.6;
 }
