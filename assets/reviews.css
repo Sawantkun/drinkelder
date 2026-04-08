@@ -135,7 +135,7 @@
 .testimonial-card__rating {
   display: flex;
   gap: 0.15rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 15px;
 }
 
 .testimonial-card__star {

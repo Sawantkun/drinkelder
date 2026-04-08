@@ -145,7 +145,7 @@
     padding: 8px 32px;
     font-family: 'NinetiesHeadliner', sans-serif !important;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.18px;
     line-height: 1.08;
@@ -188,7 +188,8 @@
     color: #fff;
   }
 
-  .elder-footer__social-link svg {
+  .elder-footer__social-link svg,
+  .elder-footer__social-link .icon {
     width: 32px;
     height: 32px;
   }
@@ -242,6 +243,14 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+
+  .elder-footer__links li {
+    margin: 0;
+    padding: 0;
+    height: 20px;
+    display: flex;
+    align-items: center;
   }
 
   /* Products links: 32px gap from heading, 16px between items */
@@ -424,7 +433,7 @@
               autocorrect="off"
               autocapitalize="off"
               autocomplete="email"
-              placeholder="Enter Your Email"
+              placeholder="Enter your email"
               required
             >
             <button type="submit" class="elder-footer__newsletter-button">

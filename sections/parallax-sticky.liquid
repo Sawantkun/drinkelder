@@ -22,18 +22,25 @@
     position: sticky;
     top: 0;
     background: linear-gradient(to right, #E6FE52, #A7F175);
-    box-shadow: 
-      inset 0 0 60px 0 #E6FE52, 
-      inset 0 0 80px 36px rgba(167, 241, 117, 0.9);
     background-size: 100% 100%;
     background-repeat: no-repeat;
+  }
+
+  #ParallaxSticky-{{ section.id }} .parallax-sticky__sticky::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 60px 0 #E6FE52,
+      inset 0 0 80px 36px rgba(167, 241, 117, 0.9);
   }
 
   #ParallaxSticky-{{ section.id }} .parallax-sticky__heading-line--primary {
     color: {{ section.settings.heading_primary_color }};
     font-family: 'NinetiesHeadliner', sans-serif !important;
     font-size: 68px;
-    text-transform: uppercase;
     letter-spacing: 0em;
     margin-bottom: 1rem;
     font-weight: 400;
@@ -282,7 +289,7 @@
       "type": "inline_richtext",
       "id": "heading_secondary",
       "label": "Heading line 2",
-      "default": "that fit how you actually live."
+      "default": "Drinks that fit how you actually live."
     },
     {
       "type": "color",
