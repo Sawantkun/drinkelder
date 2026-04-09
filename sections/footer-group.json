@@ -39,14 +39,14 @@
           "type": "info_link",
           "settings": {
             "link_text": "Terms & Conditions",
-            "link_url": "https://drinkelder.com/pages/about-us?view=terms-of-use"
+            "link_url": "/pages/terms-of-use"
           }
         },
         "info_link_pBH6Q8": {
           "type": "info_link",
           "settings": {
             "link_text": "Privacy Policy",
-            "link_url": "https://drinkelder.com/pages/about-us?view=terms-of-use"
+            "link_url": "/pages/terms-of-use"
           }
         },
         "info_link_YxgaPi": {
