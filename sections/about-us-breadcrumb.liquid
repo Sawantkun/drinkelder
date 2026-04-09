@@ -1,0 +1,23 @@
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+
+<nav class="pdp-breadcrumb" aria-label="breadcrumb">
+  <ol class="pdp-breadcrumb__list page-width">
+    <li class="pdp-breadcrumb__item">
+      <a href="/" class="pdp-breadcrumb__link">Home</a>
+    </li>
+    <li class="pdp-breadcrumb__separator" aria-hidden="true">
+      <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L1 9" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </li>
+    <li class="pdp-breadcrumb__item">
+      <span class="pdp-breadcrumb__current">About Us</span>
+    </li>
+  </ol>
+</nav>
+
+{% schema %}
+{
+  "name": "About Us Breadcrumb",
+  "tag": "section",
+  "class": "section"
+}
+{% endschema %}

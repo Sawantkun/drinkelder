@@ -43,16 +43,20 @@
   }
 
   @media screen and (max-width: 749px) {
-    {%- if section.settings.mobile_image != blank -%}
     #ImageBannerProduct-{{ section.id }} .banner__media {
+      min-height: 600px;
+
+      background-size: 100% 100%;
+      background-position: center center;
+      {%- if section.settings.mobile_image != blank -%}
       background-image:
         linear-gradient(to right,  rgba(167, 241, 117, 0.85) 0%, transparent 15%),
         linear-gradient(to left,   rgba(167, 241, 117, 0.85) 0%, transparent 15%),
         linear-gradient(to bottom, rgba(167, 241, 117, 0.85) 0%, transparent 15%),
         linear-gradient(to top,    rgba(167, 241, 117, 0.85) 0%, transparent 15%),
         url('{{ section.settings.mobile_image | image_url: width: 800 }}');
+      {%- endif -%}
     }
-    {%- endif -%}
   }
 
   /* ── Full overlay: column, space-between ── */
@@ -115,7 +119,7 @@
   #ImageBannerProduct-{{ section.id }} .banner__subheading {
     font-family: 'BasierCircle', sans-serif;
     font-weight: 400;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.38;
     color: rgba(255, 255, 255, 0.8);
     margin: 0;
@@ -304,6 +308,9 @@
 {%- endstyle -%}
 
 {%- assign product = section.settings.product -%}
+{%- if product == blank -%}
+  {%- assign product = collections.all.products.first -%}
+{%- endif -%}
 
 <div id="ImageBannerProduct-{{ section.id }}" class="image-banner-product section-{{ section.id }}-padding">
   <div class="banner__media">

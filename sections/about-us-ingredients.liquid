@@ -1,0 +1,262 @@
+{%- style -%}
+  #AboutUsIngredients-{{ section.id }} {
+    width: 100%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(167, 241, 117, 1) 0%, rgba(230, 254, 82, 1) 100%);
+    padding: 60px 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsIngredients-{{ section.id }} {
+      padding: 80px 96px;
+    }
+  }
+
+  #AboutUsIngredients-{{ section.id }} .ingredients__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    max-width: 1248px;
+    margin: 0 auto;
+    padding-bottom: 24px;
+  }
+
+  /* Heading */
+  #AboutUsIngredients-{{ section.id }} .ingredients__heading {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 31.25px;
+    line-height: 1.08;
+    letter-spacing: -1%;
+    text-align: center;
+    color: #016937;
+    margin: 0;
+  }
+
+  #AboutUsIngredients-{{ section.id }} .ingredients__heading {
+    font-size: 31.25px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsIngredients-{{ section.id }} .ingredients__heading {
+      font-size: 48.8px;
+      letter-spacing: -0.4883px;
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    #AboutUsIngredients-{{ section.id }} .ingredients__heading {
+      font-size: 48.83px;
+      letter-spacing: -0.4883px;
+    }
+  }
+
+  /* Icons row */
+  #AboutUsIngredients-{{ section.id }} .ingredients__icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  #AboutUsIngredients-{{ section.id }} .ingredients__icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 120px;
+  }
+
+  #AboutUsIngredients-{{ section.id }} .ingredients__icon-wrapper {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  #AboutUsIngredients-{{ section.id }} .ingredients__icon-wrapper img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+  }
+
+  #AboutUsIngredients-{{ section.id }} .ingredients__icon-label {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.0;
+    letter-spacing: 0.18px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #016937;
+    margin: 0;
+    max-width: 120px;
+  }
+
+  /* Quote */
+  #AboutUsIngredients-{{ section.id }} .ingredients__quote {
+    font-family: 'Perfectly Nineties', sans-serif !important;
+    font-style: italic !important;
+    font-weight: 200;
+    font-size: 18px;
+    line-height: 1.38;
+    text-align: center;
+    color: #0f1015;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    #AboutUsIngredients-{{ section.id }} .ingredients__icon-label {
+      font-size: 16px;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsIngredients-{{ section.id }} .ingredients__quote {
+      font-size: 22.5px;
+    }
+  }
+{%- endstyle -%}
+
+<div id="AboutUsIngredients-{{ section.id }}" class="about-us-ingredients">
+  <div class="ingredients__inner">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ingredients__heading">{{ section.settings.heading | newline_to_br }}</h2>
+    {%- endif -%}
+
+    <div class="ingredients__icons">
+      {%- for i in (1..4) -%}
+        {%- liquid
+          case i
+            when 1
+              assign icon_image  = section.settings.icon_1_image
+              assign icon_label  = section.settings.icon_1_label
+            when 2
+              assign icon_image  = section.settings.icon_2_image
+              assign icon_label  = section.settings.icon_2_label
+            when 3
+              assign icon_image  = section.settings.icon_3_image
+              assign icon_label  = section.settings.icon_3_label
+            when 4
+              assign icon_image  = section.settings.icon_4_image
+              assign icon_label  = section.settings.icon_4_label
+          endcase
+        -%}
+        <div class="ingredients__icon-item">
+          <div class="ingredients__icon-wrapper">
+            {%- if icon_image != blank -%}
+              {{ icon_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60 }}
+            {%- endif -%}
+          </div>
+          {%- if icon_label != blank -%}
+            <p class="ingredients__icon-label">{{ icon_label }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.quote != blank -%}
+      <p class="ingredients__quote">{{ section.settings.quote }}</p>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "About Us Ingredients",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Lightly sparkling drinks,\nlayered with plant extracts\nthat support how you want to feel."
+    },
+    {
+      "type": "header",
+      "content": "Icon 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_1_image",
+      "label": "Icon 1 Image"
+    },
+    {
+      "type": "text",
+      "id": "icon_1_label",
+      "label": "Icon 1 Label",
+      "default": "Real Juice & Natural Flavours"
+    },
+    {
+      "type": "header",
+      "content": "Icon 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_2_image",
+      "label": "Icon 2 Image"
+    },
+    {
+      "type": "text",
+      "id": "icon_2_label",
+      "label": "Icon 2 Label",
+      "default": "Low Cal <20"
+    },
+    {
+      "type": "header",
+      "content": "Icon 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_3_image",
+      "label": "Icon 3 Image"
+    },
+    {
+      "type": "text",
+      "id": "icon_3_label",
+      "label": "Icon 3 Label",
+      "default": "No Added Sugar"
+    },
+    {
+      "type": "header",
+      "content": "Icon 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_4_image",
+      "label": "Icon 4 Image"
+    },
+    {
+      "type": "text",
+      "id": "icon_4_label",
+      "label": "Icon 4 Label",
+      "default": "No Added Caffeine"
+    },
+    {
+      "type": "header",
+      "content": "Quote"
+    },
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "Quote",
+      "default": "\"A drink you want to reach for, not something you have to think about.\""
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Ingredients"
+    }
+  ]
+}
+{% endschema %}

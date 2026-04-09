@@ -1,0 +1,295 @@
+{%- style -%}
+  #AboutUsManifesto-{{ section.id }} {
+    width: 100%;
+    background: linear-gradient(to bottom, #ffffff 0%, #fcf8f2 100%);
+    padding: 72px 20px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsManifesto-{{ section.id }} {
+      padding: 120px 96px;
+    }
+  }
+
+  #AboutUsManifesto-{{ section.id }} .manifesto__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+    max-width: 840px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Eyebrow */
+  #AboutUsManifesto-{{ section.id }} .manifesto__eyebrow {
+    font-family: 'Basier Circle', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.38;
+    color: #0f1015;
+    margin: 0;
+    width: 100%;
+  }
+
+  /* Heading group: faded line + bold line */
+  #AboutUsManifesto-{{ section.id }} .manifesto__heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+
+  #AboutUsManifesto-{{ section.id }} .manifesto__heading-faded {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 22.5px;
+    line-height: 1.08;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsManifesto-{{ section.id }} .manifesto__heading-faded {
+      font-size: 31.25px;
+    }
+  }
+
+  #AboutUsManifesto-{{ section.id }} .manifesto__heading-bold {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.08;
+    color: #0f1015;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsManifesto-{{ section.id }} .manifesto__heading-bold {
+      font-size: 39.06px;
+    }
+  }
+
+  /* Gradient words block */
+  #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.18;
+    background: linear-gradient(to bottom, #000000 0%, #a7f175 50%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    width: 100%;
+  }
+  #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words p{
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.18;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words p {
+      font-size: 39.06px;
+    }
+  }
+
+  #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words p {
+    margin: 0;
+    line-height: 1.18;
+  }
+
+  /* Bottom statement group */
+  #AboutUsManifesto-{{ section.id }} .manifesto__statement-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+
+  #AboutUsManifesto-{{ section.id }} .manifesto__statement-bold {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.08;
+    color: #0f1015;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsManifesto-{{ section.id }} .manifesto__statement-bold {
+      font-size: 39.06px;
+    }
+  }
+
+  #AboutUsManifesto-{{ section.id }} .manifesto__statement-faded p {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 22.5px;
+    line-height: 1.08;
+    color: #94A3B8;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsManifesto-{{ section.id }} .manifesto__statement-faded {
+      font-size: 31.25px;
+    }
+  }
+
+  #AboutUsManifesto-{{ section.id }} .manifesto__statement-faded p {
+    margin: 0;
+    line-height: 1.08;
+  }
+
+  /* Quote */
+  #AboutUsManifesto-{{ section.id }} .manifesto__quote {
+    font-family: 'Perfectly Nineties', sans-serif !important;
+    font-style: italic !important;
+    font-weight: 200;
+    font-size: 18px;
+    line-height: 1.38;
+    letter-spacing: -0.18px;
+    color: #0f1015;
+    margin: 0;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsManifesto-{{ section.id }} .manifesto__quote {
+      font-size: 22.5px;
+    }
+  }
+{%- endstyle -%}
+
+<div id="AboutUsManifesto-{{ section.id }}" class="about-us-manifesto">
+  <div class="manifesto__inner">
+
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="manifesto__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    <div class="manifesto__heading-group">
+      {%- if section.settings.heading_faded != blank -%}
+        <p class="manifesto__heading-faded">{{ section.settings.heading_faded | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading_bold != blank -%}
+        <p class="manifesto__heading-bold">{{ section.settings.heading_bold | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.gradient_words != blank -%}
+      <div class="manifesto__gradient-words">
+        {%- assign words = section.settings.gradient_words | split: '|' -%}
+        {%- for word in words -%}
+          <p>{{ word | strip | escape }}</p>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="manifesto__statement-group">
+      {%- if section.settings.statement_bold != blank -%}
+        <p class="manifesto__statement-bold">{{ section.settings.statement_bold | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.statement_faded != blank -%}
+        <div class="manifesto__statement-faded">
+          {%- assign lines = section.settings.statement_faded | split: '|' -%}
+          {%- for line in lines -%}
+            <p>{{ line | strip | escape }}</p>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.quote != blank -%}
+      <p class="manifesto__quote">{{ section.settings.quote | escape }}</p>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "About Us Manifesto",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why Elder™ exists?"
+    },
+    {
+      "type": "header",
+      "content": "Heading Group"
+    },
+    {
+      "type": "text",
+      "id": "heading_faded",
+      "label": "Faded line (grey)",
+      "default": "The way we live has changed."
+    },
+    {
+      "type": "text",
+      "id": "heading_bold",
+      "label": "Bold line (dark)",
+      "default": "Our days move through different states"
+    },
+    {
+      "type": "header",
+      "content": "Gradient Words"
+    },
+    {
+      "type": "textarea",
+      "id": "gradient_words",
+      "label": "Words (separate with |)",
+      "default": "working.|socialising.|unwinding.|resetting."
+    },
+    {
+      "type": "header",
+      "content": "Statement Group"
+    },
+    {
+      "type": "text",
+      "id": "statement_bold",
+      "label": "Bold statement (dark)",
+      "default": "But the drinks around us haven't kept up."
+    },
+    {
+      "type": "textarea",
+      "id": "statement_faded",
+      "label": "Faded lines (grey, separate with |)",
+      "default": "They either overstimulate.|Or try too hard to be functional."
+    },
+    {
+      "type": "header",
+      "content": "Quote"
+    },
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "Quote",
+      "default": "\"Elder™ was created to feel more in tune with modern life.\""
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Manifesto"
+    }
+  ]
+}
+{% endschema %}

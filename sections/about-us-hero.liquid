@@ -1,0 +1,257 @@
+{%- style -%}
+  #AboutUsHero-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #AboutUsHero-{{ section.id }} .about-hero__media {
+    position: relative;
+    width: 100%;
+    min-height: 640px;
+    display: flex;
+    align-items: stretch;
+    background-color: #1a1a1a;
+    {%- liquid
+      if section.settings.image != blank
+        assign hero_image = section.settings.image | image_url: width: 2000
+      else
+        assign hero_image = 'Finisher_banner_visual_2.0_desktop.png.png' | asset_url
+      endif
+    -%}
+    background-image: url('{{ hero_image }}');
+    background-size: cover;
+    background-position: {{ section.settings.image_position }};
+    background-repeat: no-repeat;
+    box-shadow:
+      inset 0 0 60px 0 #E6FE52,
+      inset 0 0 80px 36px rgba(167, 241, 117, 0.9);
+  }
+
+  @media screen and (max-width: 749px) {
+    #AboutUsHero-{{ section.id }} .about-hero__media {
+      min-height: {{ section.settings.mobile_height }}px;
+      background-size: 100% 100%;
+      background-position: center center;
+      box-shadow:
+        inset 0 0 24px 0 #E6FE52,
+        inset 0 0 32px 8px rgba(167, 241, 117, 0.65);
+      {%- if section.settings.mobile_image != blank -%}
+      background-image:
+        linear-gradient(to right,  rgba(167, 241, 117, 0.5) 0%, transparent 10%),
+        linear-gradient(to left,   rgba(167, 241, 117, 0.5) 0%, transparent 10%),
+        linear-gradient(to bottom, rgba(167, 241, 117, 0.5) 0%, transparent 10%),
+        linear-gradient(to top,    rgba(167, 241, 117, 0.5) 0%, transparent 10%),
+        url('{{ section.settings.mobile_image | image_url: width: 800 }}');
+      {%- endif -%}
+    }
+  }
+
+  #AboutUsHero-{{ section.id }} .about-hero__content {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 40px 24px;
+    {%- if section.settings.content_position == 'left' -%}
+      justify-content: flex-start;
+    {%- elsif section.settings.content_position == 'right' -%}
+      justify-content: flex-end;
+    {%- else -%}
+      justify-content: center;
+    {%- endif -%}
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsHero-{{ section.id }} .about-hero__content {
+      padding: 80px 80px;
+    }
+  }
+
+  #AboutUsHero-{{ section.id }} .about-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    {%- if section.settings.content_position == 'left' -%}
+      align-items: flex-start;
+    {%- elsif section.settings.content_position == 'right' -%}
+      align-items: flex-end;
+    {%- else -%}
+      align-items: center;
+    {%- endif -%}
+    {%- if section.settings.enable_tilt -%}
+      transform: rotate(-2.5deg);
+    {%- endif -%}
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsHero-{{ section.id }} .about-hero__inner {
+      gap: 6px;
+    }
+  }
+
+  /* Line 1: bold heading — NinetiesHeadliner */
+  #AboutUsHero-{{ section.id }} .about-hero__line1 {
+    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: 39.06px;
+    line-height: 1.0;
+    color: #ffffff;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsHero-{{ section.id }} .about-hero__line1 {
+      font-size: 61px;
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    #AboutUsHero-{{ section.id }} .about-hero__line1 {
+      font-size: 66px;
+    }
+  }
+
+  /* Line 2: italic subline — Perfectly Nineties italic */
+  #AboutUsHero-{{ section.id }} .about-hero__line2 {
+    font-family: 'Perfectly Nineties', sans-serif !important;
+    font-style: italic !important;
+    font-weight: 100;
+    font-size: 31.25px;
+    line-height: 100%;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.3125px;
+    white-space: nowrap;
+  }
+
+  @media screen and (min-width: 750px) {
+    #AboutUsHero-{{ section.id }} .about-hero__line2 {
+      font-size: 48px;
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    #AboutUsHero-{{ section.id }} .about-hero__line2 {
+      font-size: 52px;
+    }
+  }
+{%- endstyle -%}
+
+<div id="AboutUsHero-{{ section.id }}" class="about-us-hero">
+  <div class="about-hero__media">
+    <div class="about-hero__content">
+      <div class="about-hero__inner">
+        {%- if section.settings.heading_line1 != blank -%}
+          <div class="about-hero__line1">{{ section.settings.heading_line1 | escape }}</div>
+        {%- endif -%}
+        {%- if section.settings.heading_line2 != blank -%}
+          <div class="about-hero__line2">{{ section.settings.heading_line2 | escape }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "About Us Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop Image",
+      "info": "Recommended: 2000px wide. Falls back to the default banner image if blank."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image (Optional)"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Focus (Desktop)",
+      "options": [
+        { "value": "top center", "label": "Top" },
+        { "value": "center center", "label": "Center" },
+        { "value": "bottom center", "label": "Bottom" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_position",
+      "label": "Image Focus (Mobile)",
+      "options": [
+        { "value": "top center", "label": "Top" },
+        { "value": "center 25%", "label": "Upper" },
+        { "value": "center center", "label": "Center" },
+        { "value": "30% 65%", "label": "Lower-Left" },
+        { "value": "center 70%", "label": "Lower-Center" },
+        { "value": "bottom center", "label": "Bottom" }
+      ],
+      "default": "30% 65%"
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile Height (px)",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "default": 580
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Line 1 (Bold)",
+      "default": "Refreshing first."
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Line 2 (Italic)",
+      "default": "Functional always."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content Position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_tilt",
+      "label": "Enable tilt",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Hero"
+    }
+  ]
+}
+{% endschema %}

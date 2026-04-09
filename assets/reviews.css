@@ -1,3 +1,13 @@
+.mobile-break {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .mobile-break {
+    display: inline;
+  }
+}
+
 .testimonials-grid {
   background-color: rgb(var(--color-background));
 }
@@ -72,13 +82,19 @@
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 1rem;
+    padding-left: 1.5rem;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    width: calc(100% + 3rem);
   }
 
   .testimonials-grid__item.grid__item {
-    width: 85% !important;
+    width: calc(50vw - 20px) !important;
+    min-width: calc(50vw - 20px) !important;
     scroll-snap-align: start;
     flex-shrink: 0;
   }
+
 }
 
 /* Hide prev/next + counter at all breakpoints; SliderComponent still needs buttons in the DOM. */

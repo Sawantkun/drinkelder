@@ -929,6 +929,7 @@ summary::-webkit-details-marker {
   font-family: 'Perfectly Nineties', sans-serif !important;
   font-style: italic;
   font-weight: 300;
+  color: white;
 }
 
 .subtitle--small {

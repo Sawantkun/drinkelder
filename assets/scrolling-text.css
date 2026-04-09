@@ -122,8 +122,18 @@
   .m-promotion-testimonial__image {
     margin: 0 0 2.4rem;
   }
-  
+  .m-scrolling-promotion__heading {
+    font-weight: 400;
+      font-size: 48px !important;
+      margin:0px !important;
+    }
   @media screen and (max-width: 767px) {
+    .m-scrolling-promotion__heading {
+      font-weight: 400;
+        font-size: 31.25px !important;
+        margin:0px !important;
+      }
+        
     .m-promotion-testimonial__image {
       margin: 0 0 2rem;
     }
@@ -199,10 +209,6 @@
       transform: translate3d(0, 0, 0);
     }
   }
-  .m-scrolling-promotion__heading {
-font-weight: 400;
-  font-size: 48px !important;
-  margin:0px !important;
-}
+
   
  

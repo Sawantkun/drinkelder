@@ -435,7 +435,7 @@
     width: 100%;
   }
   .banner__box .banner__heading + * {
-    font-size:15px !important;
+    font-size:22.5px !important;
   }
 }
 
@@ -462,15 +462,7 @@
   line-height: 1;
   color: #ffffff;
 }
-
-@media screen and (max-width: 749px) {
-  .banner__heading {
-    font-size: 39.06px;
-  }
-}
-
 .banner__box .banner__heading + * {
-  color: #fff;
   font-weight: 300;
   font-size: 31.25px;
   margin-top: 1.6rem;
@@ -479,6 +471,13 @@
   letter-spacing: 0.3125px;
   line-height: 1.2;
 }
+@media screen and (max-width: 749px) {
+  .banner__heading {
+    font-size: 39.06px !important;
+  }
+}
+
+
 
 @media screen and (max-width: 749px) {
   .banner__box .banner__heading + * {

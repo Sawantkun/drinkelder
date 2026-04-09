@@ -9,12 +9,84 @@
  */
 {
   "sections": {
+    "breadcrumb": {
+      "type": "about-us-breadcrumb",
+      "settings": {}
+    },
+    "hero": {
+      "type": "about-us-hero",
+      "settings": {
+        "heading_line1": "Refreshing first.",
+        "heading_line2": "Functional always.",
+        "image_position": "center center",
+        "mobile_image_position": "50% 65%",
+        "mobile_height": 580
+      }
+    },
     "main": {
       "type": "main-page",
       "disabled": true,
       "settings": {
         "padding_top": 28,
         "padding_bottom": 28
+      }
+    },
+    "ingredients": {
+      "type": "about-us-ingredients",
+      "settings": {
+        "heading": "Lightly sparkling drinks,\nlayered with plant extracts\nthat support how you want to feel.",
+        "icon_1_image": "shopify://shop_images/Component_1.svg",
+        "icon_1_label": "Real Juice & Natural Flavours",
+        "icon_2_image": "shopify://shop_images/Component_1_1.svg",
+        "icon_2_label": "LOW CAL <20",
+        "icon_3_image": "shopify://shop_images/Component_1_2.svg",
+        "icon_3_label": "No Added Sugar",
+        "icon_4_image": "shopify://shop_images/Component_1_3.svg",
+        "icon_4_label": "No Added Caffeine",
+        "quote": "\"A drink you want to reach for, not something you have to think about.\""
+      }
+    },
+    "image_banner_with_product": {
+      "type": "image-banner-with-product",
+      "settings": {
+        "product": "discovery-pack",
+        "image_position": "center center",
+        "heading": "Whatever the moment, Elder fits right in.",
+        "subheading": "At work, after movement, with food, between meetings, alone or with friends.",
+        "button_text": "ADD TO CART",
+        "button_color": "#E6FE52",
+        "button_text_color": "#0f1015",
+        "show_placeholder_card": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "callout": {
+      "type": "about-us-callout",
+      "settings": {
+        "heading": "Small shifts, better days",
+        "subheading": "Or just something chilled, something fizzy, something that fits."
+      }
+    },
+    "plants": {
+      "type": "about-us-plants",
+      "settings": {
+        "eyebrow": "Why are plants part of it?",
+        "heading": "The plant extracts\n(adaptogens, nootropics & botanicals)\nare chosen thoughtfully and\nthey shape how each drink feels.",
+        "subheading": "Some feel calm, some feel bright, some steady.\nThat's intentional.",
+        "quote": "\"They're there to work quietly in the background,\ngently and over time, without asking for your attention.\""
+      }
+    },
+    "manifesto": {
+      "type": "about-us-manifesto",
+      "settings": {
+        "eyebrow": "Why Elder™ exists?",
+        "heading_faded": "The way we live has changed.",
+        "heading_bold": "Our days move through different states",
+        "gradient_words": "working.|socialising.|unwinding.|resetting.",
+        "statement_bold": "But the drinks around us haven't kept up.",
+        "statement_faded": "They either overstimulate.|Or try too hard to be functional.",
+        "quote": "\"Elder™ was created to feel more in tune with modern life.\""
       }
     },
     "rich_text_mdfwff": {
@@ -51,13 +123,20 @@
         "content_alignment": "center",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 52
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     }
   },
   "order": [
+    "breadcrumb",
+    "hero",
     "main",
-    "rich_text_mdfwff"
+    "rich_text_mdfwff",
+    "ingredients",
+    "plants",
+    "manifesto",
+    "callout",
+    "image_banner_with_product"
   ]
 }

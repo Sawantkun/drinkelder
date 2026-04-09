@@ -104,8 +104,11 @@
 
 
 @media screen and (max-width: 749px) {
+  .parallax-sticky__heading:first-of-type {
+    font-size: 39.06px !important;
+  }
   .parallax-sticky__heading {
-    font-size: 39.06px;
+    font-size: 25px !important;
   }
 }
 
