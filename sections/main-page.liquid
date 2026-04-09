@@ -1,4 +1,7 @@
 {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{%- if page.handle == 'terms-of-use' -%}
+  {{ 'section-terms-of-use.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -14,14 +17,42 @@
   }
 {%- endstyle -%}
 
-<div class="page-width page-width--narrow section-{{ section.id }}-padding">
-  <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {{ page.title | escape }}
-  </h1>
-  <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-    {{ page.content }}
+{%- if page.handle == 'terms-of-use' -%}
+  <div class="terms-of-use__hero section-{{ section.id }}-padding">
+    <div class="page-width">
+      <h1 class="terms-of-use__title h0">Privacy Policy / Terms of Use</h1>
+      <p class="terms-of-use__date">Last updated: February 21, 2025</p>
+    </div>
   </div>
-</div>
+  <div class="terms-of-use__content">
+    <div class="page-width">
+      <div class="terms-of-use__inner">
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">Privacy Policy</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>This Privacy Policy describes how California Naturals (the "Site", "we", "us", or "our") collects, uses, and discloses your personal information when you visit, use our services, or make a purchase from thecalifornianaturals.com (the "Site") or otherwise communicate with us regarding the Site (collectively, the "Services"). For purposes of this Privacy Policy, "you" and "your" means you as the user of the Services, whether you are a customer, website visitor, or another individual whose information we have collected pursuant to this Privacy Policy.</p>
+            <p>Please read this Privacy Policy carefully. By using and accessing any of the Services, you agree to the collection, use, and disclosure of your information as described in this Privacy Policy. If you do not agree to this Privacy Policy, please do not use or access any of the Services.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">Changes to This Privacy Policy</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We may update this Privacy Policy from time to time, including to reflect changes to our practices or for other operational, legal, or regulatory reasons. We will post the revised Privacy Policy on the Site, update the "Last updated" date and take any other steps required by applicable law.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- else -%}
+  <div class="page-width page-width--narrow section-{{ section.id }}-padding">
+    <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+      {{ page.title | escape }}
+    </h1>
+    <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      {{ page.content }}
+    </div>
+  </div>
+{%- endif -%}
 
 {% schema %}
 {
