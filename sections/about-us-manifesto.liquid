@@ -46,6 +46,7 @@
     color: var(--color-brand-dark);
     margin: 0;
     width: 100%;
+    font-style: normal !important;
   }
 
   /* Heading group */
@@ -91,7 +92,7 @@
     position: relative;
     width: 100%;
     /* Fixed height to prevent layout shift during absolute transitions */
-    height: 1.25em; 
+    height: 1.25em;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -106,15 +107,20 @@
     margin: 0;
     pointer-events: none;
     transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-    
+
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
     font-size: var(--font-section-title-size-mobile);
     line-height: 1.1;
     letter-spacing: var(--font-heading-letter-spacing);
-    
-    background: linear-gradient(to bottom, var(--color-brand-dark) 0%, var(--color-brand-green) 50%, var(--color-brand-slate) 100%);
+
+    background: linear-gradient(
+      to bottom,
+      var(--color-brand-dark) 0%,
+      var(--color-brand-green) 50%,
+      var(--color-brand-slate) 100%
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -202,7 +208,6 @@
 <div id="AboutUsManifesto-{{ section.id }}" class="manifesto-wrapper" data-manifesto-sticky>
   <div class="manifesto-sticky-container">
     <div class="manifesto__inner">
-
       {%- if section.settings.eyebrow != blank -%}
         <p class="manifesto__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
@@ -244,13 +249,12 @@
       {%- if section.settings.quote != blank -%}
         <p class="manifesto__quote">{{ section.settings.quote | escape }}</p>
       {%- endif -%}
-
     </div>
   </div>
 </div>
 
 <script>
-  (function() {
+  (function () {
     const initManifesto = () => {
       const wrapper = document.querySelector('[data-manifesto-sticky]');
       if (!wrapper) return;
@@ -263,15 +267,15 @@
         const rect = wrapper.getBoundingClientRect();
         const wrapperHeight = rect.height;
         const viewHeight = window.innerHeight;
-        
+
         const scrollDistance = -rect.top;
         const totalTravel = wrapperHeight - viewHeight;
-        
+
         if (scrollDistance < -50) {
           updateActiveWord(0);
           return;
         }
-        
+
         if (scrollDistance > totalTravel) {
           updateActiveWord(wordCount - 1);
           return;
@@ -280,14 +284,14 @@
         const rawProgress = scrollDistance / totalTravel;
         const progress = Math.min(Math.max(rawProgress, 0), 0.99);
         const index = Math.floor(progress * wordCount);
-        
+
         updateActiveWord(index);
       };
 
       let currentIndex = -1;
       const updateActiveWord = (index) => {
         if (index === currentIndex) return;
-        
+
         words.forEach((word, i) => {
           word.classList.toggle('active', i === index);
           word.classList.toggle('passed', i < index);
