@@ -1,16 +1,4 @@
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: var(--section-padding-v-sm);
-    padding-bottom: var(--section-padding-v-sm);
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: var(--section-padding-v);
-      padding-bottom: var(--section-padding-v);
-    }
-  }
-
   #ImageBannerProduct-{{ section.id }} {
     position: relative;
     width: 100%;
@@ -37,8 +25,8 @@
     background-size: cover;
     background-position: {{ section.settings.image_position }};
     background-repeat: no-repeat;
-    box-shadow: 
-      inset 0 0 60px 0 #E6FE52, 
+    box-shadow:
+      inset 0 0 60px 0 #E6FE52,
       inset 0 0 80px 36px rgba(167, 241, 117, 0.9);
   }
 
@@ -317,7 +305,6 @@
     {%- comment -%}Background image + glow are handled via CSS background-image layers above{%- endcomment -%}
 
     <div class="banner__content">
-
       <!-- Heading block -->
       <div class="banner__header">
         {%- if section.settings.heading != blank -%}
@@ -332,15 +319,16 @@
       {%- if product != blank or section.settings.show_placeholder_card -%}
         <div class="banner__card{% if product == blank %} banner__card--placeholder{% endif %}">
           <div class="banner__card-inner">
-
             <!-- Product image -->
             <div class="banner__card-image">
               {%- if product != blank and product.featured_image != blank -%}
                 <img
                   src="{{ product.featured_image | image_url: width: 340 }}"
-                  srcset="{{ product.featured_image | image_url: width: 200 }} 200w,
-                          {{ product.featured_image | image_url: width: 340 }} 340w,
-                          {{ product.featured_image | image_url: width: 500 }} 500w"
+                  srcset="
+                    {{ product.featured_image | image_url: width: 200 }} 200w,
+                    {{ product.featured_image | image_url: width: 340 }} 340w,
+                    {{ product.featured_image | image_url: width: 500 }} 500w
+                  "
                   sizes="(min-width: 750px) 140px, 100px"
                   width="{{ product.featured_image.width }}"
                   height="{{ product.featured_image.height }}"
@@ -373,13 +361,14 @@
               {%- if product != blank -%}
                 <div class="banner__card-price">
                   {%- if product.compare_at_price > product.price -%}
-                    <span class="banner__card-price-compare">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                    <span class="banner__card-price-compare">
+                      {{- product.compare_at_price | money_without_trailing_zeros -}}
+                    </span>
                   {%- endif -%}
                   <span class="banner__card-price-current">{{ product.price | money_without_trailing_zeros }}</span>
                 </div>
               {%- endif -%}
             </div>
-
           </div>
 
           <!-- CTA button -->
@@ -390,7 +379,9 @@
                 type="submit"
                 name="add"
                 class="banner__card-cta"
-                {%- unless product.selected_or_first_available_variant.available %} disabled{%- endunless -%}
+                {%- unless product.selected_or_first_available_variant.available %}
+                  disabled
+                {%- endunless -%}
               >
                 {%- if product.selected_or_first_available_variant.available -%}
                   {{ section.settings.button_text | default: 'ADD TO CART' }}
@@ -402,13 +393,9 @@
           {%- else -%}
             <a href="#" class="banner__card-cta">{{ section.settings.button_text | default: 'ADD TO CART' }}</a>
           {%- endif -%}
-
         </div>
       {%- endif -%}
-
     </div>
-
-
   </div>
 </div>
 

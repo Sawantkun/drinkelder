@@ -16,7 +16,6 @@
   flex-direction: column;
   z-index: auto;
   isolation: isolate;
-  max-height: 680px;
 }
 
 .banner__box {
