@@ -1,7 +1,7 @@
 {%- style -%}
   #AboutUsIngredients-{{ section.id }} {
     width: 100%;
-    background: radial-gradient(ellipse at 50% 50%, rgba(167, 241, 117, 1) 0%, rgba(230, 254, 82, 1) 100%);
+    background: radial-gradient(ellipse at 50% 50%, var(--color-brand-green) 0%, var(--color-brand-lime) 100%);
     padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
     box-sizing: border-box;
   }
@@ -25,31 +25,27 @@
   /* Heading */
   #AboutUsIngredients-{{ section.id }} .ingredients__heading {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 31.25px;
-    line-height: 1.08;
-    letter-spacing: -1%;
+    font-size: var(--font-section-title-size-mobile);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
     text-align: center;
-    color: #016937;
+    color: var(--color-brand-ingredients-green);
     margin: 0;
-  }
-
-  #AboutUsIngredients-{{ section.id }} .ingredients__heading {
-    font-size: 31.25px;
   }
 
   @media screen and (min-width: 750px) {
     #AboutUsIngredients-{{ section.id }} .ingredients__heading {
-      font-size: 48.8px;
-      letter-spacing: -0.4883px;
+      font-size: var(--font-section-title-size);
+      letter-spacing: var(--font-heading-letter-spacing);
     }
   }
 
   @media screen and (min-width: 1200px) {
     #AboutUsIngredients-{{ section.id }} .ingredients__heading {
-      font-size: 48.83px;
-      letter-spacing: -0.4883px;
+      font-size: var(--font-section-title-size);
+      letter-spacing: var(--font-heading-letter-spacing);
     }
   }
 
@@ -66,7 +62,7 @@
     flex-direction: column;
     align-items: center;
     gap: 24px;
-    width: 120px;
+    width: 140px;
   }
 
   #AboutUsIngredients-{{ section.id }} .ingredients__icon-wrapper {
@@ -88,46 +84,40 @@
 
   #AboutUsIngredients-{{ section.id }} .ingredients__icon-label {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
-    font-weight: var(--font-custom-heading-weight);
-    font-size: 18px;
-    line-height: 1.0;
-    letter-spacing: 0.18px;
+    font-weight: var(--font-custom-ui-weight);
+    font-size: var(--font-ui-size);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
     text-align: center;
+    font-style:normal !important;
     text-transform: uppercase;
-    color: #016937;
+    color: var(--color-brand-ingredients-green);
     margin: 0;
-    max-width: 120px;
+    max-width: 140px;
   }
 
   /* Quote */
   #AboutUsIngredients-{{ section.id }} .ingredients__quote {
     font-family: var(--font-custom-body) !important;
-    font-style: var(--font-custom-body-style) !important;
+    font-style: var(--font-custom-body-style);
     font-weight: var(--font-custom-body-weight);
-    font-size: 18px;
-    line-height: 1.38;
+    font-size: var(--font-body-size-mobile);
+    line-height: var(--font-body-line-height);
     text-align: center;
-    color: #0f1015;
+    color: var(--color-brand-dark);
     margin: 0;
   }
 
-  @media screen and (max-width: 749px) {
-    #AboutUsIngredients-{{ section.id }} .ingredients__icon-label {
-      font-size: 16px;
-    }
-  }
 
   @media screen and (min-width: 750px) {
     #AboutUsIngredients-{{ section.id }} .ingredients__quote {
-      font-size: 22.5px;
+      font-size: var(--font-body-size);
     }
   }
 {%- endstyle -%}
 
 <div id="AboutUsIngredients-{{ section.id }}" class="about-us-ingredients">
-  <div class="ingredients__inner">
-
+  <div class="ingredients__inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     {%- if section.settings.heading != blank -%}
       <h2 class="ingredients__heading">{{ section.settings.heading | newline_to_br }}</h2>
     {%- endif -%}
@@ -137,17 +127,17 @@
         {%- liquid
           case i
             when 1
-              assign icon_image  = section.settings.icon_1_image
-              assign icon_label  = section.settings.icon_1_label
+              assign icon_image = section.settings.icon_1_image
+              assign icon_label = section.settings.icon_1_label
             when 2
-              assign icon_image  = section.settings.icon_2_image
-              assign icon_label  = section.settings.icon_2_label
+              assign icon_image = section.settings.icon_2_image
+              assign icon_label = section.settings.icon_2_label
             when 3
-              assign icon_image  = section.settings.icon_3_image
-              assign icon_label  = section.settings.icon_3_label
+              assign icon_image = section.settings.icon_3_image
+              assign icon_label = section.settings.icon_3_label
             when 4
-              assign icon_image  = section.settings.icon_4_image
-              assign icon_label  = section.settings.icon_4_label
+              assign icon_image = section.settings.icon_4_image
+              assign icon_label = section.settings.icon_4_label
           endcase
         -%}
         <div class="ingredients__icon-item">
@@ -166,7 +156,6 @@
     {%- if section.settings.quote != blank -%}
       <p class="ingredients__quote">{{ section.settings.quote }}</p>
     {%- endif -%}
-
   </div>
 </div>
 

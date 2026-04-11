@@ -14,7 +14,7 @@
     min-height: 670px;
     display: flex;
     align-items: stretch;
-    background-color: #1a1a1a;
+    background-color: var(--color-brand-dark);
     {%- liquid
       assign banner_image = 'Finisher_banner_visual_2.0_desktop.png.png' | asset_url
       if section.settings.image != blank
@@ -26,8 +26,8 @@
     background-position: {{ section.settings.image_position }};
     background-repeat: no-repeat;
     box-shadow:
-      inset 0 0 60px 0 #E6FE52,
-      inset 0 0 80px 36px rgba(167, 241, 117, 0.9);
+      inset 0 0 60px 0 var(--color-brand-lime),
+      inset 0 0 80px 36px color-mix(in srgb, var(--color-brand-green) 90%, transparent);
   }
 
   @media screen and (max-width: 749px) {
@@ -38,10 +38,10 @@
       background-position: center center;
       {%- if section.settings.mobile_image != blank -%}
       background-image:
-        linear-gradient(to right,  rgba(167, 241, 117, 0.85) 0%, transparent 15%),
-        linear-gradient(to left,   rgba(167, 241, 117, 0.85) 0%, transparent 15%),
-        linear-gradient(to bottom, rgba(167, 241, 117, 0.85) 0%, transparent 15%),
-        linear-gradient(to top,    rgba(167, 241, 117, 0.85) 0%, transparent 15%),
+        linear-gradient(to right,  color-mix(in srgb, var(--color-brand-green) 85%, transparent) 0%, transparent 15%),
+        linear-gradient(to left,   color-mix(in srgb, var(--color-brand-green) 85%, transparent) 0%, transparent 15%),
+        linear-gradient(to bottom, color-mix(in srgb, var(--color-brand-green) 85%, transparent) 0%, transparent 15%),
+        linear-gradient(to top,    color-mix(in srgb, var(--color-brand-green) 85%, transparent) 0%, transparent 15%),
         url('{{ section.settings.mobile_image | image_url: width: 800 }}');
       {%- endif -%}
     }
@@ -86,21 +86,22 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 32px;
-    line-height: 1.0;
+    font-size: var(--font-section-title-size-mobile);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
     color: #ffffff;
     margin: 0;
   }
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__heading {
-      font-size: 52px;
+      font-size: var(--font-section-title-size);
     }
   }
 
   @media screen and (min-width: 1200px) {
     #ImageBannerProduct-{{ section.id }} .banner__heading {
-      font-size: 61px;
+      font-size: var(--font-hero-heading-size);
     }
   }
 
@@ -108,7 +109,7 @@
     font-family: var(--font-custom-ui);
     font-weight: var(--font-custom-ui-weight);
     font-size: var(--font-ui-size);
-    line-height: 1.38;
+    line-height: var(--font-body-line-height);
     color: rgba(255, 255, 255, 0.8);
     margin: 0;
     max-width: 420px;
@@ -116,7 +117,7 @@
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__subheading {
-      font-size: 16px;
+      font-size: var(--font-ui-size);
     }
   }
 
@@ -128,7 +129,8 @@
     gap: 16px;
     padding: 16px;
     width: 100%;
-    max-width: 480px;
+  max-height:225px;
+    max-width:398px;
     flex-shrink: 0;
     align-self: center;
   }
@@ -163,8 +165,8 @@
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__card-image {
-      width: 140px;
-      height: 140px;
+      width: 110px;
+      height: 110px;
     }
   }
 
@@ -201,33 +203,28 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 20px;
-    line-height: 1.0;
-    letter-spacing: 0.3px;
+    font-size: var(--font-subtitle-size);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
     text-transform: uppercase;
-    color: #0f1015;
+    color: var(--color-brand-dark);
     margin: 0;
   }
 
   @media screen and (min-width: 750px) {
     #ImageBannerProduct-{{ section.id }} .banner__card-title {
-      font-size: 31px;
+      font-size: var(--font-section-title-size-mobile);
     }
   }
 
   #ImageBannerProduct-{{ section.id }} .banner__card-desc {
     font-family: var(--font-custom-ui);
     font-weight: var(--font-custom-ui-weight);
-    font-size: 14px;
-    line-height: 1.38;
-    color: #334155;
+    font-size: var(--font-ui-size);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    color: var(--color-brand-body-dark);
     margin: 0;
-  }
-
-  @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__card-desc {
-      font-size: 16px;
-    }
   }
 
   /* Price row */
@@ -236,16 +233,11 @@
     align-items: baseline;
     font-family: var(--font-custom-ui);
     font-weight: var(--font-custom-ui-weight);
-    font-size: 14px;
-    line-height: 1.08;
+    font-size: var(--font-ui-size);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-nav-letter-spacing);
     text-transform: uppercase;
-    color: #0f1015;
-  }
-
-  @media screen and (min-width: 750px) {
-    #ImageBannerProduct-{{ section.id }} .banner__card-price {
-      font-size: 16px;
-    }
+    color: var(--color-brand-dark);
   }
 
   #ImageBannerProduct-{{ section.id }} .banner__card-price-compare {
@@ -271,7 +263,7 @@
     font-style: normal !important;
     font-weight: var(--font-custom-heading-weight);
     font-size: var(--font-nav-size);
-    line-height: 1.38;
+    line-height: var(--font-body-line-height);
     text-transform: uppercase;
     letter-spacing: var(--font-nav-letter-spacing);
     cursor: pointer;
@@ -297,6 +289,9 @@
 
 {%- assign product = section.settings.product -%}
 {%- if product == blank -%}
+  {%- assign product = all_products['discovery-pack'] -%}
+{%- endif -%}
+{%- if product == blank -%}
   {%- assign product = collections.all.products.first -%}
 {%- endif -%}
 
@@ -306,7 +301,7 @@
 
     <div class="banner__content">
       <!-- Heading block -->
-      <div class="banner__header">
+      <div class="banner__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         {%- if section.settings.heading != blank -%}
           <div class="banner__heading">{{ section.settings.heading }}</div>
         {%- endif -%}
@@ -317,7 +312,7 @@
 
       <!-- Product card -->
       {%- if product != blank or section.settings.show_placeholder_card -%}
-        <div class="banner__card{% if product == blank %} banner__card--placeholder{% endif %}">
+        <div class="banner__card{% if product == blank %} banner__card--placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <div class="banner__card-inner">
             <!-- Product image -->
             <div class="banner__card-image">
@@ -470,7 +465,7 @@
       "type": "textarea",
       "id": "product_description",
       "label": "Product Description",
-      "default": "Six of each in a 24-pack for your inner circle."
+      "default": "Four flavours. Four states. One 24-pack."
     },
     {
       "type": "text",
@@ -482,7 +477,7 @@
       "type": "color",
       "id": "button_color",
       "label": "Button Color",
-      "default": "#E6FE52"
+      "default": "#e6fe52"
     },
     {
       "type": "color",

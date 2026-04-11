@@ -145,17 +145,17 @@
   justify-content: center;
   padding: 6px 12px;
   border-radius: 4px;
-  background: rgba(230, 254, 82, 0.1);
+  background: color-mix(in srgb, var(--color-brand-lime) 10%, transparent);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font-family: var(--font-custom-heading);
   font-weight: var(--font-custom-heading-weight);
   font-style: normal;
-  font-size: 14px;
+  font-size: var(--font-ui-size);
   line-height: var(--font-heading-line-height);
-  letter-spacing: 0.14px;
+  letter-spacing: var(--font-heading-letter-spacing);
   text-transform: uppercase;
-  color: #a7f175;
+  color: var(--color-brand-green);
   white-space: nowrap;
 }
 
@@ -165,8 +165,8 @@
   font-weight: var(--font-custom-heading-weight);
   font-style: normal;
   font-size: 39.06px;
-  line-height: 1;
-  letter-spacing: -0.5px;
+  line-height: var(--font-heading-line-height);
+  letter-spacing: var(--font-heading-letter-spacing);
   color: #ffffff;
   text-align: center;
   margin: 0;
@@ -175,6 +175,7 @@
 @media screen and (min-width: 750px) {
   .product-reveal-banner__product-title {
     font-size: 61.04px;
+    line-height: var(--font-heading-line-height);
   }
 }
 
@@ -192,7 +193,8 @@
 
 @media screen and (min-width: 750px) {
   .product-reveal-banner__product-description {
-    font-size: 16px;
+    font-size: var(--font-ui-size);
+    letter-spacing: var(--font-body-letter-spacing);
   }
 }
 
@@ -255,8 +257,8 @@
   text-transform: uppercase;
   text-align: center;
   text-decoration: none;
-  color: var(--banner-button-text, #0f1015);
-  background-color: var(--banner-button-bg, #e6fe52);
+  color: var(--banner-button-text, var(--color-brand-dark));
+  background-color: var(--banner-button-bg, var(--color-brand-lime));
   border: none;
   border-radius: 4px;
   cursor: pointer;

@@ -146,7 +146,8 @@
   
   .m-promotion-testimonial__author {
     font-weight: 700;
-    line-height: 1.5;
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
     margin: 0;
   }
   
@@ -155,7 +156,8 @@
     z-index: 0;
     color: rgb(var(--color-foreground));
     margin: 0;
-    line-height: 1.28;
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
   }
   
   .m-promotion-testimonial__bio::before {

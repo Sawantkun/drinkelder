@@ -90,18 +90,18 @@
     font-size: 22.5px;
     font-weight: var(--font-custom-heading-weight);
     text-transform: uppercase;
-    letter-spacing: 0.225px;
-    line-height: 1.08;
+    letter-spacing: var(--font-heading-letter-spacing);
+    line-height: var(--font-heading-line-height);
     color: #fff;
     margin: 0;
   }
 
-  /* Newsletter subtext: BasierCircle 14px #94a3b8 */
+  /* Newsletter subtext: BasierCircle 14px var(--color-brand-slate) */
   .elder-footer__newsletter-text {
     font-family: var(--font-custom-ui);
     font-size: 14px;
-    line-height: 1.38;
-    color: #94a3b8;
+    line-height: var(--font-body-line-height);
+    color: var(--color-brand-slate);
     margin: 8px 0 0;
   }
 
@@ -114,34 +114,34 @@
     margin-bottom: 40px;
   }
 
-  /* Input: 260px wide, bg #0f1015, rounded 4px, padding 12px 16px */
+  /* Input: 260px wide, bg var(--color-brand-dark), rounded 4px, padding 12px 16px */
   .elder-footer__newsletter-input {
     width: 260px;
     flex-shrink: 0;
-    background: #0f1015;
+    background: var(--color-brand-dark);
     border: none;
     border-radius: 4px;
     padding: 12px 16px;
     color: #fff;
     font-family: var(--font-custom-ui);
     font-size: 14px;
-    line-height: 1.42;
+    line-height: var(--font-body-line-height);
   }
 
   .elder-footer__newsletter-input::placeholder {
-    color: #64748b;
+    color: var(--color-brand-muted);
   }
 
   .elder-footer__newsletter-input:focus {
     outline: none;
   }
 
-  /* Submit button: #e6fe52 bg, NinetiesHeadliner 18px, #0f1015 text, padding 8px 32px, rounded 4px, tracking 0.18px */
+  /* Submit button: var(--color-brand-lime) bg, NinetiesHeadliner 18px, var(--color-brand-dark) text, padding 8px 32px, rounded 4px, tracking 0.18px */
   .elder-footer__newsletter-button {
     width: 116px;
     flex-shrink: 0;
-    background: #e6fe52;
-    color: #0f1015;
+    background: var(--color-brand-lime);
+    color: var(--color-brand-dark);
     border: none;
     border-radius: 4px;
     padding: 8px 32px;
@@ -150,7 +150,7 @@
     font-weight: var(--font-custom-heading-weight);
     text-transform: uppercase;
     letter-spacing: var(--font-nav-letter-spacing);
-    line-height: 1.08;
+    line-height: var(--font-heading-line-height);
     cursor: pointer;
     height:41px;
     transition: opacity 0.2s ease;
@@ -158,16 +158,16 @@
   }
 
   .elder-footer__newsletter-button:hover {
-    background:#0e172a;
-    color:#e6fe52;
+    background: var(--color-brand-dark-navy);
+    color:var(--color-brand-lime);
   }
 
-  /* Brand description: BasierCircle 14px, #94a3b8 */
+  /* Brand description: BasierCircle 14px, var(--color-brand-slate) */
   .elder-footer__description {
     font-family: var(--font-custom-ui);
     font-size: 14px;
-    line-height: 1.38;
-    color: #94a3b8;
+    line-height: var(--font-body-line-height);
+    color: var(--color-brand-slate);
     margin: 0;
   }
 
@@ -182,7 +182,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #94a3b8;
+    color: var(--color-brand-slate);
     transition: color 0.2s ease;
   }
 
@@ -196,18 +196,18 @@
     height: 32px;
   }
 
-  /* Contact heading: NinetiesHeadliner 22.5px, #a3e363 green */
+  /* Contact heading: NinetiesHeadliner 22.5px, --color-brand-footer-green */
   .elder-footer__contact-heading {
     font-family: var(--font-custom-heading) !important;
     font-size: 22.5px;
     font-weight: var(--font-custom-heading-weight);
-    color: #a3e363;
-    line-height: 1.08;
-    letter-spacing: 0.225px;
+    color: var(--color-brand-footer-green);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
     margin: 0;
   }
 
-  /* Contact links: icon 18px + BasierCircle 14px #94a3b8, gap 16px between items */
+  /* Contact links: icon 18px + BasierCircle 14px var(--color-brand-slate), gap 16px between items */
   .elder-footer__contact-links {
     display: flex;
     flex-direction: column;
@@ -219,10 +219,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #94a3b8;
+    color: var(--color-brand-slate);
     font-family: var(--font-custom-ui) !important;
     font-size: 14px;
-    line-height: 1.42;
+    line-height: var(--font-body-line-height);
     text-decoration: none;
     transition: color 0.2s ease;
   }
@@ -237,7 +237,7 @@
     flex-shrink: 0;
   }
 
-  /* Info links: BasierCircle 14px, #94a3b8, 24px gap from heading, 10px between items */
+  /* Info links: BasierCircle 14px, var(--color-brand-slate), 24px gap from heading, 10px between items */
   .elder-footer__links {
     list-style: none;
     padding: 0;
@@ -265,8 +265,8 @@
   .elder-footer__product-link {
     font-family: var(--font-custom-ui) !important;
     font-size: 14px;
-    line-height: 1.42;
-    color: #94a3b8;
+    line-height: var(--font-body-line-height);
+    color: var(--color-brand-slate);
     text-decoration: none;
     transition: color 0.2s ease;
     display: inline-flex;
@@ -279,18 +279,18 @@
     color: #fff;
   }
 
-  /* Badge: #a3e363 bg, #0f1015 text, BasierCircle Medium 10.24px, px 4px py 1px, rounded 4px */
+  /* Badge: --color-brand-footer-green bg, var(--color-brand-dark) text, BasierCircle Medium 10.24px, px 4px py 1px, rounded 4px */
   .elder-footer__badge {
     display: inline-block;
-    background: #a3e363;
-    color: #0f1015;
+    background: var(--color-brand-footer-green);
+    color: var(--color-brand-dark);
     font-family: var(--font-custom-ui);
     font-size: 10.24px;
     font-weight: 500;
     padding: 1px 4px;
     border-radius: 4px;
     text-transform: uppercase;
-    letter-spacing: 0;
+    letter-spacing: var(--font-heading-letter-spacing);
     white-space: nowrap;
   }
 
@@ -304,21 +304,21 @@
     gap: 0;
   }
 
-  /* Copyright: BasierCircle 12.8px, #f4fbf3 */
+  /* Copyright: BasierCircle 12.8px, --color-brand-footer-light */
   .elder-footer__copyright {
     font-family: var(--font-custom-ui);
     font-size: 12.8px;
-    line-height: 1.38;
-    color: #f4fbf3;
+    line-height: var(--font-body-line-height);
+    color: var(--color-brand-footer-light);
     margin: 0;
   }
 
-  /* Trademark: BasierCircle 12.8px, #64748b */
+  /* Trademark: BasierCircle 12.8px, var(--color-brand-muted) */
   .elder-footer__trademark {
     font-family: var(--font-custom-ui);
     font-size: 12.8px;
-    line-height: 1.38;
-    color: #64748b;
+    line-height: var(--font-body-line-height);
+    color: var(--color-brand-muted);
     margin: 0;
   }
 
@@ -439,11 +439,11 @@
   }
 
   .elder-footer__newsletter-message--success {
-    color: #a3e363;
+    color: var(--color-brand-footer-green);
   }
 
   .elder-footer__newsletter-message--error {
-    color: #ff6b6b;
+    color: var(--color-status-error);
   }
 {%- endstyle -%}
 

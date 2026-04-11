@@ -37,7 +37,7 @@
         "vendor": {
           "type": "text",
           "settings": {
-            "text": "{{ product.vendor }}",
+            "text": "{{ product.title }}",
             "text_style": "uppercase"
           }
         },
@@ -406,7 +406,7 @@
         "subheading": "At work, after movement, with food, between meetings, alone or with friends.",
         "text_color": "#ffffff",
         "animate_heading": true,
-        "product": "blueberry-bluepea",
+        "product": "discovery-pack",
         "product_title": "",
         "product_description": "Four flavours. Four states. One 24-pack.",
         "button_text": "ADD TO CART",

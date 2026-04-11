@@ -77,9 +77,9 @@
     white-space: nowrap;
     text-align: center;
     font-weight: var(--font-custom-heading-weight);
-    line-height:1.08;
+    line-height: var(--font-heading-line-height);
     font-size: var(--font-section-title-size);
-    letter-spacing:0%;
+    letter-spacing: var(--font-heading-letter-spacing);
     font-family: var(--font-custom-heading) !important;
 
 
@@ -95,9 +95,9 @@
     font-family: var(--font-custom-body) !important;
     margin-top: 0.35rem;
     font-size: var(--font-subtitle-size);
-    line-height: 1.38;
+    line-height: var(--font-body-line-height);
     font-weight: var(--font-custom-body-weight);
-    color: #475569;
+    color: var(--color-brand-body);
   }
 
   @media screen and (max-width: 749px) {
@@ -187,9 +187,10 @@
   #shopify-section-{{ section.id }} .bundle-pack__title {
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
-    font-size: 61.04px;
+    font-size: var(--font-hero-heading-size);
     font-weight: 400;
-    line-height: 1;
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
     margin: 80px 0 1rem;
     text-transform: none;
     color: white;
@@ -198,14 +199,16 @@
 
   @media screen and (max-width: 749px) {
     #shopify-section-{{ section.id }} .bundle-pack__title {
-      font-size: 39.06px;
+      font-size: var(--font-hero-heading-size-mobile);
       margin: 45px 0 1rem;
     }
   }
 
-  #shopify-section-{{ section.id }} .bundle-pack__contents {
-    font-size: 16px;
-    line-height: 138%;
+  #shopify-section-{{ section.id }} .bundle-pack__contents p{
+    font-size: var(--font-ui-size);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    font-style:normal !important;
     margin: 0;
     font-weight:400;
     opacity: 0.95;
@@ -249,7 +252,7 @@
     padding:8px 32px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--font-nav-letter-spacing);
     border: none;
     border-radius: 2px;
     cursor: pointer;
@@ -265,8 +268,8 @@
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__add-btn:hover:not(:disabled) {
-    background-color: #000000;
-    color: #E6FE52;
+    background-color: var(--color-brand-dark);
+    color: var(--color-brand-lime);
     transform: translateY(-1px);
   }
 

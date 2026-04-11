@@ -1,21 +1,35 @@
 {%- style -%}
-  #AboutUsManifesto-{{ section.id }} {
+  .manifesto-wrapper {
+    position: relative;
+    /* Height creates the 'scroll travel' for the transition */
+    height: 350vh;
+    background: linear-gradient(to bottom, rgb(var(--color-background)) 0%, var(--color-brand-cream) 100%);
+  }
+
+  /* The container that stays fixed while scrolling through the track */
+  .manifesto-sticky-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     width: 100%;
-    background: linear-gradient(to bottom, #ffffff 0%, #fcf8f2 100%);
-    padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
+    padding: var(--section-padding-h-sm);
     box-sizing: border-box;
   }
 
   @media screen and (min-width: 750px) {
-    #AboutUsManifesto-{{ section.id }} {
-      padding: var(--section-padding-v) var(--section-padding-h);
+    .manifesto-sticky-container {
+      padding: var(--section-padding-h);
     }
   }
 
-  #AboutUsManifesto-{{ section.id }} .manifesto__inner {
+  .manifesto__inner {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 32px;
     align-items: center;
     max-width: 840px;
     margin: 0 auto;
@@ -24,202 +38,275 @@
   }
 
   /* Eyebrow */
-  #AboutUsManifesto-{{ section.id }} .manifesto__eyebrow {
-    font-family: var(--font-custom-ui);
+  .manifesto__eyebrow {
+    font-family: var(--font-custom-ui) !important;
     font-weight: var(--font-custom-ui-weight);
     font-size: var(--font-ui-size);
-    line-height: 1.38;
-    color: #0f1015;
+    line-height: var(--font-body-line-height);
+    color: var(--color-brand-dark);
     margin: 0;
     width: 100%;
   }
 
-  /* Heading group: faded line + bold line */
-  #AboutUsManifesto-{{ section.id }} .manifesto__heading-group {
+  /* Heading group */
+  .manifesto__heading-group {
     display: flex;
     flex-direction: column;
     gap: 4px;
     width: 100%;
   }
 
-  #AboutUsManifesto-{{ section.id }} .manifesto__heading-faded {
+  .manifesto__heading-faded {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 22.5px;
-    line-height: 1.08;
-    color: #94a3b8;
+    font-size: var(--font-body-size);
+    color: var(--color-brand-slate);
     margin: 0;
   }
 
   @media screen and (min-width: 750px) {
-    #AboutUsManifesto-{{ section.id }} .manifesto__heading-faded {
-      font-size: 31.25px;
+    .manifesto__heading-faded {
+      font-size: var(--font-section-title-size-mobile);
     }
   }
 
-  #AboutUsManifesto-{{ section.id }} .manifesto__heading-bold {
+  .manifesto__heading-bold {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 25px;
-    line-height: 1.08;
-    color: #0f1015;
+    font-size: var(--font-section-title-size-mobile);
+    color: var(--color-brand-dark);
     margin: 0;
   }
 
   @media screen and (min-width: 750px) {
-    #AboutUsManifesto-{{ section.id }} .manifesto__heading-bold {
-      font-size: 39.06px;
+    .manifesto__heading-bold {
+      font-size: var(--font-hero-heading-size-mobile);
     }
   }
 
-  /* Gradient words block */
-  #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words {
+  /* Word Transition Block */
+  .manifesto__gradient-words-container {
+    position: relative;
+    width: 100%;
+    /* Fixed height to prevent layout shift during absolute transitions */
+    height: 1.25em; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .manifesto__word {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    margin: 0;
+    pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 25px;
-    line-height: 1.18;
-    background: linear-gradient(to bottom, #000000 0%, #a7f175 50%, #94a3b8 100%);
+    font-size: var(--font-section-title-size-mobile);
+    line-height: 1.1;
+    letter-spacing: var(--font-heading-letter-spacing);
+    
+    background: linear-gradient(to bottom, var(--color-brand-dark) 0%, var(--color-brand-green) 50%, var(--color-brand-slate) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    width: 100%;
   }
-  #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words p{
-    font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
-    font-weight: var(--font-custom-heading-weight);
-    font-size: 25px;
-    line-height: 1.18;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    width: 100%;
+
+  /* Default state: Waiting below */
+  .manifesto__word {
+    transform: translateY(-20%);
   }
 
   @media screen and (min-width: 750px) {
-    #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words p {
-      font-size: 39.06px;
+    .manifesto__word {
+      font-size: var(--font-hero-heading-size-mobile);
     }
   }
 
-  #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words p {
-    margin: 0;
-    line-height: 1.18;
+  /* Active state: Centered */
+  .manifesto__word.active {
+    opacity: 1;
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+
+  /* Past state: Moved up */
+  .manifesto__word.passed {
+    opacity: 0;
+    transform: translateY(-80%);
   }
 
   /* Bottom statement group */
-  #AboutUsManifesto-{{ section.id }} .manifesto__statement-group {
+  .manifesto__statement-group {
     display: flex;
     flex-direction: column;
     gap: 4px;
     width: 100%;
   }
 
-  #AboutUsManifesto-{{ section.id }} .manifesto__statement-bold {
+  .manifesto__statement-bold {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 25px;
-    line-height: 1.08;
-    color: #0f1015;
+    font-size: var(--font-section-title-size-mobile);
+    color: var(--color-brand-dark);
     margin: 0;
   }
 
   @media screen and (min-width: 750px) {
-    #AboutUsManifesto-{{ section.id }} .manifesto__statement-bold {
-      font-size: 39.06px;
+    .manifesto__statement-bold {
+      font-size: var(--font-hero-heading-size-mobile);
     }
   }
 
-  #AboutUsManifesto-{{ section.id }} .manifesto__statement-faded p {
+  .manifesto__statement-faded p {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 22.5px;
-    line-height: 1.08;
-    color: #94A3B8;
+    font-size: var(--font-body-size);
+    color: var(--color-brand-slate);
     margin: 0;
   }
 
   @media screen and (min-width: 750px) {
-    #AboutUsManifesto-{{ section.id }} .manifesto__statement-faded {
-      font-size: 31.25px;
+    .manifesto__statement-faded p {
+      font-size: var(--font-section-title-size-mobile);
     }
-  }
-
-  #AboutUsManifesto-{{ section.id }} .manifesto__statement-faded p {
-    margin: 0;
-    line-height: 1.08;
   }
 
   /* Quote */
-  #AboutUsManifesto-{{ section.id }} .manifesto__quote {
+  .manifesto__quote {
     font-family: var(--font-custom-body) !important;
-    font-style: var(--font-custom-body-style) !important;
     font-weight: var(--font-custom-body-weight);
-    font-size: 18px;
-    line-height: 1.38;
-    letter-spacing: -0.18px;
-    color: #0f1015;
+    font-size: var(--font-body-size-mobile);
+    color: var(--color-brand-dark);
     margin: 0;
     width: 100%;
   }
 
   @media screen and (min-width: 750px) {
-    #AboutUsManifesto-{{ section.id }} .manifesto__quote {
-      font-size: 22.5px;
+    .manifesto__quote {
+      font-size: var(--font-body-size);
     }
   }
 {%- endstyle -%}
 
-<div id="AboutUsManifesto-{{ section.id }}" class="about-us-manifesto">
-  <div class="manifesto__inner">
+<div id="AboutUsManifesto-{{ section.id }}" class="manifesto-wrapper" data-manifesto-sticky>
+  <div class="manifesto-sticky-container">
+    <div class="manifesto__inner">
 
-    {%- if section.settings.eyebrow != blank -%}
-      <p class="manifesto__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-    {%- endif -%}
-
-    <div class="manifesto__heading-group">
-      {%- if section.settings.heading_faded != blank -%}
-        <p class="manifesto__heading-faded">{{ section.settings.heading_faded | escape }}</p>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="manifesto__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
-      {%- if section.settings.heading_bold != blank -%}
-        <p class="manifesto__heading-bold">{{ section.settings.heading_bold | escape }}</p>
-      {%- endif -%}
-    </div>
 
-    {%- if section.settings.gradient_words != blank -%}
-      <div class="manifesto__gradient-words">
-        {%- assign words = section.settings.gradient_words | split: '|' -%}
-        {%- for word in words -%}
-          <p>{{ word | strip | escape }}</p>
-        {%- endfor -%}
+      <div class="manifesto__heading-group">
+        {%- if section.settings.heading_faded != blank -%}
+          <p class="manifesto__heading-faded">{{ section.settings.heading_faded | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading_bold != blank -%}
+          <p class="manifesto__heading-bold">{{ section.settings.heading_bold | escape }}</p>
+        {%- endif -%}
       </div>
-    {%- endif -%}
 
-    <div class="manifesto__statement-group">
-      {%- if section.settings.statement_bold != blank -%}
-        <p class="manifesto__statement-bold">{{ section.settings.statement_bold | escape }}</p>
-      {%- endif -%}
-      {%- if section.settings.statement_faded != blank -%}
-        <div class="manifesto__statement-faded">
-          {%- assign lines = section.settings.statement_faded | split: '|' -%}
-          {%- for line in lines -%}
-            <p>{{ line | strip | escape }}</p>
+      {%- if section.settings.gradient_words != blank -%}
+        <div class="manifesto__gradient-words-container">
+          {%- assign words = section.settings.gradient_words | split: '|' -%}
+          {%- for word in words -%}
+            <p class="manifesto__word{% if forloop.first %} active{% endif %}" data-word-index="{{ forloop.index0 }}">
+              {{ word | strip | escape }}
+            </p>
           {%- endfor -%}
         </div>
       {%- endif -%}
+
+      <div class="manifesto__statement-group">
+        {%- if section.settings.statement_bold != blank -%}
+          <p class="manifesto__statement-bold">{{ section.settings.statement_bold | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.statement_faded != blank -%}
+          <div class="manifesto__statement-faded">
+            {%- assign lines = section.settings.statement_faded | split: '|' -%}
+            {%- for line in lines -%}
+              <p>{{ line | strip | escape }}</p>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.quote != blank -%}
+        <p class="manifesto__quote">{{ section.settings.quote | escape }}</p>
+      {%- endif -%}
+
     </div>
-
-    {%- if section.settings.quote != blank -%}
-      <p class="manifesto__quote">{{ section.settings.quote | escape }}</p>
-    {%- endif -%}
-
   </div>
 </div>
+
+<script>
+  (function() {
+    const initManifesto = () => {
+      const wrapper = document.querySelector('[data-manifesto-sticky]');
+      if (!wrapper) return;
+
+      const words = wrapper.querySelectorAll('.manifesto__word');
+      const wordCount = words.length;
+      if (wordCount === 0) return;
+
+      const handleScroll = () => {
+        const rect = wrapper.getBoundingClientRect();
+        const wrapperHeight = rect.height;
+        const viewHeight = window.innerHeight;
+        
+        const scrollDistance = -rect.top;
+        const totalTravel = wrapperHeight - viewHeight;
+        
+        if (scrollDistance < -50) {
+          updateActiveWord(0);
+          return;
+        }
+        
+        if (scrollDistance > totalTravel) {
+          updateActiveWord(wordCount - 1);
+          return;
+        }
+
+        const rawProgress = scrollDistance / totalTravel;
+        const progress = Math.min(Math.max(rawProgress, 0), 0.99);
+        const index = Math.floor(progress * wordCount);
+        
+        updateActiveWord(index);
+      };
+
+      let currentIndex = -1;
+      const updateActiveWord = (index) => {
+        if (index === currentIndex) return;
+        
+        words.forEach((word, i) => {
+          word.classList.toggle('active', i === index);
+          word.classList.toggle('passed', i < index);
+        });
+        currentIndex = index;
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      // Initial check
+      handleScroll();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initManifesto);
+    } else {
+      initManifesto();
+    }
+  })();
+</script>
 
 {% schema %}
 {

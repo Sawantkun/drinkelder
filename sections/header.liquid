@@ -71,7 +71,7 @@
   .list-menu__item {
     display: flex;
     align-items: center;
-    line-height: 100%;
+    line-height: var(--font-heading-line-height);
   }
 
 
@@ -129,6 +129,34 @@
     letter-spacing: var(--font-nav-letter-spacing);
   }
 
+  /* Search text link — match "Get in touch" appearance exactly */
+  .header__icons .header__search {
+    display: inline-flex !important;
+    align-items: center;
+  }
+
+  .header__icons .header__search summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--font-custom-body) !important;
+    font-weight: var(--font-custom-body-weight);
+    font-style: normal !important;
+    font-size: var(--font-nav-size);
+    letter-spacing: var(--font-nav-letter-spacing);
+    color: rgb(var(--color-foreground));
+    text-decoration: none;
+    padding: 0;
+    background: none;
+    border: none;
+  }
+
+  .header__icons .header__search summary::-webkit-details-marker,
+  .header__icons .header__search summary::marker {
+    display: none;
+  }
+
   /* Cart "Bag (x)" label */
   .header__icon-cart-label {
     font-family: var(--font-custom-body) !important;
@@ -136,6 +164,7 @@
     font-style: normal !important;
     font-size: var(--font-nav-size);
     letter-spacing: var(--font-nav-letter-spacing);
+    white-space: nowrap !important;
   }
 
   /* Discount modal */
@@ -197,6 +226,22 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  {%- if section.settings.header_bg_color != blank -%}
+    /* Header bar background */
+    .header-wrapper {
+      background-color: {{ section.settings.header_bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.menu_bg_color != blank -%}
+    /* All dropdown/submenu panels */
+    .header__submenu.list-menu--disclosure,
+    .header__submenu--with-media.list-menu--disclosure,
+    .mega-menu__content {
+      background-color: {{ section.settings.menu_bg_color }} !important;
+    }
+  {%- endif -%}
 {%- endstyle -%}
 
 <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
@@ -240,10 +285,6 @@
     {%- liquid
       if section.settings.menu != blank
         render 'header-drawer'
-      endif
-
-      if section.settings.logo_position == 'top-center' or section.settings.menu == blank
-        render 'header-search', input_id: 'Search-In-Modal-1'
       endif
     -%}
 
@@ -362,6 +403,10 @@
             {% render block %}
         {%- endcase -%}
       {%- endfor -%}
+
+      <a href="{{ routes.search_url }}" class="header__menu-item list-menu__item link link--text focus-inset small-hide">
+        <p>Search</p>
+      </a>
 
       <a
         href="{{ routes.cart_url }}"
@@ -553,7 +598,6 @@
       if (this.headerIsAlwaysSticky) return;
       this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
       this.closeMenuDisclosure();
-      this.closeSearchModal();
     }
 
     reveal() {
@@ -570,11 +614,6 @@
     closeMenuDisclosure() {
       this.disclosures = this.disclosures || this.header.querySelectorAll('header-menu');
       this.disclosures.forEach((disclosure) => disclosure.close());
-    }
-
-    closeSearchModal() {
-      this.searchModal = this.searchModal || this.header.querySelector('details-modal');
-      this.searchModal.close(false);
     }
   }
 
@@ -739,6 +778,18 @@
       "id": "menu_color_scheme",
       "label": "t:sections.header.settings.menu_color_scheme.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "header_bg_color",
+      "label": "Header background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "menu_bg_color",
+      "label": "Dropdown menu background color",
+      "default": "#ffffff"
     },
     {
       "type": "header",

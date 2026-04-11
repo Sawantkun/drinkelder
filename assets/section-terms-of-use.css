@@ -13,30 +13,23 @@
 
 .terms-of-use__title {
   margin: 0 0 0.8rem;
-  font-size: 31.25px;
-  line-height: 108%;
-  letter-spacing: -0.3125px;
+  font-size: var(--font-section-title-size-mobile);
+  line-height: var(--font-heading-line-height);
+  letter-spacing: var(--font-heading-letter-spacing);
 }
 
 @media screen and (min-width: 750px) {
   .terms-of-use__title {
-    font-size: 48.3px;
-    line-height: 103%;
-    letter-spacing: 0;
+    font-size: var(--font-section-title-size);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
   }
 }
 
 .terms-of-use__date {
-  font-size: 1.6rem;
+  font-size: var(--font-ui-size);
   color: rgb(var(--color-foreground));
   margin: 0;
-}
-
-@media screen and (min-width: 750px) {
-  .terms-of-use__date {
-    font-size: 18px;
-    font-weight: 400;
-  }
 }
 
 .terms-of-use__content {
@@ -73,23 +66,23 @@
 .terms-of-use__section-heading {
   font-family: var(--font-custom-heading);
   margin: 0 0 1.6rem;
-  font-size: 22.5px;
+  font-size: var(--font-body-size);
   font-weight: var(--font-custom-heading-weight);
-  line-height: 108%;
-  letter-spacing: 0.225px;
+  line-height: var(--font-heading-line-height);
+  letter-spacing: var(--font-heading-letter-spacing);
 }
 
 @media screen and (min-width: 750px) {
   .terms-of-use__section-heading {
-    font-size: 31.25px;
+    font-size: var(--font-section-title-size-mobile);
     margin: 0 0 2.4rem;
-    letter-spacing: 0;
+    letter-spacing: var(--font-heading-letter-spacing);
   }
 }
 
 .terms-of-use__section-body p {
-  line-height: 1.42;
-  font-size: 1.6rem;
+  line-height: var(--font-body-line-height);
+  font-size: var(--font-ui-size);
   color: rgb(var(--color-foreground));
   margin-bottom: 1.6rem;
   font-weight: 400;

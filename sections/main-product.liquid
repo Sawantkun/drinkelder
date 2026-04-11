@@ -58,7 +58,7 @@
 
   {%- style -%}
     .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-top: 0;
       padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
       border-bottom:0px !important;
     }
@@ -124,10 +124,32 @@
                 {% render block %}
               {%- when 'text' -%}
                 <span
+                  {% if block.settings.text contains 'product.vendor' or block.settings.text contains 'product.title' or block.settings.text contains 'product.type' or block.settings.text == product.vendor or block.settings.text == product.title or block.settings.text == product.type %}
+                    id="Flavor-{{ section.id }}"
+                  {% endif %}
                   class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
                   {{ block.shopify_attributes }}
                 >
-                  {{- block.settings.text -}}
+                  {%- if block.settings.text contains 'product.vendor' or block.settings.text contains 'product.title' or block.settings.text contains 'product.type' or block.settings.text == product.vendor or block.settings.text == product.title or block.settings.text == product.type -%}
+                    {%- liquid
+                      assign flavor_option = nil
+                      for option in product.options_with_values
+                        assign downcased_name = option.name | downcase
+                        if downcased_name == 'flavor' or downcased_name == 'flavour'
+                          assign flavor_option = option
+                          break
+                        endif
+                      endfor
+
+                      if flavor_option != blank
+                        echo flavor_option.selected_value
+                      else
+                        echo block.settings.text | escape
+                      endif
+                    -%}
+                  {%- else -%}
+                    {{- block.settings.text -}}
+                  {%- endif -%}
                 </span>
               {%- when 'title' -%}
                 <div class="product__title" {{ block.shopify_attributes }}>
@@ -791,10 +813,8 @@
               {%- when 'shipping_notice' -%}
                 <div class="pdp-shipping-notice" {{ block.shopify_attributes }}>
                   <div class="pdp-shipping-notice__badge">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <path d="M10.667 2H1.333A.667.667 0 0 0 .667 2.667v8a.667.667 0 0 0 .666.666H2a2 2 0 1 0 4 0h4a2 2 0 1 0 4 0h.667a.667.667 0 0 0 .666-.666V7.333a.667.667 0 0 0-.133-.4L13.2 4.267a.667.667 0 0 0-.533-.267H10.667V2Z" stroke="#475569" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                      <circle cx="4" cy="11.333" r="1" fill="#475569"/>
-                      <circle cx="12" cy="11.333" r="1" fill="#475569"/>
+                    <svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M14.7231 3.73625L13.8481 1.54875C13.7837 1.38603 13.6717 1.24651 13.5267 1.1484C13.3818 1.05028 13.2106 0.99813 13.0356 0.99875H10.75V0.375C10.75 0.27554 10.7105 0.18016 10.6402 0.10983C10.5698 0.0395099 10.4745 0 10.375 0H0.875C0.64294 0 0.42038 0.09219 0.256282 0.25628C0.092187 0.42038 0 0.64294 0 0.875V7.875C0 8.1071 0.092187 8.3296 0.256282 8.4937C0.42038 8.6578 0.64294 8.75 0.875 8.75H2.0375C2.12357 9.1739 2.35352 9.5549 2.6884 9.8286C3.02328 10.1024 3.44249 10.2519 3.875 10.2519C4.30751 10.2519 4.72672 10.1024 5.0616 9.8286C5.39648 9.5549 5.62643 9.1739 5.7125 8.75H9.0375C9.12357 9.1739 9.35352 9.5549 9.6884 9.8286C10.0233 10.1024 10.4425 10.2519 10.875 10.2519C11.3075 10.2519 11.7267 10.1024 12.0616 9.8286C12.3965 9.5549 12.6264 9.1739 12.7125 8.75H13.875C14.1071 8.75 14.3296 8.6578 14.4937 8.4937C14.6578 8.3296 14.75 8.1071 14.75 7.875V3.875C14.7499 3.82746 14.7408 3.78038 14.7231 3.73625ZM10.75 1.75H13.0363C13.0613 1.74998 13.0857 1.75747 13.1065 1.77151C13.1272 1.78555 13.1432 1.80549 13.1525 1.82875L13.8212 3.5H10.75V1.75ZM0.75 0.875C0.75 0.84185 0.76317 0.81005 0.78661 0.78661C0.81005 0.76317 0.84185 0.75 0.875 0.75H10V5H0.75V0.875ZM3.875 9.5C3.6525 9.5 3.43499 9.434 3.24998 9.3104C3.06498 9.1868 2.92078 9.0111 2.83564 8.8055C2.75049 8.6 2.72821 8.3738 2.77162 8.1555C2.81502 7.9373 2.92217 7.7368 3.0795 7.5795C3.23684 7.4222 3.43729 7.315 3.65552 7.2716C3.87375 7.2282 4.09995 7.2505 4.30552 7.3356C4.51109 7.4208 4.68679 7.565 4.8104 7.75C4.93402 7.935 5 8.1525 5 8.375C5 8.6734 4.88147 8.9595 4.6705 9.1705C4.45952 9.3815 4.17337 9.5 3.875 9.5ZM9.0375 8H5.7125C5.62643 7.5761 5.39648 7.1951 5.0616 6.9214C4.72672 6.6476 4.30751 6.4981 3.875 6.4981C3.44249 6.4981 3.02328 6.6476 2.6884 6.9214C2.35352 7.1951 2.12357 7.5761 2.0375 8H0.875C0.84185 8 0.81005 7.9868 0.78661 7.9634C0.76317 7.9399 0.75 7.9082 0.75 7.875V5.75H10V6.7175C9.755 6.8472 9.5417 7.0294 9.3753 7.2511C9.20887 7.4728 9.09354 7.7285 9.0375 8ZM10.875 9.5C10.6525 9.5 10.435 9.434 10.25 9.3104C10.065 9.1868 9.9208 9.0111 9.8356 8.8055C9.7505 8.6 9.7282 8.3738 9.7716 8.1555C9.815 7.9373 9.9222 7.7368 10.0795 7.5795C10.2368 7.4222 10.4373 7.315 10.6555 7.2716C10.8738 7.2282 11.1 7.2505 11.3055 7.3356C11.5111 7.4208 11.6868 7.565 11.8104 7.75C11.934 7.935 12 8.1525 12 8.375C12 8.6734 11.8815 8.9595 11.6705 9.1705C11.4595 9.3815 11.1734 9.5 10.875 9.5ZM14 7.875C14 7.9082 13.9868 7.9399 13.9634 7.9634C13.9399 7.9868 13.9082 8 13.875 8H12.7125C12.6255 7.5768 12.3952 7.1965 12.0605 6.9232C11.7258 6.65 11.3071 6.5005 10.875 6.5C10.8331 6.5 10.7913 6.5 10.75 6.5044V4.25H14V7.875Z" fill="#475569"/>
                     </svg>
                     <span>{{ block.settings.text | default: 'Free shipping on orders above ₹800' }}</span>
                   </div>

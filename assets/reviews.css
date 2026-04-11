@@ -22,13 +22,13 @@
   font-weight: var(--font-custom-heading-weight);
   font-size: 39.06px;
   line-height: var(--font-heading-line-height);
-  letter-spacing: -0.3906px;
+  letter-spacing: var(--font-heading-letter-spacing);
 }
 
 @media screen and (max-width: 749px) {
   .testimonials-grid__heading {
     font-size: 31.25px;
-    letter-spacing: -0.3125px;
+    letter-spacing: var(--font-heading-letter-spacing);
   }
 }
 
@@ -156,16 +156,16 @@
 
 .testimonial-card__star {
   display: inline-flex;
-  color: #1a1a1a;
+  color: var(--color-brand-dark);
 }
 
 .testimonial-card__star--filled svg {
-  fill: #1a1a1a;
+  fill: var(--color-brand-dark);
 }
 
 .testimonial-card__star--empty svg {
   fill: none;
-  stroke: #1a1a1a;
+  stroke: var(--color-brand-dark);
 }
 
 .testimonial-card__title {
@@ -174,7 +174,8 @@
   font-weight: 500 !important;
   margin: 0;
   line-height: var(--font-body-line-height);
-  color: #0f1015;
+  letter-spacing: var(--font-body-letter-spacing);
+  color: var(--color-brand-dark);
 }
 
 .testimonial-card__text {
@@ -182,8 +183,9 @@
   font-size: var(--font-ui-size);
   font-weight: var(--font-custom-ui-weight);
   line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
   margin: 0;
-  color: #475569;
+  color: var(--color-brand-body);
 }
 
 .testimonial-card__reviewer {
@@ -207,9 +209,10 @@
   font-family: var(--font-custom-heading);
   font-size: var(--font-ui-size);
   font-weight: var(--font-custom-heading-weight);
-  line-height: 1.5;
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-heading-letter-spacing);
   margin: 0;
-  color: #0f1015;
+  color: var(--color-brand-dark);
 }
 
 @media screen and (max-width: 989px) {

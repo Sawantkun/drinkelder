@@ -3,7 +3,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    background: radial-gradient(ellipse at 50% 50%, rgba(167, 241, 117, 1) 0%, rgba(230, 254, 82, 1) 100%);
+    background: radial-gradient(ellipse at 50% 50%, var(--color-brand-green) 0%, var(--color-brand-lime) 100%);
     padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
     box-sizing: border-box;
     display: flex;
@@ -68,10 +68,10 @@
 
   #AboutUsCallout-{{ section.id }} .callout__heading {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 48.83px;
-    line-height: 1.08;
+    font-size: var(--font-section-title-size);
+    line-height: var(--font-heading-line-height);
     color: #ffffff;
     text-transform: uppercase;
     text-align: center;
@@ -82,7 +82,7 @@
   @media screen and (max-width: 749px) {
     #AboutUsCallout-{{ section.id }} .callout__heading {
       white-space: normal;
-      font-size: 48.83px;
+      font-size: var(--font-section-title-size);
     }
   }
 
@@ -100,24 +100,24 @@
 
   #AboutUsCallout-{{ section.id }} .callout__subheading {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 25px;
-    line-height: 1.08;
-    color: #0f172a;
+    font-size: var(--font-section-title-size-mobile);
+    line-height: var(--font-heading-line-height);
+    color: var(--color-brand-dark);
     text-align: center;
     margin: 0;
   }
 
   @media screen and (min-width: 750px) {
     #AboutUsCallout-{{ section.id }} .callout__subheading {
-      font-size: 32px;
+      font-size: var(--font-section-title-size-mobile);
     }
   }
 
   @media screen and (min-width: 1200px) {
     #AboutUsCallout-{{ section.id }} .callout__subheading {
-      font-size: 39.06px;
+      font-size: var(--font-hero-heading-size-mobile);
     }
   }
 {%- endstyle -%}
@@ -128,7 +128,7 @@
     <img src="{{ 'about-us-blob-bg.svg' | asset_url }}" alt="" aria-hidden="true" loading="lazy">
   </div>
 
-  <div class="callout__content">
+  <div class="callout__content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     {%- if section.settings.heading != blank -%}
       <p class="callout__heading">{{ section.settings.heading | escape }}</p>
     {%- endif -%}

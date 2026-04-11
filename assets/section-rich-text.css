@@ -3,8 +3,9 @@
   font-family: var(--font-custom-heading) !important;
   font-weight: var(--font-custom-heading-weight);
   font-size: var(--font-section-title-size);
-  line-height: 1;
-  color: #0F1015;
+  line-height: var(--font-heading-line-height);
+  letter-spacing: var(--font-heading-letter-spacing);
+  color: var(--color-brand-dark);
 }
 
 .rich-text__heading--nowrap {
@@ -24,7 +25,7 @@
   }
   .rich-text__text,
   .rich-text__text p {
-    font-size: 18px;
+    font-size: var(--font-body-size-mobile);
   }
   .rich-text__wrapper--about-us {
     padding-left: var(--section-padding-h-sm);
@@ -39,7 +40,7 @@
   font-style: italic;
   font-size: var(--font-section-title-size);
   line-height: var(--font-heading-line-height);
-  letter-spacing: -1px;
+  letter-spacing: var(--font-heading-letter-spacing);
 }
 
 @media screen and (max-width: 749px) {
@@ -53,11 +54,11 @@
 .rich-text__text p {
   font-family: var(--font-custom-body) !important;
   font-weight: var(--font-custom-body-weight);
-  font-size: 22.5px;
+  font-size: var(--font-body-size);
   font-style: var(--font-custom-body-style);
   line-height: var(--font-body-line-height);
   letter-spacing: var(--font-body-letter-spacing);
-  color: #0F1015;
+  color: var(--color-brand-dark);
 }
 
 /* 1st text block */
@@ -68,7 +69,7 @@
   font-style: normal;
   line-height: var(--font-body-line-height);
   letter-spacing: var(--font-body-letter-spacing);
-  color: #0F1015;
+  color: var(--color-brand-dark);
 }
 
 /* About Us page — block spacing & side margins */
@@ -97,7 +98,7 @@
   font-family: var(--font-custom-heading) !important;
   font-weight: var(--font-custom-heading-weight);
   font-size: var(--font-ui-size);
-  letter-spacing: 0.16px;
+  letter-spacing: var(--font-nav-letter-spacing);
   text-transform: uppercase;
 }
 

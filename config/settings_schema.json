@@ -81,6 +81,94 @@
             "id": "shadow",
             "label": "t:settings_schema.colors.settings.shadow.label",
             "default": "#121212"
+          },
+          {
+            "type": "header",
+            "content": "Brand colours"
+          },
+          {
+            "type": "color",
+            "id": "brand_dark",
+            "label": "Brand Dark",
+            "default": "#0f1015"
+          },
+          {
+            "type": "color",
+            "id": "brand_dark_navy",
+            "label": "Brand Dark Navy",
+            "default": "#0e1318"
+          },
+          {
+            "type": "color",
+            "id": "brand_lime",
+            "label": "Brand Lime",
+            "default": "#e6fe52"
+          },
+          {
+            "type": "color",
+            "id": "brand_green",
+            "label": "Brand Green",
+            "default": "#a7f175"
+          },
+          {
+            "type": "color",
+            "id": "brand_cream",
+            "label": "Brand Cream",
+            "default": "#fcf8f2"
+          },
+          {
+            "type": "color",
+            "id": "brand_slate",
+            "label": "Brand Slate",
+            "default": "#94a3b8"
+          },
+          {
+            "type": "color",
+            "id": "brand_body",
+            "label": "Brand Body Text",
+            "default": "#475569"
+          },
+          {
+            "type": "color",
+            "id": "brand_body_dark",
+            "label": "Brand Body Dark",
+            "default": "#334155"
+          },
+          {
+            "type": "color",
+            "id": "brand_muted",
+            "label": "Brand Muted",
+            "default": "#64748b"
+          },
+          {
+            "type": "color",
+            "id": "brand_footer_green",
+            "label": "Brand Footer Green",
+            "default": "#a3e363"
+          },
+          {
+            "type": "color",
+            "id": "brand_footer_light",
+            "label": "Brand Footer Light",
+            "default": "#f4fbf3"
+          },
+          {
+            "type": "color",
+            "id": "brand_ingredients_green",
+            "label": "Brand Ingredients Green",
+            "default": "#016937"
+          },
+          {
+            "type": "color",
+            "id": "status_error",
+            "label": "Status Error",
+            "default": "#ff6b6b"
+          },
+          {
+            "type": "color",
+            "id": "error",
+            "label": "Form Error",
+            "default": "#b00020"
           }
         ],
         "role": {
@@ -211,7 +299,7 @@
           { "value": "800", "label": "Extra Bold (800)" },
           { "value": "900", "label": "Black (900)" }
         ],
-        "default": "300"
+        "default": "200"
       },
       {
         "type": "select",
@@ -257,12 +345,12 @@
       },
       {
         "type": "header",
-        "content": "Font sizes"
+        "content": "Font sizes — Desktop"
       },
       {
         "type": "range",
         "id": "font_section_title_size",
-        "label": "Section title size (desktop)",
+        "label": "Section title size",
         "min": 24,
         "max": 80,
         "step": 1,
@@ -271,18 +359,8 @@
       },
       {
         "type": "range",
-        "id": "font_section_title_size_mobile",
-        "label": "Section title size (mobile)",
-        "min": 18,
-        "max": 60,
-        "step": 1,
-        "unit": "px",
-        "default": 31
-      },
-      {
-        "type": "range",
         "id": "font_subtitle_size",
-        "label": "Subtitle / description size (desktop)",
+        "label": "Subtitle / description size",
         "min": 12,
         "max": 36,
         "step": 1,
@@ -291,13 +369,25 @@
       },
       {
         "type": "range",
-        "id": "font_subtitle_size_mobile",
-        "label": "Subtitle / description size (mobile)",
-        "min": 10,
-        "max": 28,
+        "id": "font_hero_heading_size",
+        "label": "Hero heading size",
+        "info": "Main heading on the hero banner",
+        "min": 32,
+        "max": 120,
         "step": 1,
         "unit": "px",
-        "default": 16
+        "default": 61
+      },
+      {
+        "type": "range",
+        "id": "font_hero_subtitle_size",
+        "label": "Hero subtitle size",
+        "info": "The italic text below the main hero heading",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "unit": "px",
+        "default": 31
       },
       {
         "type": "range",
@@ -317,7 +407,91 @@
         "max": 24,
         "step": 1,
         "unit": "px",
+        "default": 18
+      },
+      {
+        "type": "header",
+        "content": "Font sizes — Mobile"
+      },
+      {
+        "type": "range",
+        "id": "font_section_title_size_mobile",
+        "label": "Section title size",
+        "min": 18,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "default": 31
+      },
+      {
+        "type": "range",
+        "id": "font_subtitle_size_mobile",
+        "label": "Subtitle / description size",
+        "min": 10,
+        "max": 28,
+        "step": 1,
+        "unit": "px",
         "default": 16
+      },
+      {
+        "type": "range",
+        "id": "font_hero_heading_size_mobile",
+        "label": "Hero heading size",
+        "min": 24,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "default": 39
+      },
+      {
+        "type": "range",
+        "id": "font_hero_subtitle_size_mobile",
+        "label": "Hero subtitle size",
+        "min": 10,
+        "max": 36,
+        "step": 1,
+        "unit": "px",
+        "default": 22
+      },
+      {
+        "type": "range",
+        "id": "font_nav_size_mobile",
+        "label": "Navigation font size",
+        "min": 12,
+        "max": 28,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "font_ui_size_mobile",
+        "label": "UI / detail text size",
+        "min": 10,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "font_body_size",
+        "label": "Body text size",
+        "min": 16,
+        "max": 28,
+        "step": 0.5,
+        "unit": "px",
+        "default": 22
+      },
+      {
+        "type": "range",
+        "id": "font_body_size_mobile",
+        "label": "Body text size (mobile)",
+        "min": 14,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 18
       },
       {
         "type": "header",
@@ -331,7 +505,7 @@
         "min": 0,
         "max": 100,
         "step": 1,
-        "default": 18
+        "default": 100
       },
       {
         "type": "range",
@@ -341,7 +515,7 @@
         "min": -50,
         "max": 100,
         "step": 2,
-        "default": 24
+        "default": 0
       },
       {
         "type": "range",
@@ -365,7 +539,7 @@
         "min": 80,
         "max": 150,
         "step": 1,
-        "default": 108
+        "default": 100
       },
       {
         "type": "range",
@@ -388,7 +562,7 @@
         "min": 1000,
         "max": 1600,
         "step": 100,
-        "default": 1200,
+        "default": 1400,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label"
       },
@@ -411,7 +585,7 @@
         "step": 4,
         "unit": "px",
         "label": "Horizontal padding (mobile <990px)",
-        "default": 24
+        "default": 20
       },
       {
         "type": "range",
@@ -422,7 +596,7 @@
         "unit": "px",
         "label": "Vertical padding (desktop ≥750px)",
         "info": "Applied to all content sections top and bottom",
-        "default": 120
+        "default": 80
       },
       {
         "type": "range",
@@ -432,7 +606,7 @@
         "step": 8,
         "unit": "px",
         "label": "Vertical padding (mobile <750px)",
-        "default": 72
+        "default": 40
       },
       {
         "type": "range",

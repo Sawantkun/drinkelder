@@ -27,7 +27,7 @@
   <div class="page-width section-{{ section.id }}-padding">
     {%- unless section.settings.heading == blank -%}
       {%- assign heading_plain = section.settings.heading | strip_html | strip -%}
-      <div class="testimonials-grid__header" data-testimonials-header>
+      <div class="testimonials-grid__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <div class="testimonials-grid__heading {{ section.settings.heading_size }}">
           {{ section.settings.heading }}
         </div>
@@ -43,8 +43,12 @@
       {%- for block in section.blocks -%}
         <li
           id="Slide-{{ section.id }}-{{ forloop.index }}"
-          class="testimonials-grid__item grid__item{% if show_mobile_slider %} slider__slide{% endif %}"
+          class="testimonials-grid__item grid__item{% if show_mobile_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {{ block.shopify_attributes }}
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+            style="--animation-order: {{ forloop.index }};"
+          {% endif %}
         >
           <div class="testimonial-card">
             {%- if block.settings.image != blank -%}
@@ -68,7 +72,7 @@
               <div class="testimonial-card__rating" aria-label="{{ block.settings.rating }} out of 5 stars">
                 {%- for i in (1..5) -%}
                   <span class="testimonial-card__star {% if i <= block.settings.rating %}testimonial-card__star--filled{% else %}testimonial-card__star--empty{% endif %}">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="{% if i <= block.settings.rating %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.5">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="{% if i <= block.settings.rating %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.5">
                       <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
                     </svg>
                   </span>
@@ -90,7 +94,7 @@
                   {%- if block.settings.verified -%}
                     <span class="testimonial-card__verified-badge" aria-label="Verified buyer">
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M12 0L9.36005 2.14756L6 1.6077L4.78751 4.78751L1.6077 6L2.14756 9.36005L0 12L2.14756 14.64L1.6077 18L4.78751 19.2125L6 22.3923L9.36005 21.8524L12 24L14.64 21.8524L18 22.3923L19.2125 19.2125L22.3923 18L21.8524 14.64L24 12L21.8524 9.36005L22.3923 6L19.2125 4.78751L18 1.6077L14.64 2.14756L12 0Z" fill="#A7F175"/>
+                        <path d="M12 0L9.36005 2.14756L6 1.6077L4.78751 4.78751L1.6077 6L2.14756 9.36005L0 12L2.14756 14.64L1.6077 18L4.78751 19.2125L6 22.3923L9.36005 21.8524L12 24L14.64 21.8524L18 22.3923L19.2125 19.2125L22.3923 18L21.8524 14.64L24 12L21.8524 9.36005L22.3923 6L19.2125 4.78751L18 1.6077L14.64 2.14756L12 0Z" fill="var(--color-brand-green)"/>
                         <svg x="7" y="8" width="10" height="8" viewBox="0 0 10 8" fill="none">
                           <path d="M0.542969 4.11724L2.82868 6.51724L8.54297 0.517242" stroke="white" stroke-width="1.5"/>
                         </svg>
@@ -136,29 +140,7 @@
   </div>
 </div>
 
-<script>
-  (function () {
-    var sectionEl = document.getElementById('shopify-section-{{ section.id }}');
-    if (!sectionEl) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      sectionEl.querySelectorAll('[data-testimonials-header]').forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-      return;
-    }
-    var observer = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.1 });
-    sectionEl.querySelectorAll('[data-testimonials-header]').forEach(function (el) {
-      observer.observe(el);
-    });
-  })();
-</script>
+
 
 {% schema %}
 {

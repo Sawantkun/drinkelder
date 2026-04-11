@@ -4,7 +4,7 @@
    ============================================================ */
 
 .ingredient-showcase {
-  background-color: #fcf8f2;
+  background-color: var(--color-brand-cream);
 }
 
 /* ---- Header ---- */
@@ -23,7 +23,7 @@
   font-weight: var(--font-custom-heading-weight);
   font-size: var(--font-section-title-size);
   line-height: var(--font-heading-line-height);
-  color: #0f1015;
+  color: var(--color-brand-dark);
 }
 
 @media screen and (max-width: 749px) {
@@ -40,7 +40,7 @@
   font-weight: var(--font-custom-body-weight);
   font-size: var(--font-subtitle-size);
   line-height: var(--font-body-line-height);
-  color: #475569;
+  color: var(--color-brand-body);
 }
 
 @media screen and (max-width: 749px) {
@@ -181,8 +181,9 @@
   font-style: normal;
   font-weight: var(--font-custom-ui-weight);
   font-size: var(--font-ui-size);
-  line-height: 24px;
-  color: #0e1318;
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
+  color: var(--color-brand-dark-navy);
 }
 
 .ingredient-showcase__item-desc {
@@ -192,7 +193,7 @@
   font-weight: var(--font-custom-body-weight);
   font-size: var(--font-ui-size);
   line-height: var(--font-body-line-height);
-  color: #475569;
+  color: var(--color-brand-body);
 }
 
 /* ---- Expand/collapse overlay (kept functional) ---- */
@@ -278,7 +279,8 @@
   font-family: var(--font-custom-heading);
   font-weight: var(--font-custom-heading-weight);
   font-size: 1.8rem;
-  line-height: 1.2;
+  line-height: var(--font-heading-line-height);
+  letter-spacing: var(--font-heading-letter-spacing);
   color: #ffffff;
 }
 
@@ -288,7 +290,8 @@
   font-style: var(--font-custom-body-style);
   font-weight: var(--font-custom-body-weight);
   font-size: 1.4rem;
-  line-height: 1.5;
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
   color: rgba(255, 255, 255, 0.9);
 }
 

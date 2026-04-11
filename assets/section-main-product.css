@@ -196,7 +196,7 @@ product-info {
 
 /* PDP: Add to Cart / Sold Out — matches hero "Explore The Range" button */
 product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button {
-  background-color: #e6fe52;
+  background-color: var(--color-brand-lime);
   color: #1a1a1a;
   border-radius: 4px;
   padding: 8px 32px;
@@ -204,7 +204,7 @@ product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.bu
   font-weight: var(--font-custom-heading-weight);
   font-size: 1.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--font-heading-letter-spacing);
   border: none;
   transition: background-color 0.3s ease, color 0.3s ease;
   /* Override Dawn CSS variable approach */
@@ -221,7 +221,7 @@ product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.bu
 
 product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button:not([disabled]):not([aria-disabled='true']):hover {
   background-color: #0e172a;
-  color: #e6fe52;
+  color: var(--color-brand-lime);
   --color-button: 14, 23, 42;
   --color-button-text: 230, 254, 82;
 }
@@ -458,14 +458,15 @@ a.product__text {
 
 @media screen and (max-width: 749px) {
   .product__media-list {
-    margin-left: -2.5rem;
+    margin-left: calc(-1 * var(--section-padding-h-sm));
+    margin-right: calc(-1 * var(--section-padding-h-sm));
     margin-bottom: 3rem;
-    width: calc(100% + 4rem);
+    width: calc(100% + (2 * var(--section-padding-h-sm)));
   }
 
   .product__media-wrapper slider-component:not(.thumbnail-slider--no-slide) {
-    margin-left: -1.5rem;
-    margin-right: -1.5rem;
+    margin-left: calc(-1 * var(--section-padding-h-sm));
+    margin-right: calc(-1 * var(--section-padding-h-sm));
   }
 
   .slider.product__media-list::-webkit-scrollbar {
@@ -1571,15 +1572,19 @@ a.product__text {
 /* ── Breadcrumb ─────────────────────────────────── */
 .pdp-breadcrumb {
   width: 100%;
-  background-color: #ffffff;
+  background-color: transparent;
   border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-  padding: 8px var(--section-padding-h);
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
+  padding-right: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
   box-sizing: border-box;
 }
 
 @media screen and (max-width: 989px) {
   .pdp-breadcrumb {
-    padding: 8px var(--section-padding-h-sm);
+    padding-left: var(--section-padding-h-sm);
+    padding-right: var(--section-padding-h-sm);
   }
 }
 
@@ -1590,19 +1595,13 @@ a.product__text {
   gap: 4px;
   list-style: none;
   margin: 0;
-  padding: 0 !important;
-}
-
-@media screen and (max-width: 749px) {
-  .pdp-breadcrumb__list {
-    padding: 0;
-  }
+  padding: 8px 0 !important;
 }
 
 .pdp-breadcrumb__item {
   font-family: var(--font-custom-ui);
   font-size: 1.28rem;
-  color: #475569;
+  color: var(--color-brand-body);
   line-height: 24px;
   white-space: nowrap;
 }
@@ -1614,7 +1613,7 @@ a.product__text {
 }
 
 .pdp-breadcrumb__link {
-  color: #475569;
+  color: var(--color-brand-body);
   text-decoration: none;
   font-family: var(--font-custom-ui) !important;
   font-size: 1.28rem;
@@ -1637,7 +1636,7 @@ a.product__text {
 .product__title h2.h1 {
   font-family: var(--font-custom-heading) !important;
   font-size: 4.883rem;
-  line-height: 1.08;
+  line-height: var(--font-heading-line-height);
   letter-spacing: -0.049rem;
   font-weight: var(--font-custom-heading-weight);
   margin-bottom: 0;
@@ -1658,8 +1657,10 @@ a.product__text {
 .product__description.rte p {
   font-family: var(--font-custom-ui) !important;
   font-size: 1.6rem;
-  line-height: 1.38;
-  color: #475569;
+  font-weight: 400;
+  font-style: normal !important;
+  line-height: var(--font-body-line-height);
+  color: var(--color-brand-body);
 }
 
 /* ── Spacing between info blocks ── */
@@ -1692,7 +1693,7 @@ a.product__text {
   font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 500;
-  line-height: 1.08;
+  line-height: var(--font-heading-line-height);
   color: #0f172a;
 }
 
@@ -1828,7 +1829,7 @@ a.product__text {
   font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 500;
-  line-height: 1.08;
+  line-height: var(--font-heading-line-height);
   color: #0f172a;
 }
 
@@ -1836,8 +1837,8 @@ a.product__text {
   font-family: var(--font-custom-ui);
   font-size: 1.4rem;
   font-weight: 400;
-  line-height: 1.38;
-  color: #475569;
+  line-height: var(--font-body-line-height);
+  color: var(--color-brand-body);
   letter-spacing: -0.014rem;
 }
 
@@ -1857,8 +1858,8 @@ a.product__text {
   font-family: var(--font-custom-ui);
   font-size: 1.28rem;
   font-weight: 400;
-  color: #475569;
-  line-height: 1.38;
+  color: var(--color-brand-body);
+  line-height: var(--font-body-line-height);
   letter-spacing: -0.013rem;
 }
 
@@ -1879,7 +1880,7 @@ a.product__text {
   font-size: 1.6rem;
   font-weight: 500;
   letter-spacing: 0;
-  line-height: 1.08;
+  line-height: var(--font-heading-line-height);
   color: #0f172a;
   margin: 0;
 }
@@ -1927,9 +1928,9 @@ a.product__text {
    Figma node 3050:4370
    ══════════════════════════════════════════════════════════ */
 
-/* ── Section background: matches text-scrolling #fcf8f2 ── */
+/* ── Section background: matches text-scrolling var(--color-brand-cream) ── */
 product-info[id^='MainProduct-'] {
-  background-color: #fcf8f2;
+  background-color: var(--color-brand-cream);
 }
 
 /* ── 50/50 split at 990px+ ─────────────────────────────── */
@@ -2001,7 +2002,7 @@ product-info[id^='MainProduct-'] {
   font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 400;
-  color: #0f1015;
+  color: var(--color-brand-dark);
   cursor: pointer;
   text-align: left;
   min-height: 5.4rem;
@@ -2017,7 +2018,7 @@ product-info[id^='MainProduct-'] {
   flex-shrink: 0;
   width: 2rem;
   height: 2rem;
-  background: #fcf8f2;
+  background: var(--color-brand-cream);
   border-radius: 0.4rem;
   border: 1.5px solid rgba(15, 23, 42, 0.2);
   position: static;
@@ -2038,7 +2039,7 @@ product-info[id^='MainProduct-'] {
 
 .product .product-form__input--pill input[type='radio']:checked + label {
   background: #fff;
-  color: #0f1015;
+  color: var(--color-brand-dark);
 }
 
 /* Hover */
@@ -2080,7 +2081,7 @@ product-info[id^='MainProduct-'] {
   font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 400;
-  color: #0f1015;
+  color: var(--color-brand-dark);
   letter-spacing: -0.032rem;
   white-space: nowrap;
 }
@@ -2088,8 +2089,8 @@ product-info[id^='MainProduct-'] {
 .variant-row__badge {
   display: inline-flex;
   align-items: center;
-  background: #e6fe52;
-  color: #0f1015;
+  background: var(--color-brand-lime);
+  color: var(--color-brand-dark);
   font-family: var(--font-custom-ui);
   font-size: 1.024rem;
   font-weight: 500;
@@ -2102,7 +2103,7 @@ product-info[id^='MainProduct-'] {
   font-family: var(--font-custom-ui);
   font-size: 1.024rem;
   font-weight: 400;
-  color: #475569;
+  color: var(--color-brand-body);
   text-transform: uppercase;
   letter-spacing: 0;
   line-height: 1.2;
@@ -2120,7 +2121,7 @@ product-info[id^='MainProduct-'] {
 .variant-row__compare-price {
   font-size: 1.6rem;
   font-weight: 400;
-  color: #0f1015;
+  color: var(--color-brand-dark);
   opacity: 0.6;
   text-decoration: line-through;
 }
@@ -2128,7 +2129,7 @@ product-info[id^='MainProduct-'] {
 .variant-row__current-price {
   font-size: 1.6rem;
   font-weight: 500;
-  color: #0f1015;
+  color: var(--color-brand-dark);
 }
 
 /* ── Price block: tighter style ────────────────────────── */
@@ -2149,7 +2150,7 @@ product-info[id^='MainProduct-'] {
   font-weight: 300;
   font-size: 1.8rem;
   line-height: 1.2;
-  color: #475569;
+  color: var(--color-brand-body);
   margin-bottom: 0.8rem;
 }
 
@@ -2254,7 +2255,7 @@ product-info[id^='MainProduct-'] .quantity__input {
 .product__tax {
   font-family: var(--font-custom-ui);
   font-size: 1.28rem;
-  color: #475569;
+  color: var(--color-brand-body);
   margin-top: 0.4rem;
 }
 
@@ -2271,6 +2272,6 @@ product-info[id^='MainProduct-'] .quantity__input {
   font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 400;
-  color: #475569;
+  color: var(--color-brand-body);
   opacity: 0.6;
 }

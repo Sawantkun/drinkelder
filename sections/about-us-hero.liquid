@@ -11,7 +11,7 @@
     min-height: 640px;
     display: flex;
     align-items: stretch;
-    background-color: #1a1a1a;
+    background-color: var(--color-brand-dark);
     {%- liquid
       if section.settings.image != blank
         assign hero_image = section.settings.image | image_url: width: 2000
@@ -24,8 +24,8 @@
     background-position: {{ section.settings.image_position }};
     background-repeat: no-repeat;
     box-shadow:
-      inset 0 0 60px 0 #E6FE52,
-      inset 0 0 80px 36px rgba(167, 241, 117, 0.9);
+      inset 0 0 60px 0 var(--color-brand-lime),
+      inset 0 0 80px 36px color-mix(in srgb, var(--color-brand-green) 90%, transparent);
   }
 
   @media screen and (max-width: 749px) {
@@ -34,14 +34,14 @@
       background-size: 100% 100%;
       background-position: center center;
       box-shadow:
-        inset 0 0 24px 0 #E6FE52,
-        inset 0 0 32px 8px rgba(167, 241, 117, 0.65);
+        inset 0 0 24px 0 var(--color-brand-lime),
+        inset 0 0 32px 8px color-mix(in srgb, var(--color-brand-green) 65%, transparent);
       {%- if section.settings.mobile_image != blank -%}
       background-image:
-        linear-gradient(to right,  rgba(167, 241, 117, 0.5) 0%, transparent 10%),
-        linear-gradient(to left,   rgba(167, 241, 117, 0.5) 0%, transparent 10%),
-        linear-gradient(to bottom, rgba(167, 241, 117, 0.5) 0%, transparent 10%),
-        linear-gradient(to top,    rgba(167, 241, 117, 0.5) 0%, transparent 10%),
+        linear-gradient(to right,  color-mix(in srgb, var(--color-brand-green) 50%, transparent) 0%, transparent 10%),
+        linear-gradient(to left,   color-mix(in srgb, var(--color-brand-green) 50%, transparent) 0%, transparent 10%),
+        linear-gradient(to bottom, color-mix(in srgb, var(--color-brand-green) 50%, transparent) 0%, transparent 10%),
+        linear-gradient(to top,    color-mix(in srgb, var(--color-brand-green) 50%, transparent) 0%, transparent 10%),
         url('{{ section.settings.mobile_image | image_url: width: 800 }}');
       {%- endif -%}
     }
@@ -93,10 +93,11 @@
   /* Line 1: bold heading — NinetiesHeadliner */
   #AboutUsHero-{{ section.id }} .about-hero__line1 {
     font-family: var(--font-custom-heading) !important;
-    font-style: normal !important;
+    font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: 39.06px;
-    line-height: 1.0;
+    font-size: var(--font-hero-heading-size-mobile);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
     color: #ffffff;
     margin: 0;
     white-space: nowrap;
@@ -104,38 +105,38 @@
 
   @media screen and (min-width: 750px) {
     #AboutUsHero-{{ section.id }} .about-hero__line1 {
-      font-size: 61px;
+      font-size: var(--font-hero-heading-size);
     }
   }
 
   @media screen and (min-width: 1200px) {
     #AboutUsHero-{{ section.id }} .about-hero__line1 {
-      font-size: 66px;
+      font-size: var(--font-hero-heading-size);
     }
   }
 
   /* Line 2: italic subline — Perfectly Nineties italic */
   #AboutUsHero-{{ section.id }} .about-hero__line2 {
     font-family: var(--font-custom-body) !important;
-    font-style: var(--font-custom-body-style) !important;
+    font-style: var(--font-custom-body-style);
     font-weight: var(--font-custom-body-weight);
-    font-size: 31.25px;
-    line-height: 100%;
+    font-size: var(--font-section-title-size-mobile);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
     color: #ffffff;
     margin: 0;
-    letter-spacing: -0.3125px;
     white-space: nowrap;
   }
 
   @media screen and (min-width: 750px) {
     #AboutUsHero-{{ section.id }} .about-hero__line2 {
-      font-size: 48px;
+      font-size: var(--font-section-title-size);
     }
   }
 
   @media screen and (min-width: 1200px) {
     #AboutUsHero-{{ section.id }} .about-hero__line2 {
-      font-size: 52px;
+      font-size: var(--font-section-title-size);
     }
   }
 {%- endstyle -%}
@@ -143,7 +144,7 @@
 <div id="AboutUsHero-{{ section.id }}" class="about-us-hero">
   <div class="about-hero__media">
     <div class="about-hero__content">
-      <div class="about-hero__inner">
+      <div class="about-hero__inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         {%- if section.settings.heading_line1 != blank -%}
           <div class="about-hero__line1">{{ section.settings.heading_line1 | escape }}</div>
         {%- endif -%}

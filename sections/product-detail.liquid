@@ -42,13 +42,13 @@
     font-family: var(--font-custom-heading) !important;
     font-size: 3.125rem;
     font-weight: var(--font-custom-heading-weight);
-    line-height: 1.08;
-    letter-spacing: 0.031rem;
-    color: #0f172a;
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
+    color: var(--color-brand-dark);
     margin: 0 0 24px 0;
   }
 
-  /* Bullet list: BasierCircle 18px / lh 1.42 / #475569 */
+  /* Bullet list: BasierCircle 18px / lh 1.42 / var(--color-brand-body) */
   .product-details-split__list {
     list-style: disc;
     padding-left: 27px;
@@ -62,8 +62,9 @@
     font-family: var(--font-custom-ui);
     font-size: 1.8rem;
     font-weight: var(--font-custom-ui-weight);
-    color: #475569;
-    line-height: 1.42;
+    color: var(--color-brand-body);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
   }
 
   /* Icons grid: 8px gap, 4 auto columns on desktop */
@@ -75,7 +76,7 @@
 
   @media screen and (min-width: 750px) {
     .product-details-split__icons {
-      grid-template-columns: repeat(4, 120px);
+      grid-template-columns: repeat(4, 1fr);
       justify-content: flex-start;
       gap: 8px;
     }
@@ -111,9 +112,9 @@
     font-size: 1.8rem;
     font-weight: var(--font-custom-heading-weight);
     text-transform: uppercase;
-    letter-spacing: 1%;
-    color: #0f172a;
-    line-height: 100%;
+    letter-spacing: var(--font-heading-letter-spacing);
+    color: var(--color-brand-dark);
+    line-height: var(--font-heading-line-height);
     margin: 0;
   }
 
@@ -146,7 +147,7 @@
   @media screen and (min-width: 750px) {
     .product-details-split__botanicals {
       display: grid;
-      grid-template-columns: repeat(3, 160px);
+      grid-template-columns: repeat(3,1fr);
       gap: 25px;
       overflow-x: visible;
       margin: 0;
@@ -183,18 +184,18 @@
     font-family: var(--font-custom-ui);
     font-size: 1.6rem;
     font-weight: var(--font-custom-ui-weight);
-    line-height: 24px;
-    color: #0f172a;
+    line-height: var(--font-body-line-height);
+    color: var(--color-brand-dark);
     margin: 0;
   }
 
   .product-details-split__botanical-description {
     font-family: var(--font-custom-ui);
     font-size: 1.4rem;
-    color: #475569;
-    line-height: 1.38;
+    color: var(--color-brand-body);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
     margin: 0;
-    letter-spacing:0;
   }
 
   .product-details-split__dots {
@@ -222,20 +223,19 @@
   }
 
   .product-details-split__dot.active {
-    background-color: #1a2456;
+    background-color: var(--color-brand-dark-navy);
   }
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     <div class="product-details-split">
-      
       {%- comment -%} Left Column - Taste Profile {%- endcomment -%}
       <div class="product-details-split__left">
         {%- if section.settings.left_heading != blank -%}
           <div>
             <h2 class="product-details-split__heading">{{ section.settings.left_heading }}</h2>
-            
+
             {%- assign bullet_points = section.settings.bullet_points | split: '|' -%}
             {%- if bullet_points.size > 0 -%}
               <ul class="product-details-split__list">
@@ -273,9 +273,11 @@
       {%- comment -%} Right Column - Key Botanicals {%- endcomment -%}
       <div class="product-details-split__right">
         {%- if section.settings.right_heading != blank -%}
-          <h2 class="product-details-split__heading" style="margin-bottom: 25px;">{{ section.settings.right_heading }}</h2>
+          <h2 class="product-details-split__heading" style="margin-bottom: 25px;">
+            {{ section.settings.right_heading }}
+          </h2>
         {%- endif -%}
-        
+
         {%- assign botanical_count = 0 -%}
         {%- for block in section.blocks -%}
           {%- if block.type == 'botanical' -%}
@@ -288,19 +290,29 @@
             {%- assign botanical_index = 0 -%}
             {%- for block in section.blocks -%}
               {%- if block.type == 'botanical' -%}
-                <div class="product-details-split__botanical-card" data-index="{{ botanical_index }}" {{ block.shopify_attributes }}>
+                <div
+                  class="product-details-split__botanical-card"
+                  data-index="{{ botanical_index }}"
+                  {{ block.shopify_attributes }}
+                >
                   {%- if block.settings.botanical_image != blank -%}
                     <div class="product-details-split__botanical-image">
-                      {{ block.settings.botanical_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 300px, (min-width: 750px) 250px, 100vw' }}
+                      {{
+                        block.settings.botanical_image
+                        | image_url: width: 600
+                        | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 300px, (min-width: 750px) 250px, 100vw'
+                      }}
                     </div>
                   {%- endif -%}
-                  
+
                   {%- if block.settings.botanical_title != blank -%}
                     <span class="product-details-split__botanical-title">{{ block.settings.botanical_title }}</span>
                   {%- endif -%}
-                  
+
                   {%- if block.settings.botanical_description != blank -%}
-                    <span class="product-details-split__botanical-description">{{ block.settings.botanical_description }}</span>
+                    <span class="product-details-split__botanical-description">
+                      {{- block.settings.botanical_description -}}
+                    </span>
                   {%- endif -%}
                 </div>
                 {%- assign botanical_index = botanical_index | plus: 1 -%}
@@ -311,8 +323,8 @@
           {%- if botanical_count > 1 -%}
             <div class="product-details-split__dots" id="botanicals-dots-{{ section.id }}">
               {%- for i in (1..botanical_count) -%}
-                <button 
-                  class="product-details-split__dot{% if forloop.first %} active{% endif %}" 
+                <button
+                  class="product-details-split__dot{% if forloop.first %} active{% endif %}"
                   data-index="{{ forloop.index0 }}"
                   aria-label="Go to slide {{ forloop.index }}"
                 ></button>
@@ -321,31 +333,30 @@
           {%- endif -%}
         </div>
       </div>
-
     </div>
   </div>
 </div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('DOMContentLoaded', function () {
     const slider = document.getElementById('botanicals-slider-{{ section.id }}');
     const dotsContainer = document.getElementById('botanicals-dots-{{ section.id }}');
-    
+
     if (!slider || !dotsContainer) return;
-    
+
     const dots = dotsContainer.querySelectorAll('.product-details-split__dot');
     const cards = slider.querySelectorAll('.product-details-split__botanical-card');
-    
+
     if (dots.length === 0 || cards.length === 0) return;
 
-    dots.forEach(dot => {
-      dot.addEventListener('click', function() {
+    dots.forEach((dot) => {
+      dot.addEventListener('click', function () {
         const index = parseInt(this.dataset.index);
         const card = cards[index];
         if (card) {
           slider.scrollTo({
             left: card.offsetLeft - slider.offsetLeft,
-            behavior: 'smooth'
+            behavior: 'smooth',
           });
         }
       });
@@ -354,28 +365,28 @@
     const updateActiveDot = () => {
       const scrollLeft = slider.scrollLeft;
       const sliderWidth = slider.offsetWidth;
-      
+
       let activeIndex = 0;
       let minDistance = Infinity;
-      
+
       cards.forEach((card, index) => {
-        const cardCenter = card.offsetLeft - slider.offsetLeft + (card.offsetWidth / 2);
-        const sliderCenter = scrollLeft + (sliderWidth / 2);
+        const cardCenter = card.offsetLeft - slider.offsetLeft + card.offsetWidth / 2;
+        const sliderCenter = scrollLeft + sliderWidth / 2;
         const distance = Math.abs(cardCenter - sliderCenter);
-        
+
         if (distance < minDistance) {
           minDistance = distance;
           activeIndex = index;
         }
       });
-      
+
       dots.forEach((dot, index) => {
         dot.classList.toggle('active', index === activeIndex);
       });
     };
 
     let scrollTimeout;
-    slider.addEventListener('scroll', function() {
+    slider.addEventListener('scroll', function () {
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(updateActiveDot, 50);
     });

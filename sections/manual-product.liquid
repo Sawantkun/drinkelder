@@ -40,16 +40,11 @@
     border-bottom: none;
   }
 
-  #shopify-section-{{ section.id }} .manual-product-showcase__inner.page-width {
-      max-width: 100%;
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    #shopify-section-{{ section.id }} .manual-product-showcase__header {
-      padding-left: 0;
-      padding-right: 0;
-    }
+  /* Let .page-width apply its natural padding so cards align with the header */
+  #shopify-section-{{ section.id }} .list-padding {
+    padding-left: 0;
+    padding-right: 0;
+  }
 
     #shopify-section-{{ section.id }} .manual-product-showcase__grid {
       --grid-mobile-horizontal-spacing: 16px;
@@ -60,7 +55,7 @@
 
     @media screen and (max-width: 749px) {
       #shopify-section-{{ section.id }} .manual-product-showcase__card-title {
-        font-size: 25px !important;
+        font-size: var(--font-section-title-size-mobile) !important;
       }
     }
 
@@ -116,7 +111,7 @@
       font-size: var(--font-section-title-size);
       font-family: var(--font-custom-heading) !important;
       font-weight: var(--font-custom-heading-weight);
-      line-height: 1.08;
+      line-height: var(--font-heading-line-height);
       font-style: normal;
     }
 
@@ -134,12 +129,12 @@
       font-style: var(--font-custom-body-style);
       font-family: var(--font-custom-body) !important;
       margin-top: 0.75rem;
-     letter-spacing:0px;
-      color:#475569;
+     letter-spacing: var(--font-body-letter-spacing);
+      color:var(--color-brand-body);
       font-size: var(--font-subtitle-size);
       font-weight: var(--font-custom-body-weight);
-      line-height: 138%;
-      color:#475569;
+      line-height: var(--font-body-line-height);
+      color:var(--color-brand-body);
     }
 
     @media screen and (max-width: 749px) {
@@ -203,10 +198,10 @@
       font-family: var(--font-custom-heading) !important;
       font-size: var(--font-ui-size);
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: var(--font-nav-letter-spacing);
       text-transform: uppercase;
-      line-height: 1;
-      color: #dfff4a;
+      line-height: var(--font-heading-line-height);
+      color: var(--color-brand-lime);
       background: rgb(0 0 0);
       border-radius: 0.35rem;
       opacity: 0;
@@ -258,9 +253,9 @@
       font-weight: var(--font-custom-heading-weight);
       font-style: normal;
       text-transform: uppercase;
-      letter-spacing: 0.3125px;
-      font-size: 31.25px;
-      line-height: 1;
+      letter-spacing: var(--font-heading-letter-spacing);
+      font-size: var(--font-section-title-size-mobile);
+      line-height: var(--font-heading-line-height);
       margin: 0 0 0.5rem;
     }
 
@@ -268,9 +263,9 @@
       font-family: var(--font-custom-ui) !important;
       font-weight: var(--font-custom-ui-weight);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 16px;
-      line-height: 1.38;
+      letter-spacing: var(--font-nav-letter-spacing);
+      font-size: var(--font-ui-size);
+      line-height: var(--font-body-line-height);
       margin: 0 0 0.75rem;
       opacity: 0.95;
     }
@@ -278,21 +273,15 @@
     #shopify-section-{{ section.id }} .manual-product-showcase__description {
       font-style: var(--font-custom-body-style);
       font-size: var(--font-ui-size);
-      line-height: 138%;
+      line-height: var(--font-body-line-height);
       font-weight: var(--font-custom-body-weight);
       margin: 0;
-      color:#475569;
+      color:var(--color-brand-body);
       font-family: var(--font-custom-body) !important;
       max-width: 22rem;
-      letter-spacing:0;
-      color:#475569;
+      letter-spacing: var(--font-body-letter-spacing);
+      color:var(--color-brand-body);
 
-    }
-
-    @media screen and (max-width: 749px) {
-      #shopify-section-{{ section.id }} .manual-product-showcase__description {
-        font-size: 16px;
-      }
     }
 
     #shopify-section-{{ section.id }} .manual-product-showcase__placeholder {

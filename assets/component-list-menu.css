@@ -47,9 +47,14 @@
     padding: 1rem 5rem;
   }
 
-  /* Full-width media dropdown overrides */
+  /* Full-width panel — content aligns with page-width layout.
+     When viewport > page-width: (viewport - page-width) / 2 + section-padding-h centers the grid.
+     When viewport ≤ page-width: falls back to section-padding-h. */
   header-menu > details:not(.mega-menu) > .header__submenu--with-media.list-menu--disclosure {
-    padding: 40px var(--section-padding-h);
+    padding-top: 40px;
+    padding-bottom: 40px;
+    padding-left: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
+    padding-right: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
     border: none;
   }
 }

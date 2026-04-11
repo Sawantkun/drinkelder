@@ -7,11 +7,31 @@
   border: none;
 }
 
+/* Smoother open animation for the mega panel */
+@keyframes animateMegaMenuOpen {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.6rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details[open] > .header__submenu--with-media.list-menu--disclosure {
+  animation: animateMegaMenuOpen 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
 @media screen and (min-width: 990px) {
   /* Full-width panel */
   .header__submenu.list-menu--disclosure.header__submenu--with-media {
-    background: #fcf8f2;
-    padding: 40px var(--section-padding-h);
+    background: var(--color-brand-cream);
+    padding-top: 40px;
+    padding-bottom: 40px;
+    padding-left: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
+    padding-right: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
     min-height: 580px;
     overflow: hidden;
     border: none;
@@ -114,6 +134,8 @@
   padding: 0;
   text-decoration: none;
   transition: none;
+  width: 100%;
+  min-width: 0;
 }
 
 /* ---- Card image figure ---- */
@@ -182,6 +204,9 @@
   gap: 4px;
   text-align: left;
   padding: 0;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .header__submenu-link__title {
@@ -192,18 +217,18 @@
   line-height: var(--font-heading-line-height);
   letter-spacing: var(--font-heading-letter-spacing);
   text-transform: uppercase;
-  color: #0e1318;
+  color: var(--color-brand-dark-navy);
 }
 
 .header__submenu-link__subtitle {
   font-family: var(--font-custom-ui) !important;
   font-style: normal !important;
-  font-size: var(--font-ui-size);
+  font-size: var(--font-subtitle-size-mobile);
   font-weight: var(--font-custom-ui-weight);
   line-height: var(--font-body-line-height);
   letter-spacing: var(--font-body-letter-spacing);
   text-transform: uppercase;
-  color: #475569;
+  color: var(--color-brand-body);
 }
 
 /* ---- Featured figure (tall right card) ---- */

@@ -21,15 +21,22 @@
   }
 
   #m-section--{{ section.id }} > .m-section-py {
-    padding-top: {{ section.settings.padding_top }}px;
-    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-top: var(--section-padding-v-sm);
+    padding-bottom: var(--section-padding-v-sm);
+  }
+
+  @media screen and (min-width: 750px) {
+    #m-section--{{ section.id }} > .m-section-py {
+      padding-top: var(--section-padding-v);
+      padding-bottom: var(--section-padding-v);
+    }
   }
 
   #m-section--{{ section.id }} .m-scrolling-promotion__heading {
     font-family: var(--font-custom-heading) !important;
     font-weight: var(--font-custom-heading-weight);
     font-style: normal;
-    line-height: 1.08;
+    line-height: var(--font-heading-line-height);
   }
 
   #m-section--{{ section.id }} .m-scrolling-promotion__subheading {
@@ -37,7 +44,7 @@
     font-weight: var(--font-custom-body-weight);
     padding-top:10px;
     font-style: var(--font-custom-body-style);
-    line-height: 1.38;
+    line-height: var(--font-body-line-height);
   }
 </style>
 <section
@@ -49,7 +56,7 @@
   <div class="{{ container }} m-section-py food-square-bg">
     {% if section.settings.heading != blank or section.settings.subheading != blank %}
       <div
-        class="m-scrolling-promotion__header"
+        class="m-scrolling-promotion__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
         style="text-align: {{ section.settings.header_alignment }}; margin-bottom: {{ section.settings.header_spacing }}px;"
       >
         {% if section.settings.heading != blank %}
@@ -319,7 +326,8 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme"
+      "label": "Color scheme",
+      "default": "scheme-1"
     },
     {
       "type": "header",

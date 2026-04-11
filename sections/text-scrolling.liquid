@@ -15,7 +15,7 @@
 
 <style>
   #m-section--{{ section.id }} {
-    background-color: #fcf8f2;
+    background-color: var(--color-brand-cream);
     --item-gap: {{ section.settings.item_gap }}px;
     --item-gap-mobile: {{ section.settings.item_gap_mobile }}px;
     --duration: {{ section.settings.speed }}s;
@@ -64,11 +64,11 @@
     font-family: var(--font-custom-heading) !important;
     font-weight: var(--font-custom-heading-weight);
     color: rgb(var(--color-foreground));
-    line-height: 1.2;
+    line-height: var(--font-heading-line-height);
     white-space: nowrap;
     font-size: {{ section.settings.text_size }}px;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: var(--font-nav-letter-spacing);
   }
 
   @media screen and (max-width: 749px) {
@@ -98,7 +98,7 @@
 >
   <div class="{{ container }} m-section-py">
     {% if section.settings.heading != blank or section.settings.subheading != blank %}
-      <div class="m-scrolling-promotion__header" style="text-align: {{ section.settings.header_alignment }}; margin-bottom: {{ section.settings.header_spacing }}px;">
+      <div class="m-scrolling-promotion__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="text-align: {{ section.settings.header_alignment }}; margin-bottom: {{ section.settings.header_spacing }}px;">
         {% if section.settings.heading != blank %}
           <h2 class="m-scrolling-promotion__heading" style="font-size: {{ section.settings.heading_size }}px; margin: 16px 0 0.4em 0;">
             {{ section.settings.heading }}
@@ -399,7 +399,8 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme"
+      "label": "Color scheme",
+      "default": "scheme-1"
     },
     {
       "type": "header",

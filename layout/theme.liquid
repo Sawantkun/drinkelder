@@ -296,6 +296,22 @@ p {
         --color-badge-background: {{ scheme.settings.background.red }},{{ scheme.settings.background.green }},{{ scheme.settings.background.blue }};
         --color-badge-border: {{ scheme.settings.text.red }},{{ scheme.settings.text.green }},{{ scheme.settings.text.blue }};
         --payment-terms-background-color: rgb({{ scheme.settings.background.rgb }});
+
+        /* ── Brand colours ───────────────────────────────── */
+        --color-brand-dark: {{ scheme.settings.brand_dark }};
+        --color-brand-dark-navy: {{ scheme.settings.brand_dark_navy }};
+        --color-brand-lime: {{ scheme.settings.brand_lime }};
+        --color-brand-green: {{ scheme.settings.brand_green }};
+        --color-brand-cream: {{ scheme.settings.brand_cream }};
+        --color-brand-slate: {{ scheme.settings.brand_slate }};
+        --color-brand-body: {{ scheme.settings.brand_body }};
+        --color-brand-body-dark: {{ scheme.settings.brand_body_dark }};
+        --color-brand-muted: {{ scheme.settings.brand_muted }};
+        --color-brand-footer-green: {{ scheme.settings.brand_footer_green }};
+        --color-brand-footer-light: {{ scheme.settings.brand_footer_light }};
+        --color-brand-ingredients-green: {{ scheme.settings.brand_ingredients_green }};
+        --color-status-error: {{ scheme.settings.status_error }};
+        --color-error: {{ scheme.settings.error }};
       }
       {% endfor %}
 
@@ -450,8 +466,14 @@ p {
         --font-section-title-size-mobile: {{ settings.font_section_title_size_mobile }}px;
         --font-subtitle-size: {{ settings.font_subtitle_size }}px;
         --font-subtitle-size-mobile: {{ settings.font_subtitle_size_mobile }}px;
+        --font-hero-heading-size: {{ settings.font_hero_heading_size }}px;
+        --font-hero-heading-size-mobile: {{ settings.font_hero_heading_size_mobile }}px;
+        --font-hero-subtitle-size: {{ settings.font_hero_subtitle_size }}px;
+        --font-hero-subtitle-size-mobile: {{ settings.font_hero_subtitle_size_mobile }}px;
         --font-nav-size: {{ settings.font_nav_size }}px;
         --font-ui-size: {{ settings.font_ui_size }}px;
+        --font-body-size: {{ settings.font_body_size }}px;
+        --font-body-size-mobile: {{ settings.font_body_size_mobile }}px;
 
         /* ── Letter spacing ───────────────────────────────── */
         --font-nav-letter-spacing: {{ settings.font_nav_letter_spacing | times: 0.01 }}px;
@@ -461,6 +483,15 @@ p {
         /* ── Line heights ─────────────────────────────────── */
         --font-heading-line-height: {{ settings.font_heading_line_height | divided_by: 100.0 }};
         --font-body-line-height: {{ settings.font_body_line_height | divided_by: 100.0 }};
+
+      }
+
+      @media screen and (max-width: 749px) {
+        :root {
+          --font-nav-size: {{ settings.font_nav_size_mobile }}px;
+          --font-ui-size: {{ settings.font_ui_size_mobile }}px;
+          --font-body-size: {{ settings.font_body_size_mobile }}px;
+        }
       }
 
       *,
