@@ -25,14 +25,14 @@
     padding:0 16px;
   }
     .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+      padding-top: var(--section-padding-v-sm);
+      padding-bottom: var(--section-padding-v-sm);
     }
 
     @media screen and (min-width: 750px) {
       .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-top: var(--section-padding-v);
+        padding-bottom: var(--section-padding-v);
       }
     }
 
@@ -113,9 +113,9 @@
     #shopify-section-{{ section.id }} .manual-product-showcase__heading {
       margin: 0;
       white-space: nowrap;
-      font-size: 48.83px;
-      font-family: 'NinetiesHeadliner', sans-serif !important;
-      font-weight: 400;
+      font-size: var(--font-section-title-size);
+      font-family: var(--font-custom-heading) !important;
+      font-weight: var(--font-custom-heading-weight);
       line-height: 1.08;
       font-style: normal;
     }
@@ -131,24 +131,24 @@
     }
 
     #shopify-section-{{ section.id }} .manual-product-showcase__subtitle {
-      font-style: italic;
-      font-family: 'Perfectly Nineties' !important;
+      font-style: var(--font-custom-body-style);
+      font-family: var(--font-custom-body) !important;
       margin-top: 0.75rem;
      letter-spacing:0px;
       color:#475569;
-      font-size:20px;
-      font-weight:300;
+      font-size: var(--font-subtitle-size);
+      font-weight: var(--font-custom-body-weight);
       line-height: 138%;
       color:#475569;
     }
 
     @media screen and (max-width: 749px) {
       #shopify-section-{{ section.id }} .manual-product-showcase__heading {
-        font-size: 31.25px;
+        font-size: var(--font-section-title-size-mobile);
       }
 
       #shopify-section-{{ section.id }} .manual-product-showcase__subtitle {
-        font-size: 16px;
+        font-size: var(--font-subtitle-size-mobile);
       }
     }
 
@@ -200,8 +200,8 @@
       transform: translateX(-50%);
       z-index: 3;
       padding: 12px 25px;
-      font-family: 'NinetiesHeadliner', sans-serif !important;
-      font-size: 16px;
+      font-family: var(--font-custom-heading) !important;
+      font-size: var(--font-ui-size);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -254,8 +254,8 @@
     }
 
     #shopify-section-{{ section.id }} .manual-product-showcase__card-title {
-      font-family: 'NinetiesHeadliner', sans-serif !important;
-      font-weight: 400;
+      font-family: var(--font-custom-heading) !important;
+      font-weight: var(--font-custom-heading-weight);
       font-style: normal;
       text-transform: uppercase;
       letter-spacing: 0.3125px;
@@ -265,8 +265,8 @@
     }
 
     #shopify-section-{{ section.id }} .manual-product-showcase__flavor {
-      font-family: 'BasierCircle', sans-serif !important;
-      font-weight: 400;
+      font-family: var(--font-custom-ui) !important;
+      font-weight: var(--font-custom-ui-weight);
       text-transform: uppercase;
       letter-spacing: 0.06em;
       font-size: 16px;
@@ -276,13 +276,13 @@
     }
 
     #shopify-section-{{ section.id }} .manual-product-showcase__description {
-      font-style: italic;
-      font-size: 16px;
+      font-style: var(--font-custom-body-style);
+      font-size: var(--font-ui-size);
       line-height: 138%;
-      font-weight:300;
+      font-weight: var(--font-custom-body-weight);
       margin: 0;
       color:#475569;
-      font-family: 'Perfectly Nineties' !important;
+      font-family: var(--font-custom-body) !important;
       max-width: 22rem;
       letter-spacing:0;
       color:#475569;

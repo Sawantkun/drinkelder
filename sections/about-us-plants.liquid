@@ -7,14 +7,14 @@
 
   /* ── Text block ── */
   #AboutUsPlants-{{ section.id }} .plants__text {
-    padding: 72px 20px 48px;
+    padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
     display: flex;
     justify-content: center;
   }
 
   @media screen and (min-width: 750px) {
     #AboutUsPlants-{{ section.id }} .plants__text {
-      padding: 120px 96px;
+      padding: var(--section-padding-v) var(--section-padding-h);
     }
   }
 
@@ -29,9 +29,9 @@
   }
 
   #AboutUsPlants-{{ section.id }} .plants__eyebrow {
-    font-family: 'Basier Circle', sans-serif;
-    font-weight: 400;
-    font-size: 16px;
+    font-family: var(--font-custom-ui);
+    font-weight: var(--font-custom-ui-weight);
+    font-size: var(--font-ui-size);
     line-height: 1.38;
     color: #0f1015;
     margin: 0;
@@ -46,9 +46,9 @@
   }
 
   #AboutUsPlants-{{ section.id }} .plants__heading {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 39.06px;
     line-height: 1.08;
     color: #0f1015;
@@ -63,9 +63,9 @@
   }
 
   #AboutUsPlants-{{ section.id }} .plants__subheading {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 22.5px;
     line-height: 1.08;
     color: #94a3b8;
@@ -80,9 +80,9 @@
   }
 
   #AboutUsPlants-{{ section.id }} .plants__quote {
-    font-family: 'Perfectly Nineties', sans-serif !important;
-    font-style: italic !important;
-    font-weight: 200;
+    font-family: var(--font-custom-body) !important;
+    font-style: var(--font-custom-body-style) !important;
+    font-weight: var(--font-custom-body-weight);
     font-size: 18px;
     line-height: 1.38;
     letter-spacing: -0.18px;

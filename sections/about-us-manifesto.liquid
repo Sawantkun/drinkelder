@@ -2,13 +2,13 @@
   #AboutUsManifesto-{{ section.id }} {
     width: 100%;
     background: linear-gradient(to bottom, #ffffff 0%, #fcf8f2 100%);
-    padding: 72px 20px;
+    padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
     box-sizing: border-box;
   }
 
   @media screen and (min-width: 750px) {
     #AboutUsManifesto-{{ section.id }} {
-      padding: 120px 96px;
+      padding: var(--section-padding-v) var(--section-padding-h);
     }
   }
 
@@ -25,9 +25,9 @@
 
   /* Eyebrow */
   #AboutUsManifesto-{{ section.id }} .manifesto__eyebrow {
-    font-family: 'Basier Circle', sans-serif;
-    font-weight: 400;
-    font-size: 16px;
+    font-family: var(--font-custom-ui);
+    font-weight: var(--font-custom-ui-weight);
+    font-size: var(--font-ui-size);
     line-height: 1.38;
     color: #0f1015;
     margin: 0;
@@ -43,9 +43,9 @@
   }
 
   #AboutUsManifesto-{{ section.id }} .manifesto__heading-faded {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 22.5px;
     line-height: 1.08;
     color: #94a3b8;
@@ -59,9 +59,9 @@
   }
 
   #AboutUsManifesto-{{ section.id }} .manifesto__heading-bold {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 25px;
     line-height: 1.08;
     color: #0f1015;
@@ -76,9 +76,9 @@
 
   /* Gradient words block */
   #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 25px;
     line-height: 1.18;
     background: linear-gradient(to bottom, #000000 0%, #a7f175 50%, #94a3b8 100%);
@@ -88,9 +88,9 @@
     width: 100%;
   }
   #AboutUsManifesto-{{ section.id }} .manifesto__gradient-words p{
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 25px;
     line-height: 1.18;
     -webkit-background-clip: text;
@@ -119,9 +119,9 @@
   }
 
   #AboutUsManifesto-{{ section.id }} .manifesto__statement-bold {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 25px;
     line-height: 1.08;
     color: #0f1015;
@@ -135,9 +135,9 @@
   }
 
   #AboutUsManifesto-{{ section.id }} .manifesto__statement-faded p {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 22.5px;
     line-height: 1.08;
     color: #94A3B8;
@@ -157,9 +157,9 @@
 
   /* Quote */
   #AboutUsManifesto-{{ section.id }} .manifesto__quote {
-    font-family: 'Perfectly Nineties', sans-serif !important;
-    font-style: italic !important;
-    font-weight: 200;
+    font-family: var(--font-custom-body) !important;
+    font-style: var(--font-custom-body-style) !important;
+    font-weight: var(--font-custom-body-weight);
     font-size: 18px;
     line-height: 1.38;
     letter-spacing: -0.18px;

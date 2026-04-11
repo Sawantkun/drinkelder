@@ -1,12 +1,12 @@
 .terms-of-use__hero {
   text-align: center;
-  padding-top: 40px;
+  padding-top: var(--section-padding-v-sm);
   padding-bottom: 20px;
 }
 
 @media screen and (min-width: 750px) {
   .terms-of-use__hero {
-    padding-top: 120px;
+    padding-top: var(--section-padding-v);
     padding-bottom: 40px;
   }
 }
@@ -40,14 +40,14 @@
 }
 
 .terms-of-use__content {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  padding-top: var(--section-padding-v-sm);
+  padding-bottom: var(--section-padding-v-sm);
 }
 
 @media screen and (min-width: 750px) {
   .terms-of-use__content {
-    padding-top: 8rem;
-    padding-bottom: 8rem;
+    padding-top: var(--section-padding-v);
+    padding-bottom: var(--section-padding-v);
   }
 }
 
@@ -71,10 +71,10 @@
 }
 
 .terms-of-use__section-heading {
-  font-family: 'NinetiesHeadliner', sans-serif;
+  font-family: var(--font-custom-heading);
   margin: 0 0 1.6rem;
   font-size: 22.5px;
-  font-weight: 400;
+  font-weight: var(--font-custom-heading-weight);
   line-height: 108%;
   letter-spacing: 0.225px;
 }

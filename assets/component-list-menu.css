@@ -49,7 +49,7 @@
 
   /* Full-width media dropdown overrides */
   header-menu > details:not(.mega-menu) > .header__submenu--with-media.list-menu--disclosure {
-    padding: 40px 96px;
+    padding: 40px var(--section-padding-h);
     border: none;
   }
 }

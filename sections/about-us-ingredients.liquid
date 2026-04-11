@@ -2,13 +2,13 @@
   #AboutUsIngredients-{{ section.id }} {
     width: 100%;
     background: radial-gradient(ellipse at 50% 50%, rgba(167, 241, 117, 1) 0%, rgba(230, 254, 82, 1) 100%);
-    padding: 60px 24px;
+    padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
     box-sizing: border-box;
   }
 
   @media screen and (min-width: 750px) {
     #AboutUsIngredients-{{ section.id }} {
-      padding: 80px 96px;
+      padding: var(--section-padding-v) var(--section-padding-h);
     }
   }
 
@@ -24,9 +24,9 @@
 
   /* Heading */
   #AboutUsIngredients-{{ section.id }} .ingredients__heading {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 31.25px;
     line-height: 1.08;
     letter-spacing: -1%;
@@ -87,9 +87,9 @@
   }
 
   #AboutUsIngredients-{{ section.id }} .ingredients__icon-label {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 18px;
     line-height: 1.0;
     letter-spacing: 0.18px;
@@ -102,9 +102,9 @@
 
   /* Quote */
   #AboutUsIngredients-{{ section.id }} .ingredients__quote {
-    font-family: 'Perfectly Nineties', sans-serif !important;
-    font-style: italic !important;
-    font-weight: 200;
+    font-family: var(--font-custom-body) !important;
+    font-style: var(--font-custom-body-style) !important;
+    font-weight: var(--font-custom-body-weight);
     font-size: 18px;
     line-height: 1.38;
     text-align: center;

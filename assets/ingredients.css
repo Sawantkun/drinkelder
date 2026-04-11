@@ -19,33 +19,33 @@
 
 .ingredient-showcase__heading {
   margin: 0;
-  font-family: 'NinetiesHeadliner' !important;
-  font-weight: 400;
-  font-size: 48.83px;
-  line-height: 1.08;
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+  font-size: var(--font-section-title-size);
+  line-height: var(--font-heading-line-height);
   color: #0f1015;
 }
 
 @media screen and (max-width: 749px) {
   .ingredient-showcase__heading {
-    font-size: 31.25px;
+    font-size: var(--font-section-title-size-mobile);
   }
   
 }
 
 .ingredient-showcase__subheading {
   margin: 8px 0 0;
-  font-family: 'Perfectly Nineties' !important;
-  font-style: italic;
-  font-weight: 300;
-  font-size: 20px;
-  line-height: 1.38;
+  font-family: var(--font-custom-body) !important;
+  font-style: var(--font-custom-body-style);
+  font-weight: var(--font-custom-body-weight);
+  font-size: var(--font-subtitle-size);
+  line-height: var(--font-body-line-height);
   color: #475569;
 }
 
 @media screen and (max-width: 749px) {
   .ingredient-showcase__subheading {
-    font-size: 16px;
+    font-size: var(--font-subtitle-size-mobile);
   }
 }
 
@@ -67,6 +67,10 @@
   display: none !important;
 }
 
+.ingredient-showcase slider-component {
+  --desktop-margin-left-first-item: 0 !important;
+}
+
 .ingredient-showcase__track.grid {
   display: flex !important;
   flex-wrap: nowrap;
@@ -75,6 +79,8 @@
   margin-bottom: 0;
   width: max-content;
   min-width: 100%;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
 }
 
 /* Every card is fixed 220px wide */
@@ -83,6 +89,7 @@
   min-width: 220px;
   max-width: 220px;
   flex: 0 0 auto;
+  padding-left: 0 !important;
 }
 
 @media screen and (max-width: 749px) {
@@ -170,21 +177,21 @@
 .ingredient-showcase__item-title {
   display: block;
   margin: 0 0 2px;
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
+  font-weight: var(--font-custom-ui-weight);
+  font-size: var(--font-ui-size);
   line-height: 24px;
   color: #0e1318;
 }
 
 .ingredient-showcase__item-desc {
   margin: 0;
-  font-family: 'Perfectly Nineties' !important;
-  font-style: italic;
-  font-weight: 300;
-  font-size: 16px;
-  line-height: 1.38;
+  font-family: var(--font-custom-body) !important;
+  font-style: var(--font-custom-body-style);
+  font-weight: var(--font-custom-body-weight);
+  font-size: var(--font-ui-size);
+  line-height: var(--font-body-line-height);
   color: #475569;
 }
 
@@ -268,8 +275,8 @@
 
 .ingredient-showcase__overlay-title {
   margin: 0 0 0.75rem;
-  font-family: 'NinetiesHeadliner', sans-serif;
-  font-weight: 400;
+  font-family: var(--font-custom-heading);
+  font-weight: var(--font-custom-heading-weight);
   font-size: 1.8rem;
   line-height: 1.2;
   color: #ffffff;
@@ -277,9 +284,9 @@
 
 .ingredient-showcase__overlay-desc {
   margin: 0;
-  font-family: 'Perfectly Nineties', sans-serif;
-  font-style: italic;
-  font-weight: 300;
+  font-family: var(--font-custom-body);
+  font-style: var(--font-custom-body-style);
+  font-weight: var(--font-custom-body-weight);
   font-size: 1.4rem;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.9);

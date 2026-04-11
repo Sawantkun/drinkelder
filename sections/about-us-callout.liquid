@@ -4,7 +4,7 @@
     width: 100%;
     overflow: hidden;
     background: radial-gradient(ellipse at 50% 50%, rgba(167, 241, 117, 1) 0%, rgba(230, 254, 82, 1) 100%);
-    padding: 72px 24px;
+    padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -20,7 +20,7 @@
 
   @media screen and (min-width: 750px) {
     #AboutUsCallout-{{ section.id }} {
-      padding: 120px 96px;
+      padding: var(--section-padding-v) var(--section-padding-h);
     }
   }
 
@@ -67,9 +67,9 @@
   }
 
   #AboutUsCallout-{{ section.id }} .callout__heading {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 48.83px;
     line-height: 1.08;
     color: #ffffff;
@@ -99,9 +99,9 @@
   }
 
   #AboutUsCallout-{{ section.id }} .callout__subheading {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal !important;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     font-size: 25px;
     line-height: 1.08;
     color: #0f172a;

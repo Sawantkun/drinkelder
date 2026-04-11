@@ -108,56 +108,56 @@
 
   /* ── Header fonts ─────────────────────────────────────── */
 
-  /* Nav links — Perfectly Nineties Regular 18px per Figma */
+  /* Nav links */
   .header__inline-menu .list-menu__item,
   .header__inline-menu .list-menu__item--link,
   .header__inline-menu a {
-    font-family: 'Perfectly Nineties', sans-serif !important;
-    font-weight: 400;
+    font-family: var(--font-custom-body) !important;
+    font-weight: var(--font-custom-body-weight);
     font-style: normal !important;
-    font-size: 18px;
-    letter-spacing: 0.18px;
+    font-size: var(--font-nav-size);
+    letter-spacing: var(--font-nav-letter-spacing);
   }
 
   /* "Get in touch" utility link */
   .header__menu-item,
   .header__menu-item p {
-    font-family: 'Perfectly Nineties', sans-serif !important;
-    font-weight: 400;
+    font-family: var(--font-custom-body) !important;
+    font-weight: var(--font-custom-body-weight);
     font-style: normal !important;
-    font-size: 18px;
-    letter-spacing: 0.18px;
+    font-size: var(--font-nav-size);
+    letter-spacing: var(--font-nav-letter-spacing);
   }
 
   /* Cart "Bag (x)" label */
   .header__icon-cart-label {
-    font-family: 'Perfectly Nineties', sans-serif !important;
-    font-weight: 400;
+    font-family: var(--font-custom-body) !important;
+    font-weight: var(--font-custom-body-weight);
     font-style: normal !important;
-    font-size: 18px;
-    letter-spacing: 0.18px;
+    font-size: var(--font-nav-size);
+    letter-spacing: var(--font-nav-letter-spacing);
   }
 
   /* Discount modal */
   .header-discount-modal__title {
-    font-family: 'NinetiesHeadliner', sans-serif;
-    font-weight: 400;
+    font-family: var(--font-custom-heading);
+    font-weight: var(--font-custom-heading-weight);
   }
 
   .header-discount-modal__sub {
-    font-family: 'Perfectly Nineties', sans-serif;
-    font-weight: 300;
-    font-style: italic;
+    font-family: var(--font-custom-body);
+    font-weight: var(--font-custom-body-weight);
+    font-style: var(--font-custom-body-style);
   }
 
   .header-discount-modal__submit {
-    font-family: 'NinetiesHeadliner', sans-serif;
-    font-weight: 400;
+    font-family: var(--font-custom-heading);
+    font-weight: var(--font-custom-heading-weight);
   }
 
   .header-discount-modal__input {
-    font-family: 'NinetiesHeadliner', sans-serif;
-    font-weight: 400;
+    font-family: var(--font-custom-ui);
+    font-weight: var(--font-custom-ui-weight);
   }
 </style>
 
@@ -177,7 +177,7 @@
   }
 
   .header {
-    padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 3rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 3rem;
+    padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px var(--section-padding-h-sm) {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px var(--section-padding-h-sm);
   }
 
   .section-header {

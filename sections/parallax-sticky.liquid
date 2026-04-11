@@ -39,11 +39,11 @@
 
   #ParallaxSticky-{{ section.id }} .parallax-sticky__heading-line--primary {
     color: {{ section.settings.heading_primary_color }};
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-size: 68px;
     letter-spacing: 0em;
     margin-bottom: 1rem;
-    font-weight: 400;
+    font-weight: var(--font-custom-heading-weight);
     line-height: 100%;
     letter-spacing: 0%;
     transform: rotate(-2.5deg);
@@ -52,10 +52,10 @@
 
   #ParallaxSticky-{{ section.id }} .parallax-sticky__heading-line--secondary {
     color: {{ section.settings.heading_secondary_color }};
-    font-family: 'Perfectly Nineties', serif !important;
+    font-family: var(--font-custom-body) !important;
     font-size: 48px;
-    font-style: italic;
-    font-weight: 100;
+    font-style: var(--font-custom-body-style);
+    font-weight: var(--font-custom-body-weight);
     line-height: 100%;
     letter-spacing: -1%;
     transform: rotate(-2.5deg);
@@ -66,18 +66,18 @@
 
   #ParallaxSticky-{{ section.id }} .parallax-sticky__text p{
     color: #121212;
-    font-family: 'BasierCircle', sans-serif !important;
-    font-size: 16px;
+    font-family: var(--font-custom-ui) !important;
+    font-size: var(--font-ui-size);
     line-height: 139%;
-    font-weight:400;
+    font-weight: var(--font-custom-ui-weight);
     letter-spacing:0em;
     margin: 2.5rem auto 3rem;
   }
 
   #ParallaxSticky-{{ section.id }} .parallax-sticky__link {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
-    font-weight: 400;
-    font-size: 16px;
+    font-family: var(--font-custom-heading) !important;
+    font-weight: var(--font-custom-heading-weight);
+    font-size: var(--font-ui-size);
     letter-spacing: -2%;
     text-transform: uppercase;
     text-decoration: none;

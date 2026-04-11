@@ -188,12 +188,19 @@
 }
 
 /* ── Global font assignments ─────────────────────────── */
-h1, h2, a, h5 {
-  font-family: 'NinetiesHeadliner' !important;
+h1, h2, h5 {
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+}
+
+a {
+  font-family: var(--font-custom-heading);
 }
 
 p {
-  font-family: 'Perfectly Nineties' !important;
+  font-family: var(--font-custom-body) !important;
+  font-weight: var(--font-custom-body-weight);
+  font-style: var(--font-custom-body-style);
 }
 
 
@@ -418,6 +425,42 @@ p {
         --variant-pills-shadow-horizontal-offset: {{ settings.variant_pills_shadow_horizontal_offset }}px;
         --variant-pills-shadow-vertical-offset: {{ settings.variant_pills_shadow_vertical_offset }}px;
         --variant-pills-shadow-blur-radius: {{ settings.variant_pills_shadow_blur }}px;
+
+        /* ── Horizontal padding ──────────────────────────── */
+        --section-padding-h: {{ settings.section_padding_horizontal }}px;
+        --section-padding-h-sm: {{ settings.section_padding_horizontal_mobile }}px;
+
+        /* ── Vertical padding ────────────────────────────── */
+        --section-padding-v: {{ settings.section_padding_vertical }}px;
+        --section-padding-v-sm: {{ settings.section_padding_vertical_mobile }}px;
+
+        /* ── Custom font families ─────────────────────────── */
+        --font-custom-heading: '{{ settings.font_heading_family }}', sans-serif;
+        --font-custom-body: '{{ settings.font_body_family }}', sans-serif;
+        --font-custom-ui: '{{ settings.font_ui_family }}', sans-serif;
+
+        /* ── Font weights & styles ────────────────────────── */
+        --font-custom-heading-weight: {{ settings.font_heading_weight }};
+        --font-custom-body-weight: {{ settings.font_body_weight }};
+        --font-custom-body-style: {{ settings.font_body_style }};
+        --font-custom-ui-weight: {{ settings.font_ui_weight }};
+
+        /* ── Font sizes ───────────────────────────────────── */
+        --font-section-title-size: {{ settings.font_section_title_size }}px;
+        --font-section-title-size-mobile: {{ settings.font_section_title_size_mobile }}px;
+        --font-subtitle-size: {{ settings.font_subtitle_size }}px;
+        --font-subtitle-size-mobile: {{ settings.font_subtitle_size_mobile }}px;
+        --font-nav-size: {{ settings.font_nav_size }}px;
+        --font-ui-size: {{ settings.font_ui_size }}px;
+
+        /* ── Letter spacing ───────────────────────────────── */
+        --font-nav-letter-spacing: {{ settings.font_nav_letter_spacing | times: 0.01 }}px;
+        --font-heading-letter-spacing: {{ settings.font_heading_letter_spacing | times: 0.01 }}px;
+        --font-body-letter-spacing: {{ settings.font_body_letter_spacing | times: 0.01 }}px;
+
+        /* ── Line heights ─────────────────────────────────── */
+        --font-heading-line-height: {{ settings.font_heading_line_height | divided_by: 100.0 }};
+        --font-body-line-height: {{ settings.font_body_line_height | divided_by: 100.0 }};
       }
 
       *,

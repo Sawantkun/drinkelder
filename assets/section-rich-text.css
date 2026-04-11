@@ -1,8 +1,8 @@
 /* ── Statement section typography (Figma: Section - Statement) ── */
 .rich-text__heading {
-  font-family: 'NinetiesHeadliner', sans-serif !important;
-  font-weight: 400;
-  font-size: 48.3px;
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+  font-size: var(--font-section-title-size);
   line-height: 1;
   color: #0F1015;
 }
@@ -15,7 +15,7 @@
 
 @media screen and (max-width: 749px) {
   .rich-text__heading {
-    font-size: 31.25px;
+    font-size: var(--font-section-title-size-mobile);
   }
   .rich-text__heading--nowrap {
     white-space: normal;
@@ -27,54 +27,54 @@
     font-size: 18px;
   }
   .rich-text__wrapper--about-us {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: var(--section-padding-h-sm);
+    padding-right: var(--section-padding-h-sm);
   }
 }
 
 /* Subtitle / caption in the statement section */
 .rich-text__caption {
-  font-family: 'Perfectly Nineties', sans-serif !important;
+  font-family: var(--font-custom-body) !important;
   font-weight: 100;
   font-style: italic;
-  font-size: 48.83px;
-  line-height: 1.08;
+  font-size: var(--font-section-title-size);
+  line-height: var(--font-heading-line-height);
   letter-spacing: -1px;
 }
 
 @media screen and (max-width: 749px) {
   .rich-text__caption {
-    font-size: 31.25px;
+    font-size: var(--font-section-title-size-mobile);
   }
 }
 
 /* Body copy — default (2nd & 3rd text blocks) */
 .rich-text__text,
 .rich-text__text p {
-  font-family: 'Perfectly Nineties', sans-serif !important;
-  font-weight: 200;
+  font-family: var(--font-custom-body) !important;
+  font-weight: var(--font-custom-body-weight);
   font-size: 22.5px;
-  font-style: italic;
-  line-height: 1.39;
-  letter-spacing: 0px;
+  font-style: var(--font-custom-body-style);
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
   color: #0F1015;
 }
 
 /* 1st text block */
 .rich-text__text--1 {
-  font-family: 'Basier Circle', sans-serif !important;
-  font-weight: 400;
-  font-size: 16px;
+  font-family: var(--font-custom-ui) !important;
+  font-weight: var(--font-custom-ui-weight);
+  font-size: var(--font-ui-size);
   font-style: normal;
-  line-height: 1.39;
-  letter-spacing: 0px;
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
   color: #0F1015;
 }
 
 /* About Us page — block spacing & side margins */
 .rich-text__wrapper--about-us {
-  padding-left: 96px;
-  padding-right: 96px;
+  padding-left: var(--section-padding-h);
+  padding-right: var(--section-padding-h);
 }
 
 .rich-text__wrapper--about-us .rich-text__blocks > .rich-text__text--1 + .rich-text__heading {
@@ -87,16 +87,16 @@
 
 @media screen and (max-width: 749px) {
   .rich-text__wrapper--about-us {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: var(--section-padding-h-sm);
+    padding-right: var(--section-padding-h-sm);
   }
 }
 
 /* "Read more" / text CTA links */
 .rich-text__blocks a {
-  font-family: 'NinetiesHeadliner', sans-serif !important;
-  font-weight: 400;
-  font-size: 16px;
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+  font-size: var(--font-ui-size);
   letter-spacing: 0.16px;
   text-transform: uppercase;
 }

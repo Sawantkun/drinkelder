@@ -456,18 +456,18 @@
 
 .banner__heading {
   margin-bottom: 0;
-  font-family: 'NinetiesHeadliner', sans-serif;
-  font-weight: 400;
+  font-family: var(--font-custom-heading);
+  font-weight: var(--font-custom-heading-weight);
   font-size: 61.04px;
   line-height: 1;
   color: #ffffff;
 }
 .banner__box .banner__heading + * {
-  font-weight: 300;
-  font-size: 31.25px;
+  font-weight: var(--font-custom-body-weight);
+  font-size: var(--font-subtitle-size);
   margin-top: 1.6rem;
-  font-family: 'Perfectly Nineties', sans-serif;
-  font-style: italic;
+  font-family: var(--font-custom-body);
+  font-style: var(--font-custom-body-style);
   letter-spacing: 0.3125px;
   line-height: 1.2;
 }
@@ -481,7 +481,7 @@
 
 @media screen and (max-width: 749px) {
   .banner__box .banner__heading + * {
-    font-size: 22.5px;
+    font-size: var(--font-subtitle-size-mobile);
   }
 }
 
@@ -495,10 +495,10 @@
   border-color: #E6FE52;
   --alpha-button-background: 1;
   text-transform: uppercase;
-  font-family: 'NinetiesHeadliner', sans-serif;
-  font-weight: 400;
-  font-size: 18px;
-  letter-spacing: 0.18px;
+  font-family: var(--font-custom-heading);
+  font-weight: var(--font-custom-heading-weight);
+  font-size: var(--font-nav-size);
+  letter-spacing: var(--font-nav-letter-spacing);
   border-radius: 4px;
   padding: 0.9rem 3.2rem;
   min-width: auto;

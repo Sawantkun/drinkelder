@@ -147,6 +147,239 @@
     ]
   },
   {
+    "name": "Custom Fonts",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Heading font"
+      },
+      {
+        "type": "select",
+        "id": "font_heading_family",
+        "label": "Heading font family",
+        "options": [
+          { "value": "NinetiesHeadliner", "label": "Nineties Headliner" },
+          { "value": "Perfectly Nineties", "label": "Perfectly Nineties" },
+          { "value": "BasierCircle", "label": "Basier Circle" }
+        ],
+        "default": "NinetiesHeadliner"
+      },
+      {
+        "type": "select",
+        "id": "font_heading_weight",
+        "label": "Heading font weight",
+        "options": [
+          { "value": "100", "label": "Thin (100)" },
+          { "value": "200", "label": "Extra Light (200)" },
+          { "value": "300", "label": "Light (300)" },
+          { "value": "400", "label": "Regular (400)" },
+          { "value": "500", "label": "Medium (500)" },
+          { "value": "600", "label": "Semi Bold (600)" },
+          { "value": "700", "label": "Bold (700)" },
+          { "value": "800", "label": "Extra Bold (800)" },
+          { "value": "900", "label": "Black (900)" }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "Body font"
+      },
+      {
+        "type": "select",
+        "id": "font_body_family",
+        "label": "Body font family",
+        "options": [
+          { "value": "NinetiesHeadliner", "label": "Nineties Headliner" },
+          { "value": "Perfectly Nineties", "label": "Perfectly Nineties" },
+          { "value": "BasierCircle", "label": "Basier Circle" }
+        ],
+        "default": "Perfectly Nineties"
+      },
+      {
+        "type": "select",
+        "id": "font_body_weight",
+        "label": "Body font weight",
+        "options": [
+          { "value": "100", "label": "Thin (100)" },
+          { "value": "200", "label": "Extra Light (200)" },
+          { "value": "300", "label": "Light (300)" },
+          { "value": "400", "label": "Regular (400)" },
+          { "value": "500", "label": "Medium (500)" },
+          { "value": "600", "label": "Semi Bold (600)" },
+          { "value": "700", "label": "Bold (700)" },
+          { "value": "800", "label": "Extra Bold (800)" },
+          { "value": "900", "label": "Black (900)" }
+        ],
+        "default": "300"
+      },
+      {
+        "type": "select",
+        "id": "font_body_style",
+        "label": "Body font style",
+        "options": [
+          { "value": "normal", "label": "Normal" },
+          { "value": "italic", "label": "Italic" }
+        ],
+        "default": "italic"
+      },
+      {
+        "type": "header",
+        "content": "UI / detail font"
+      },
+      {
+        "type": "select",
+        "id": "font_ui_family",
+        "label": "UI font family",
+        "options": [
+          { "value": "NinetiesHeadliner", "label": "Nineties Headliner" },
+          { "value": "Perfectly Nineties", "label": "Perfectly Nineties" },
+          { "value": "BasierCircle", "label": "Basier Circle" }
+        ],
+        "default": "BasierCircle"
+      },
+      {
+        "type": "select",
+        "id": "font_ui_weight",
+        "label": "UI font weight",
+        "options": [
+          { "value": "100", "label": "Thin (100)" },
+          { "value": "200", "label": "Extra Light (200)" },
+          { "value": "300", "label": "Light (300)" },
+          { "value": "400", "label": "Regular (400)" },
+          { "value": "500", "label": "Medium (500)" },
+          { "value": "600", "label": "Semi Bold (600)" },
+          { "value": "700", "label": "Bold (700)" },
+          { "value": "800", "label": "Extra Bold (800)" },
+          { "value": "900", "label": "Black (900)" }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "Font sizes"
+      },
+      {
+        "type": "range",
+        "id": "font_section_title_size",
+        "label": "Section title size (desktop)",
+        "min": 24,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "default": 49
+      },
+      {
+        "type": "range",
+        "id": "font_section_title_size_mobile",
+        "label": "Section title size (mobile)",
+        "min": 18,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "default": 31
+      },
+      {
+        "type": "range",
+        "id": "font_subtitle_size",
+        "label": "Subtitle / description size (desktop)",
+        "min": 12,
+        "max": 36,
+        "step": 1,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "font_subtitle_size_mobile",
+        "label": "Subtitle / description size (mobile)",
+        "min": 10,
+        "max": 28,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "font_nav_size",
+        "label": "Navigation font size",
+        "min": 12,
+        "max": 28,
+        "step": 1,
+        "unit": "px",
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "font_ui_size",
+        "label": "UI / detail text size",
+        "min": 10,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "header",
+        "content": "Letter spacing"
+      },
+      {
+        "type": "range",
+        "id": "font_nav_letter_spacing",
+        "label": "Navigation letter spacing (x0.01px)",
+        "info": "e.g. 18 = 0.18px",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "font_heading_letter_spacing",
+        "label": "Heading letter spacing (x0.01px)",
+        "info": "e.g. 24 = 0.24px. Applied to section headings.",
+        "min": -50,
+        "max": 100,
+        "step": 2,
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "font_body_letter_spacing",
+        "label": "Body letter spacing (x0.01px)",
+        "info": "e.g. 0 = 0px",
+        "min": -20,
+        "max": 50,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Line heights"
+      },
+      {
+        "type": "range",
+        "id": "font_heading_line_height",
+        "label": "Heading line height (x0.01)",
+        "info": "e.g. 108 = 1.08",
+        "min": 80,
+        "max": 150,
+        "step": 1,
+        "default": 108
+      },
+      {
+        "type": "range",
+        "id": "font_body_line_height",
+        "label": "Body / UI line height (x0.01)",
+        "info": "e.g. 138 = 1.38",
+        "min": 100,
+        "max": 200,
+        "step": 2,
+        "default": 138
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.layout.name",
     "settings": [
       {
@@ -158,6 +391,48 @@
         "default": 1200,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label"
+      },
+      {
+        "type": "range",
+        "id": "section_padding_horizontal",
+        "min": 24,
+        "max": 200,
+        "step": 4,
+        "unit": "px",
+        "label": "Horizontal padding (desktop ≥990px)",
+        "info": "Applied to the header and all content sections",
+        "default": 96
+      },
+      {
+        "type": "range",
+        "id": "section_padding_horizontal_mobile",
+        "min": 8,
+        "max": 60,
+        "step": 4,
+        "unit": "px",
+        "label": "Horizontal padding (mobile <990px)",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "section_padding_vertical",
+        "min": 40,
+        "max": 200,
+        "step": 8,
+        "unit": "px",
+        "label": "Vertical padding (desktop ≥750px)",
+        "info": "Applied to all content sections top and bottom",
+        "default": 120
+      },
+      {
+        "type": "range",
+        "id": "section_padding_vertical_mobile",
+        "min": 24,
+        "max": 120,
+        "step": 8,
+        "unit": "px",
+        "label": "Vertical padding (mobile <750px)",
+        "default": 72
       },
       {
         "type": "range",

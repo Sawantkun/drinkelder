@@ -200,8 +200,8 @@ product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.bu
   color: #1a1a1a;
   border-radius: 4px;
   padding: 8px 32px;
-  font-family: 'NinetiesHeadliner', sans-serif;
-  font-weight: 400;
+  font-family: var(--font-custom-heading);
+  font-weight: var(--font-custom-heading-weight);
   font-size: 1.8rem;
   text-transform: uppercase;
   letter-spacing: 0.01em;
@@ -1573,13 +1573,13 @@ a.product__text {
   width: 100%;
   background-color: #ffffff;
   border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-  padding: 8px 96px;
+  padding: 8px var(--section-padding-h);
   box-sizing: border-box;
 }
 
-@media screen and (max-width: 749px) {
+@media screen and (max-width: 989px) {
   .pdp-breadcrumb {
-    padding: 8px 16px;
+    padding: 8px var(--section-padding-h-sm);
   }
 }
 
@@ -1600,7 +1600,7 @@ a.product__text {
 }
 
 .pdp-breadcrumb__item {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.28rem;
   color: #475569;
   line-height: 24px;
@@ -1616,7 +1616,7 @@ a.product__text {
 .pdp-breadcrumb__link {
   color: #475569;
   text-decoration: none;
-  font-family: 'BasierCircle' !important;
+  font-family: var(--font-custom-ui) !important;
   font-size: 1.28rem;
   font-weight: 400;
 }
@@ -1627,36 +1627,36 @@ a.product__text {
 
 .pdp-breadcrumb__current {
   color: #0f172a;
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.28rem;
   font-weight: 400;
 }
 
-/* ── Product title: NinetiesHeadliner 48.83px / lh 1.08 / ls -0.49px ── */
+/* ── Product title ── */
 .product__title h1,
 .product__title h2.h1 {
-  font-family: 'NinetiesHeadliner' !important;
+  font-family: var(--font-custom-heading) !important;
   font-size: 4.883rem;
   line-height: 1.08;
   letter-spacing: -0.049rem;
-  font-weight: 400;
+  font-weight: var(--font-custom-heading-weight);
   margin-bottom: 0;
 }
 
-/* ── Vendor/flavor: BasierCircle 20px uppercase ── */
+/* ── Vendor/flavor: UI font uppercase ── */
 .product__text.caption-with-letter-spacing {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 2rem;
-  font-weight: 400;
+  font-weight: var(--font-custom-ui-weight);
   letter-spacing: 0;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
-/* ── Description: BasierCircle 16px / lh 1.38 / #475569 ── */
+/* ── Description: UI font ── */
 .product__description.rte,
 .product__description.rte p {
-  font-family: 'BasierCircle' !important;
+  font-family: var(--font-custom-ui) !important;
   font-size: 1.6rem;
   line-height: 1.38;
   color: #475569;
@@ -1689,7 +1689,7 @@ a.product__text {
 }
 
 .product__accordion .accordion__title {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 500;
   line-height: 1.08;
@@ -1825,7 +1825,7 @@ a.product__text {
 }
 
 .pdp-purchase-options__title {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 500;
   line-height: 1.08;
@@ -1833,7 +1833,7 @@ a.product__text {
 }
 
 .pdp-purchase-options__subtitle {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.4rem;
   font-weight: 400;
   line-height: 1.38;
@@ -1854,7 +1854,7 @@ a.product__text {
   background: #fff;
   border-radius: 0.4rem;
   padding: 0.8rem 1.2rem;
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.28rem;
   font-weight: 400;
   color: #475569;
@@ -1875,7 +1875,7 @@ a.product__text {
 }
 
 .pdp-other-skus__label {
-  font-family: 'BasierCircle' !important;
+  font-family: var(--font-custom-ui) !important;
   font-size: 1.6rem;
   font-weight: 500;
   letter-spacing: 0;
@@ -1998,7 +1998,7 @@ product-info[id^='MainProduct-'] {
   border-radius: 0;
   padding: 1.4rem 1.6rem;
   margin: 0;
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 400;
   color: #0f1015;
@@ -2077,7 +2077,7 @@ product-info[id^='MainProduct-'] {
 }
 
 .variant-row__name {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 400;
   color: #0f1015;
@@ -2090,7 +2090,7 @@ product-info[id^='MainProduct-'] {
   align-items: center;
   background: #e6fe52;
   color: #0f1015;
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.024rem;
   font-weight: 500;
   padding: 0.2rem 0.4rem;
@@ -2099,7 +2099,7 @@ product-info[id^='MainProduct-'] {
 }
 
 .variant-row__best-value {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.024rem;
   font-weight: 400;
   color: #475569;
@@ -2114,7 +2114,7 @@ product-info[id^='MainProduct-'] {
   align-items: center;
   gap: 0;
   flex-shrink: 0;
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
 }
 
 .variant-row__compare-price {
@@ -2134,7 +2134,7 @@ product-info[id^='MainProduct-'] {
 /* ── Price block: tighter style ────────────────────────── */
 .product .price--large .price__regular .price-item,
 .product .price--large .price__sale .price-item--sale {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.8rem;
   font-weight: 500;
 }
@@ -2144,7 +2144,7 @@ product-info[id^='MainProduct-'] {
 .product__description.rte > p:first-child > em,
 .product__description.rte > p:first-child > b {
   display: block;
-  font-family: 'Perfectly Nineties' !important;
+  font-family: var(--font-custom-body) !important;
   font-style: italic;
   font-weight: 300;
   font-size: 1.8rem;
@@ -2178,7 +2178,7 @@ product-info[id^='MainProduct-'] {
   font-size: 1.8rem;
   letter-spacing: 0.018rem;
   text-transform: uppercase;
-  font-family: 'NinetiesHeadliner', sans-serif;
+  font-family: var(--font-custom-heading);
 }
 
 /* ── Quantity selector: matches Add to Cart button style ── */
@@ -2223,9 +2223,9 @@ product-info[id^='MainProduct-'] .quantity__button .svg-wrapper svg {
 product-info[id^='MainProduct-'] .quantity__input {
   flex: 1 1 0%;
   text-align: center;
-  font-family: 'NinetiesHeadliner', sans-serif;
+  font-family: var(--font-custom-heading);
   font-size: 1.8rem;
-  font-weight: 400;
+  font-weight: var(--font-custom-heading-weight);
   color: #1a1a1a;
   background: transparent;
   border: none;
@@ -2252,7 +2252,7 @@ product-info[id^='MainProduct-'] .quantity__input {
 
 /* ── "Taxes included" text: BasierCircle, muted ─────────── */
 .product__tax {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.28rem;
   color: #475569;
   margin-top: 0.4rem;
@@ -2261,14 +2261,14 @@ product-info[id^='MainProduct-'] .quantity__input {
 /* ── Price item: BasierCircle, correct weight ────────────── */
 .product .price__regular .price-item--regular,
 .product .price__sale .price-item--sale {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 2rem;
   font-weight: 500;
   color: #0f172a;
 }
 
 .product .price__sale .price-item--regular {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-size: 1.6rem;
   font-weight: 400;
   color: #475569;

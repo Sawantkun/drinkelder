@@ -4,14 +4,14 @@
 
 {%- style -%}
   .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    padding-top: var(--section-padding-v-sm);
+    padding-bottom: var(--section-padding-v-sm);
   }
 
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
+      padding-top: var(--section-padding-v);
+      padding-bottom: var(--section-padding-v);
     }
   }
 
@@ -76,11 +76,11 @@
     margin: 0;
     white-space: nowrap;
     text-align: center;
-    font-weight:400;
+    font-weight: var(--font-custom-heading-weight);
     line-height:1.08;
-    font-size:49px;
+    font-size: var(--font-section-title-size);
     letter-spacing:0%;
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
 
 
   }
@@ -90,23 +90,23 @@
     width: 100%;
     box-sizing: border-box;
     text-align: center;
-    font-style: italic;
+    font-style: var(--font-custom-body-style);
     padding-top:10px;
-    font-family: 'Perfectly Nineties' !important;
+    font-family: var(--font-custom-body) !important;
     margin-top: 0.35rem;
-    font-size: 20px;
+    font-size: var(--font-subtitle-size);
     line-height: 1.38;
-    font-weight:300;
+    font-weight: var(--font-custom-body-weight);
     color: #475569;
   }
 
   @media screen and (max-width: 749px) {
     #shopify-section-{{ section.id }} .bundle-packs__header .title {
-      font-size: 31.25px;
+      font-size: var(--font-section-title-size-mobile);
     }
 
     #shopify-section-{{ section.id }} .bundle-packs__subtitle {
-      font-size: 16px;
+      font-size: var(--font-subtitle-size-mobile);
     }
   }
 
@@ -185,7 +185,7 @@
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__title {
-    font-family: 'NinetiesHeadliner', sans-serif !important;
+    font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-size: 61.04px;
     font-weight: 400;
@@ -212,7 +212,7 @@
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__contents p {
-    font-family: 'BasierCircle' !important;
+    font-family: var(--font-custom-ui) !important;
 
     margin: 0;
   }
@@ -259,9 +259,9 @@
 
   }
   #shopify-section-{{ section.id }} .bundle-pack__add-btn span{
-    font-family: 'NinetiesHeadliner', sans-serif !important;
-  font-size:18px;
-  font-weight:400;
+    font-family: var(--font-custom-heading) !important;
+  font-size: var(--font-nav-size);
+  font-weight: var(--font-custom-heading-weight);
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__add-btn:hover:not(:disabled) {

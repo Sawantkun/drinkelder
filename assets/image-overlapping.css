@@ -97,11 +97,11 @@
 }
 
 .product-reveal-banner__heading {
-  font-family: 'NinetiesHeadliner', sans-serif;
-  font-weight: 400;
+  font-family: var(--font-custom-heading);
+  font-weight: var(--font-custom-heading-weight);
   font-style: normal;
   font-size: 31.25px;
-  line-height: 1.08;
+  line-height: var(--font-heading-line-height);
   color: #ffffff;
   margin: 0;
   white-space: nowrap;
@@ -114,11 +114,11 @@
 }
 
 .product-reveal-banner__subheading {
-  font-family: 'Perfectly Nineties', sans-serif !important;
-  font-weight: 300;
-  font-style: italic;
-  font-size: 20px;
-  line-height: 1.38;
+  font-family: var(--font-custom-body) !important;
+  font-weight: var(--font-custom-body-weight);
+  font-style: var(--font-custom-body-style);
+  font-size: var(--font-subtitle-size);
+  line-height: var(--font-body-line-height);
   color: #ffffff;
   margin: 0;
 }
@@ -148,11 +148,11 @@
   background: rgba(230, 254, 82, 0.1);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  font-family: 'NinetiesHeadliner', sans-serif;
-  font-weight: 400;
+  font-family: var(--font-custom-heading);
+  font-weight: var(--font-custom-heading-weight);
   font-style: normal;
   font-size: 14px;
-  line-height: 1.08;
+  line-height: var(--font-heading-line-height);
   letter-spacing: 0.14px;
   text-transform: uppercase;
   color: #a7f175;
@@ -161,8 +161,8 @@
 
 /* Product title */
 .product-reveal-banner__product-title {
-  font-family: 'NinetiesHeadliner', sans-serif;
-  font-weight: 400;
+  font-family: var(--font-custom-heading);
+  font-weight: var(--font-custom-heading-weight);
   font-style: normal;
   font-size: 39.06px;
   line-height: 1;
@@ -180,11 +180,11 @@
 
 /* Product description */
 .product-reveal-banner__product-description {
-  font-family: 'BasierCircle', sans-serif !important;
-  font-weight: 400;
+  font-family: var(--font-custom-ui) !important;
+  font-weight: var(--font-custom-ui-weight);
   font-style: normal;
-  font-size: 16px;
-  line-height: 1.38;
+  font-size: var(--font-ui-size);
+  line-height: var(--font-body-line-height);
   color: rgba(255, 255, 255, 0.8);
   margin: 0;
   text-align: center;
@@ -216,11 +216,11 @@
 
 /* Price */
 .product-reveal-banner__price {
-  font-family: 'BasierCircle', sans-serif;
+  font-family: var(--font-custom-ui);
   font-weight: 500;
   font-style: normal;
   font-size: 16px;
-  line-height: 1.08;
+  line-height: var(--font-heading-line-height);
   text-transform: uppercase;
   color: #ffffff;
   display: flex;
@@ -246,12 +246,12 @@
   display: block;
   width: 100%;
   padding: 8px 32px;
-  font-family: 'NinetiesHeadliner', sans-serif;
-  font-weight: 400;
+  font-family: var(--font-custom-heading);
+  font-weight: var(--font-custom-heading-weight);
   font-style: normal;
-  font-size: 18px;
-  line-height: 1.38;
-  letter-spacing: 0.18px;
+  font-size: var(--font-nav-size);
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-nav-letter-spacing);
   text-transform: uppercase;
   text-align: center;
   text-decoration: none;
