@@ -25,6 +25,15 @@
     background-size: cover;
     background-position: {{ section.settings.image_position }};
     background-repeat: no-repeat;
+  }
+
+  /* Gradient glow as pseudo-element so the card stacks above it */
+  #ImageBannerProduct-{{ section.id }} .banner__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
     box-shadow:
       inset 0 0 60px 0 var(--color-brand-lime),
       inset 0 0 80px 36px color-mix(in srgb, var(--color-brand-green) 90%, transparent);
@@ -51,6 +60,7 @@
   #ImageBannerProduct-{{ section.id }} .banner__content {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;

@@ -478,7 +478,7 @@
         <span class="elder-footer__newsletter-text">{{ section.settings.newsletter_subtext | default: 'Sign up to receive 10% off your first order' }}</span>
         
         {%- if section.settings.newsletter_enable -%}
-          {%- form 'customer', id: 'ContactFooterDesktop', class: 'elder-footer__newsletter-form' -%}
+          {%- form 'customer', class: 'elder-footer__newsletter-form' -%}
             <input type="hidden" name="contact[tags]" value="newsletter">
             <input type="hidden" name="return_to" value="{{ routes.root_url }}">
             <input
@@ -665,7 +665,7 @@
         <span class="elder-footer__newsletter-text">{{ section.settings.newsletter_subtext | default: 'Sign up to receive 10% off your first order' }}</span>
         
         {%- if section.settings.newsletter_enable -%}
-          {%- form 'customer', id: 'ContactFooterMobile', class: 'elder-footer__newsletter-form' -%}
+          {%- form 'customer', class: 'elder-footer__newsletter-form' -%}
             <input type="hidden" name="contact[tags]" value="newsletter">
             <input type="hidden" name="return_to" value="{{ routes.root_url }}">
             <input
