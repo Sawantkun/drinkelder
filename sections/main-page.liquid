@@ -1,5 +1,5 @@
 {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
-{%- if page.handle == 'terms-of-use' -%}
+{%- if page.handle == 'terms-of-use' or page.handle == 'privacy-policy' or page.handle == 'returns-refunds-policy' or page.handle == 'shipping-policy' -%}
   {{ 'section-terms-of-use.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
@@ -43,6 +43,374 @@
       </div>
     </div>
   </div>
+
+{%- elsif page.handle == 'privacy-policy' -%}
+  <div class="terms-of-use__hero section-{{ section.id }}-padding">
+    <div class="page-width">
+      <h1 class="terms-of-use__title h0">Privacy Policy</h1>
+      <p class="terms-of-use__date">Last Updated: February 12, 2026</p>
+    </div>
+  </div>
+  <div class="terms-of-use__content">
+    <div class="page-width">
+      <div class="terms-of-use__inner">
+        <div class="terms-of-use__section">
+          <div class="terms-of-use__section-body rte">
+            <p>This Privacy Policy describes how Zenzone Ventures Private Limited ("Company," "we," "us," or "our"), trading as Elder™, collects, uses, stores, shares, and protects your personal information when you access our website, use our services, or purchase our products. This Policy should be read in conjunction with our Terms and Conditions, Shipping Policy, and Returns and Refunds Policy.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">1. Introduction</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We are committed to protecting your privacy and handling your personal information with care, transparency, and in compliance with applicable laws.</p>
+            <p>This Privacy Policy applies to: our website (www.drinkelder.com), purchases made through our website or authorized channels, interactions with our customer support, use of our QR Portal and digital content, communications via email, SMS, WhatsApp, or phone, and event registrations and sampling activities.</p>
+            <p>By accessing our website, creating an account, placing an order, or using our services, you consent to the collection, use, and disclosure of your personal information as described in this Privacy Policy.</p>
+            <p>This Privacy Policy is governed by and complies with the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, the Digital Personal Data Protection Act, 2023 (as applicable), and any other applicable data protection laws in India. For the purposes of the Digital Personal Data Protection Act, 2023, you are considered a "Data Principal," and the Company acts as a "Data Fiduciary."</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">2. Information We Collect</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We collect only such personal information as is necessary for the purposes outlined in this Policy. This includes: account information (full name, email address, phone number, encrypted password); order and delivery information (billing and shipping address, pin code and city, delivery contact details); payment information (processed through third-party gateways — we do not store complete card details or CVV numbers); communication information (customer support messages, feedback, reviews, survey responses); and event information (name, email, and phone collected at events or sampling activities).</p>
+            <p>We may also automatically collect device information (IP address, browser type, operating system), usage information (pages visited, time spent, links clicked, referral sources), approximate location based on IP address, and data from cookies and tracking technologies.</p>
+            <p>We may receive information about you from payment gateway providers, logistics partners, social media platforms (if you log in using social media), and marketing and analytics partners.</p>
+            <p>We do not intentionally collect sensitive personal information such as financial passwords, health records, biometric information, or political and religious beliefs.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">3. How We Use Your Information</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We use your personal information to process and fulfill orders, coordinate delivery, send order and shipping notifications, and handle returns and refunds. We use it to create and manage your account, enable order tracking, and provide personalized experiences. We facilitate secure payments through third-party gateways and verify transactions to prevent fraud.</p>
+            <p>With your consent, we send promotional emails, SMS, or WhatsApp messages; inform you about new products, offers, or events; conduct surveys; and share content through our QR Portal. We also analyze website usage to improve our platform, products, and services.</p>
+            <p>We process your personal data based on your consent (e.g., marketing), performance of a contract (e.g., order fulfillment), compliance with legal obligations (e.g., tax laws), and legitimate business purposes where permitted by law.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">4. How We Share Your Information</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We do not sell, rent, or trade your personal information to third parties for their marketing purposes.</p>
+            <p>We share information with trusted service providers including logistics and delivery partners, payment gateway providers (e.g., Razorpay, Paytm), cloud hosting and IT services, marketing and analytics partners (e.g., Google Analytics, Mailchimp), and customer support tools. All service providers are contractually obligated to protect your information.</p>
+            <p>In the event of a merger, acquisition, or sale of assets, your personal information may be transferred to the acquiring entity and you will be notified. We may also disclose your information if required by law, regulation, court orders, or to protect our legal rights.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">5. Data Retention</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We retain your personal information for as long as necessary to fulfill the purposes outlined in this Policy. Order and transaction data is retained for a minimum of 7 years for legal compliance. Account information is retained until you request deletion or your account becomes inactive. Marketing communications data is retained until you withdraw consent. Customer support records are retained for 2–3 years.</p>
+            <p>You may request deletion of your personal information by contacting us at hello@drinkelder.com. We will delete your information within a reasonable timeframe, except where retention is required by law.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">6. Data Security</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We implement reasonable technical, administrative, and physical security measures including encryption of sensitive data, SSL technology for data transmission, access controls and authentication, regular security audits, and secure cloud storage.</p>
+            <p>Payment information is processed by PCI-DSS compliant third-party gateways. We do not store complete card details or CVV numbers. While we strive to protect your information, no method of transmission over the internet is 100% secure. In the event of a data breach, we will notify affected users and relevant authorities as required by law.</p>
+            <p>You are responsible for keeping your account password confidential, logging out on shared devices, and notifying us of any unauthorized access.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">7. Your Rights</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>You have the right to access a copy of your personal information, request correction of inaccurate data, request deletion (subject to legal obligations), withdraw consent for marketing at any time, object to certain processing, and request data portability where feasible.</p>
+            <p>To exercise any of these rights, contact us at hello@drinkelder.com or +91 9930304745. We will respond within 30 days. If you believe your privacy rights have been violated, you may lodge a complaint with us or with the appropriate regulatory authority.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">8. Marketing Communications</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We send marketing communications only if you have opted in during account creation or checkout, provided consent at events, or have not previously unsubscribed. Consent is obtained through affirmative action such as ticking an opt-in box.</p>
+            <p>Even if you opt out of marketing, we may still send transactional communications related to your orders or account. You can opt out at any time by clicking "unsubscribe" in emails, replying "STOP" to SMS, or contacting us at hello@drinkelder.com.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">9. Cookies and Tracking Technologies</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We use cookies to recognize you, remember preferences, and improve your experience. Essential cookies are required for site functionality and cannot be disabled. Performance cookies help us improve website performance. Functionality cookies remember your preferences. Marketing cookies are used for targeted advertising.</p>
+            <p>We use third-party services (e.g., Google Analytics, Facebook Pixel) that may place cookies on your device. You can control cookies through your browser settings, though disabling them may affect functionality. Our website does not currently respond to "Do Not Track" signals. We do not make decisions solely based on automated processing that produce legal effects on you.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">10. Children's Privacy</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Our website and services are not directed at children under 18. We do not knowingly collect personal information from children without parental consent. If we become aware that a minor's data has been collected without consent, we will delete it promptly. If you believe we have inadvertently collected a child's information, please contact us at hello@drinkelder.com.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">11. Third-Party Links</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Our website or QR Portal may contain links to third-party websites or social media platforms. We are not responsible for the privacy practices or content of third-party websites and encourage you to review their privacy policies before providing any information.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">12. QR Portal and Digital Content</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>When you access our QR Portal (soundscapes, mood prompts, rituals), we may collect device information, usage patterns, and preferences to improve content and personalize recommendations. The QR Portal may include third-party content, and we are not responsible for those third parties' privacy practices.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">13. International Data Transfers</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Your personal information may be stored on servers in India or other countries where our service providers operate. If we transfer your information outside India, we will ensure appropriate safeguards are in place in accordance with applicable Indian data protection laws.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">14. Changes to This Privacy Policy</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or business operations. We will notify you of material changes by posting the updated Policy on our website with a revised "Last Updated" date and, where appropriate, by email. Your continued use of our website after changes are posted constitutes acceptance of the revised Policy.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">15. Grievance Officer</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>In accordance with the Information Technology Act, 2000, we have appointed a Grievance Officer to address privacy concerns. You may contact our Grievance Officer at hello@drinkelder.com or +91 9930304745. The Grievance Officer will acknowledge complaints within 24 hours and resolve them within 30 days.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">16. Contact Information</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Zenzone Ventures Private Limited (Trading as Elder™)<br>Email: hello@drinkelder.com<br>Phone: +91 9930304745</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">17. Governing Law</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>This Privacy Policy is governed by the laws of India and is subject to the exclusive jurisdiction of the courts in Mumbai, Maharashtra, India.</p>
+            <p>By using our website or services, you acknowledge that you have read, understood, and agree to this Privacy Policy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{%- elsif page.handle == 'returns-refunds-policy' -%}
+  <div class="terms-of-use__hero section-{{ section.id }}-padding">
+    <div class="page-width">
+      <h1 class="terms-of-use__title h0">Returns &amp; Refunds Policy</h1>
+      <p class="terms-of-use__date">Last Updated: February 12, 2026</p>
+    </div>
+  </div>
+  <div class="terms-of-use__content">
+    <div class="page-width">
+      <div class="terms-of-use__inner">
+        <div class="terms-of-use__section">
+          <div class="terms-of-use__section-body rte">
+            <p>This Returns and Refunds Policy outlines the terms and conditions governing returns, replacements, and refunds for products purchased from the Elder™ website, operated by Zenzone Ventures Private Limited ("Company," "we," "us," or "our"). This Policy should be read in conjunction with our Terms and Conditions and Shipping Policy.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">1. General Policy</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Elder™ Products are consumable, perishable beverages with a limited shelf life. Due to the nature of our Products as food and beverage items, we maintain a strict returns policy to ensure quality, safety, and compliance with FSSAI regulations.</p>
+            <p>As a general rule, we do not accept returns or offer refunds on Products once they have been delivered, except in the specific circumstances outlined in this Policy. We are committed to ensuring that you receive Products in perfect condition, and if you receive damaged, defective, expired, or incorrect Products, we will work with you to resolve the issue promptly.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">2. Eligible Return Scenarios</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We accept returns and offer replacements or refunds only in the following cases:</p>
+            <p><strong>Damaged Products:</strong> Products received with damaged, dented, crushed, or leaking packaging; visible signs of impact or mishandling during transit; broken seals or tampered packaging.</p>
+            <p><strong>Defective Products:</strong> Products that are spoiled, contaminated, or unfit for consumption; unusual taste, odor, or appearance indicating quality issues; manufacturing defects affecting product integrity.</p>
+            <p><strong>Expired Products:</strong> Products received past their expiry date or best-before date at the time of delivery.</p>
+            <p><strong>Incorrect Products:</strong> Wrong product variant delivered (e.g., ordered Easygoing, received Brighter Mood); wrong quantity delivered; products not matching the order confirmation.</p>
+            <p><strong>Missing Products:</strong> Products listed in the order confirmation but not delivered; partial delivery without prior notification.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">3. Non-Eligible Return Scenarios</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We do not accept returns or offer refunds in the following cases: change of mind or subjective taste preference; deterioration due to improper storage after delivery; fully or partially consumed products or opened products without evidence of defect; issues reported beyond the timeframes specified in Section 4; products purchased for resale or from unauthorized channels; and damage caused by the customer after delivery.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">4. Return Request Process</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>To be eligible, you must report the issue within <strong>48 hours of delivery</strong> for all scenarios (damaged, defective, expired, incorrect, or missing products). Requests made after this timeframe may not be accepted.</p>
+            <p>Contact us immediately at hello@drinkelder.com or +91 9930304745. Please include your order number, date of delivery, a clear description of the issue, clear photographs showing the product packaging (front and back), batch number and expiry date (if applicable), the damage or defect, and your invoice or delivery receipt.</p>
+            <p>Our team will review your request within 24–48 hours and may ask for additional information. Once verified, we will inform you of the resolution (replacement, refund, or store credit).</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">5. Resolution Options</h2>
+          <div class="terms-of-use__section-body rte">
+            <p><strong>Replacement:</strong> We will ship a replacement at no additional cost if the product is damaged, defective, expired, or incorrect, the same product is in stock, and the issue is verified. Replacement products will be shipped within 3–5 business days of approval.</p>
+            <p><strong>Refund:</strong> We will process a full refund if replacement is not feasible (out of stock or discontinued) or if you prefer a refund. Refunds are processed to the original payment method within 7–10 business days of approval.</p>
+            <p><strong>Store Credit:</strong> We may offer store credit as an alternative, valid for 12 months from date of issue.</p>
+            <p><strong>Partial Refund:</strong> Where only a portion of an order is affected, we will issue a partial refund or replacement for affected items only.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">6. Return Shipping</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>If we request that you return a product, we will arrange pickup or provide a prepaid return label — you will not be charged for return shipping. In some cases, we may not require the product to be returned due to quality and safety concerns, and we will inform you if a return is necessary. If a return is required, please pack the product securely in its original packaging.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">7. Refund Processing</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Approved refunds are initiated within 7–10 business days from the date of approval. Please note it may take an additional 5–7 business days for the refund to reflect in your account, depending on your bank or payment provider. Refunds will not exceed the amount paid for the affected products.</p>
+            <p>Refunds are issued to the original payment method: credit/debit card to the same card, UPI/Net Banking to the linked bank account, and digital wallets to the same wallet. For COD orders (if applicable), refunds will be processed via bank transfer, and you will need to provide your bank account details.</p>
+            <p>If you received free shipping and a full refund is issued, the original shipping cost (if any) will not be refunded unless the issue was caused by us. For partial refunds, shipping charges may be adjusted proportionately.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">8. Cancellations</h2>
+          <div class="terms-of-use__section-body rte">
+            <p><strong>Before Dispatch:</strong> You may request cancellation before dispatch by contacting us at hello@drinkelder.com. Cancellations are subject to order processing status and may not be possible once processing has begun. If approved, a full refund will be processed within 7–10 business days.</p>
+            <p><strong>After Dispatch:</strong> Once dispatched, orders cannot be cancelled. Refusal of delivery without a valid reason under Section 2 may result in deductions for shipping, return logistics, and handling charges.</p>
+            <p><strong>Undeliverable Orders:</strong> If an order is returned as undeliverable, we will process a refund after deducting original shipping charges, return logistics costs, and applicable restocking or handling fees.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">9. Bulk, Corporate, or Event Orders</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Returns and refunds for bulk, institutional, corporate, or event-based orders may be subject to separate terms communicated at the time of purchase. For large-volume orders, please contact us at hello@drinkelder.com to discuss terms.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">10. Quality Assurance</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>All Elder™ Products are manufactured in FSSAI-compliant facilities and undergo strict quality checks before dispatch. If you experience any quality issues, we encourage detailed feedback. Even if your issue does not qualify for a return or refund, we value your feedback and may offer goodwill gestures such as discount codes for future purchases.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">11. Customer Responsibilities</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>You are responsible for inspecting products immediately upon delivery and reporting any visible damage or discrepancy within 48 hours. Once delivered, products must be stored in accordance with packaging instructions (cool, dry place, away from direct sunlight). Please ensure accurate delivery information and verify order details before completing your purchase.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">12. Exclusions and Limitations</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Standard return and refund terms apply to promotional or discounted products unless otherwise stated at the time of purchase. Products purchased as gifts may be eligible for return or replacement, but refunds will be issued to the original purchaser's payment method only. This Policy does not create any warranty beyond what is required under applicable law.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">13. Fraudulent or Abusive Claims</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We reserve the right to refuse return, replacement, or refund requests if we suspect fraudulent or abusive claims. We may require additional documentation in cases of repeated claims and may suspend or terminate accounts in cases of suspected fraud or abuse of this policy.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">14. Force Majeure</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We shall not be liable for delays in processing returns, replacements, or refunds due to events beyond our reasonable control, including natural disasters, epidemics, strikes, government restrictions, or logistics and payment processing failures.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">15. Contact Information</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Zenzone Ventures Private Limited (Trading as Elder™)<br>Email: hello@drinkelder.com<br>Phone: +91 9930304745<br>Customer support responses are typically provided within 48 hours.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">16. Policy Modifications</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We reserve the right to modify this Returns and Refunds Policy at any time. Changes are effective immediately upon posting the updated Policy with a revised "Last Updated" date. Your continued use of our website or purchase of products after modifications constitutes acceptance of the revised Policy.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">17. Governing Law</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>This Returns and Refunds Policy is governed by the laws of India and is subject to the exclusive jurisdiction of the courts in Mumbai, Maharashtra, India. Nothing in this Policy limits the rights available to consumers under the Consumer Protection Act, 2019.</p>
+            <p>By placing an order on our website, you acknowledge that you have read, understood, and agree to this Returns and Refunds Policy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{%- elsif page.handle == 'shipping-policy' -%}
+  <div class="terms-of-use__hero section-{{ section.id }}-padding">
+    <div class="page-width">
+      <h1 class="terms-of-use__title h0">Shipping Policy</h1>
+      <p class="terms-of-use__date">Last Updated: February 12, 2026</p>
+    </div>
+  </div>
+  <div class="terms-of-use__content">
+    <div class="page-width">
+      <div class="terms-of-use__inner">
+        <div class="terms-of-use__section">
+          <div class="terms-of-use__section-body rte">
+            <p>This Shipping Policy outlines the terms and conditions governing the shipment and delivery of products purchased from the Elder™ website, operated by Zenzone Ventures Private Limited ("Company," "we," "us," or "our"). This Policy should be read in conjunction with our Terms and Conditions and Returns and Refunds Policy.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">1. Shipping Locations</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We currently ship to select locations within India. Delivery availability is subject to serviceability by our logistics partners. We reserve the right to modify, expand, or restrict delivery locations at any time without prior notice.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">2. Shipping Charges</h2>
+          <div class="terms-of-use__section-body rte">
+            <p><strong>Free Shipping:</strong> We offer free standard delivery on all orders with a cart value of INR 1,000 or more, calculated after discounts and exclusive of shipping charges.</p>
+            <p><strong>Standard Shipping Charges:</strong> For orders below INR 1,000, shipping charges will be calculated at checkout and displayed prior to payment confirmation. Charges may vary depending on delivery location, order weight or volume, ongoing promotional offers, and courier partner rates. We reserve the right to revise shipping fees at any time without prior notice.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">3. Order Processing</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Orders are typically processed within 1–3 business days from the date of successful payment confirmation. Business days exclude Sundays and public holidays. Order processing includes payment verification, order validation, picking and packing, secure packaging designed for carbonated beverages, and handover to our logistics partner.</p>
+            <p>During high order volumes, festive periods, or operational disruptions, processing times may be extended. Upon successful placement, you will receive an order confirmation via email and/or SMS. Once dispatched, you will receive a confirmation with tracking details (tracking may not be available for all pin codes or courier partners).</p>
+            <p>Once an order has been dispatched, it cannot be modified or cancelled. To cancel before dispatch, contact us immediately at hello@drinkelder.com.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">4. Delivery Timelines</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>It is your responsibility to provide accurate and complete delivery details. Estimated delivery timelines from date of dispatch:</p>
+            <p><strong>Metro cities:</strong> 2–5 business days<br><strong>Tier 1 &amp; Tier 2 cities:</strong> 4–8 business days<br><strong>Other locations and remote areas:</strong> 6–10 business days</p>
+            <p>These timelines are indicative and not guaranteed. Delivery may vary due to courier network capacity, weather conditions, regulatory or transport restrictions, regional accessibility constraints, incorrect or incomplete address details, and high seasonal demand. We shall not be liable for delays caused by circumstances beyond our reasonable control.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">5. Delivery Attempts</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Our logistics partners may attempt delivery up to two (2) times. If delivery fails due to incorrect or incomplete address, recipient unavailability, refusal to accept delivery, or failure to respond to delivery calls, the order may be returned to us.</p>
+            <p>If an order is returned as undeliverable, we will contact you to arrange re-delivery (subject to additional charges) or process a refund after deducting shipping and handling costs. Refunds in such cases exclude original shipping charges and return logistics costs incurred.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">6. Risk and Ownership</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Risk in the products passes to you upon delivery to the shipping address specified in the order confirmation. You are responsible for inspecting products at the time of delivery. Any visible damage, leakage, or discrepancy must be reported to us within 48 hours of receipt. Failure to notify us within this timeframe may impact eligibility for replacement or refund.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">7. Storage and Handling</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Elder™ Products are perishable consumable beverages with a limited shelf life as indicated on packaging. Upon delivery, proper storage in accordance with packaging instructions is your responsibility. We recommend storing products in a cool, dry place away from direct sunlight. The Company is not liable for deterioration in taste, spoilage, or damage caused by improper storage or exposure to excessive heat after delivery.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">8. Damaged, Defective, or Incorrect Products</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>If you receive damaged packaging, leaking cans, expired products, or incorrect products, you must contact us within 48 hours of delivery with your order details and clear photographs of the product and packaging. Upon verification, we may offer a replacement, store credit, or refund in accordance with our Returns and Refunds Policy.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">9. Bulk, Corporate, or Event Orders</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Shipping timelines, delivery terms, and charges for bulk, institutional, corporate, or event-based orders may differ from standard orders. Such terms will be communicated separately at the time of purchase or agreement.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">10. Force Majeure</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>We shall not be liable for any delay or failure in delivery arising from events beyond our reasonable control, including natural disasters, epidemics, strikes, government restrictions, transport interruptions, or logistics partner failures. In such cases, delivery timelines may be extended accordingly.</p>
+          </div>
+        </div>
+        <div class="terms-of-use__section">
+          <h2 class="terms-of-use__section-heading h1">11. Contact Information</h2>
+          <div class="terms-of-use__section-body rte">
+            <p>Zenzone Ventures Private Limited (Trading as Elder™)<br>Email: hello@drinkelder.com<br>Phone: +91 9930304745<br>Customer support responses are typically provided within 48 hours.</p>
+            <p>By placing an order on our website, you acknowledge that you have read, understood, and agree to this Shipping Policy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 {%- else -%}
   <div class="page-width page-width--narrow section-{{ section.id }}-padding">
     <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
