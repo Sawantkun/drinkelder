@@ -25,14 +25,14 @@
           "type": "info_link",
           "settings": {
             "link_text": "Shipping & Delivery",
-            "link_url": "/pages/shipping-delivery"
+            "link_url": "/pages/shipping-policy"
           }
         },
         "info_link_cqpedA": {
           "type": "info_link",
           "settings": {
             "link_text": "Refunds & Returns",
-            "link_url": "/pages/refunds-returns"
+            "link_url": "/pages/returns-refunds-policy"
           }
         },
         "info_link_37e7R6": {
@@ -46,7 +46,7 @@
           "type": "info_link",
           "settings": {
             "link_text": "Privacy Policy",
-            "link_url": "/pages/terms-of-use"
+            "link_url": "/pages/privacy-policy"
           }
         },
         "info_link_YxgaPi": {
