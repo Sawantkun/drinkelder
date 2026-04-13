@@ -32,6 +32,8 @@
     font-family: var(--font-custom-ui) !important;
     font-weight: var(--font-custom-ui-weight);
     font-size: var(--font-ui-size);
+    font-style:normal !important;
+    letter-spacing:0;
     line-height: var(--font-body-line-height);
     color: var(--color-brand-dark);
     margin: 0;
@@ -66,8 +68,8 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: var(--font-body-size);
-    line-height: var(--font-heading-line-height);
+    font-size: 22px;
+    line-height: 1.08;
     color: var(--color-brand-slate);
     margin: 0;
     width: 100%;
@@ -86,7 +88,7 @@
     font-size: var(--font-body-size-mobile);
     line-height: var(--font-body-line-height);
     letter-spacing: var(--font-body-letter-spacing);
-    color: var(--color-brand-dark);
+    color: var(--color-brand-body);
     margin: 0;
     width: 100%;
   }
@@ -118,8 +120,21 @@
   }
 
   @media screen and (max-width: 749px) {
+ .plants__quote{
+  padding-bottom:20px;
+ }
+
+    #AboutUsPlants-{{ section.id }} .plants__text-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    max-width: unset;
+    width: 100%;
+    text-align: center;
+  }
     #AboutUsPlants-{{ section.id }} .plants__images {
-      padding: 0 0 48px;
+      padding: 0 0 0;
       overflow: hidden;
     }
 

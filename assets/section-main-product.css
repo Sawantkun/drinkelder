@@ -457,6 +457,9 @@ a.product__text {
 }
 
 @media screen and (max-width: 749px) {
+  .product__info-container > * + * {
+    margin: 10px 0 !important;
+  }
   .product__media-list {
     margin-left: calc(-1 * var(--section-padding-h-sm));
     margin-right: calc(-1 * var(--section-padding-h-sm));
@@ -1636,8 +1639,8 @@ a.product__text {
 .product__title h2.h1 {
   font-family: var(--font-custom-heading) !important;
   font-size: 4.883rem;
-  line-height: var(--font-heading-line-height);
-  letter-spacing: -0.049rem;
+  line-height: 108%;
+  letter-spacing: -1;
   font-weight: var(--font-custom-heading-weight);
   margin-bottom: 0;
 }
@@ -1933,6 +1936,19 @@ product-info[id^='MainProduct-'] {
   background-color: var(--color-brand-cream);
 }
 
+
+
+
+@media screen and (max-width: 990px) {
+  .product__title h1,
+  .product__title h2.h1 {
+    font-family: var(--font-custom-heading) !important;
+    font-size: 31px;
+    line-height: 108%;
+    font-weight: var(--font-custom-heading-weight);
+    margin-bottom: 10px;
+  }
+}
 /* ── 50/50 split at 990px+ ─────────────────────────────── */
 @media screen and (min-width: 990px) {
   .product--medium:not(.product--no-media) .product__media-wrapper,
@@ -2075,6 +2091,27 @@ product-info[id^='MainProduct-'] {
     padding: 1.2rem 1.4rem;
     gap: 0.6rem;
   }
+  .product-details-split__list li{
+    font-size:16px;
+  }
+  .product-details-split__icon-label{
+    font-size:16px;
+  }
+  .product__description.rte > p:first-child > strong,
+.product__description.rte > p:first-child > em,
+.product__description.rte > p:first-child > b {
+  display: block;
+  font-family: var(--font-custom-body) !important;
+  font-style: italic;
+  font-weight: 200;
+  font-size: 16px !important;
+  line-height: 1.2;
+  color: var(--color-brand-body);
+  margin-bottom: 0.8rem;
+}
+.product-details-split__heading{
+  font-size:22.5px !important;
+}
 }
 
 .variant-row__name {
@@ -2147,7 +2184,7 @@ product-info[id^='MainProduct-'] {
   display: block;
   font-family: var(--font-custom-body) !important;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 200;
   font-size: 1.8rem;
   line-height: 1.2;
   color: var(--color-brand-body);

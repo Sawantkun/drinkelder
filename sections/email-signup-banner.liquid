@@ -2,6 +2,7 @@
 {{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
 {{ 'newsletter-section.css' | asset_url | stylesheet_tag }}
 {{ 'section-email-signup-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'newsletter-ajax.js' | asset_url }}" defer></script>
 
 {%- style -%}
   #Banner-{{ section.id }}::after {
@@ -111,29 +112,25 @@
                       </span>
                     </button>
                   </div>
-                  {%- if form.errors -%}
-                    <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
+                  <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}" data-newsletter-error hidden>
                       <span class="svg-wrapper">
                         {{- 'icon-error.svg' | inline_asset_content -}}
                       </span>
                       {{- form.errors.translated_fields.email | capitalize }}
-                      {{ form.errors.messages.email -}}
+                      {{ form.errors.messages.email | default: 'Something went wrong. Please try again.' -}}
                     </small>
-                  {%- endif -%}
                 </div>
-                {%- if form.posted_successfully? -%}
-                  <h3
-                    class="newsletter-form__message newsletter-form__message--success form__message"
-                    id="Newsletter-success--{{ section.id }}"
-                    tabindex="-1"
-                    autofocus
-                  >
-                    <span class="svg-wrapper">
-                      {{- 'icon-success.svg' | inline_asset_content -}}
-                    </span>
-                    {{- 'newsletter.success' | t }}
-                  </h3>
-                {%- endif -%}
+                <h3
+                  class="newsletter-form__message newsletter-form__message--success form__message"
+                  id="Newsletter-success--{{ section.id }}"
+                  data-newsletter-success
+                  hidden
+                >
+                  <span class="svg-wrapper">
+                    {{- 'icon-success.svg' | inline_asset_content -}}
+                  </span>
+                  {{- 'newsletter.success' | t }}
+                </h3>
               {% endform %}
             </div>
         {%- endcase -%}

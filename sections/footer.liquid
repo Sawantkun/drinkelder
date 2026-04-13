@@ -4,6 +4,7 @@
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
 {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
 {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'newsletter-ajax.js' | asset_url }}" defer></script>
 
 {%- style -%}
   .footer {
@@ -495,16 +496,12 @@
             <button type="submit" class="elder-footer__newsletter-button">
               {{ section.settings.newsletter_button_text | default: 'Submit' }}
             </button>
-            {%- if form.errors -%}
-              <div class="elder-footer__newsletter-message elder-footer__newsletter-message--error">
-                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
-              </div>
-            {%- endif -%}
-            {%- if form.posted_successfully? -%}
-              <div class="elder-footer__newsletter-message elder-footer__newsletter-message--success">
-                {{ 'newsletter.success' | t }}
-              </div>
-            {%- endif -%}
+            <div class="elder-footer__newsletter-message elder-footer__newsletter-message--error" data-newsletter-error hidden>
+              {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email | default: 'Something went wrong. Please try again.' }}
+            </div>
+            <div class="elder-footer__newsletter-message elder-footer__newsletter-message--success" data-newsletter-success hidden>
+              {{ 'newsletter.success' | t }}
+            </div>
           {%- endform -%}
         {%- endif -%}
         
@@ -681,16 +678,12 @@
             <button type="submit" class="elder-footer__newsletter-button">
               {{ section.settings.newsletter_button_text | default: 'Submit' }}
             </button>
-            {%- if form.errors -%}
-              <div class="elder-footer__newsletter-message elder-footer__newsletter-message--error">
-                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
-              </div>
-            {%- endif -%}
-            {%- if form.posted_successfully? -%}
-              <div class="elder-footer__newsletter-message elder-footer__newsletter-message--success">
-                {{ 'newsletter.success' | t }}
-              </div>
-            {%- endif -%}
+            <div class="elder-footer__newsletter-message elder-footer__newsletter-message--error" data-newsletter-error hidden>
+              {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email | default: 'Something went wrong. Please try again.' }}
+            </div>
+            <div class="elder-footer__newsletter-message elder-footer__newsletter-message--success" data-newsletter-success hidden>
+              {{ 'newsletter.success' | t }}
+            </div>
           {%- endform -%}
         {%- endif -%}
         
