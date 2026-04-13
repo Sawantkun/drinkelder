@@ -480,6 +480,7 @@
         {%- if section.settings.newsletter_enable -%}
           {%- form 'customer', id: 'ContactFooterDesktop', class: 'elder-footer__newsletter-form' -%}
             <input type="hidden" name="contact[tags]" value="newsletter">
+            <input type="hidden" name="return_to" value="{{ routes.root_url }}">
             <input
               type="email"
               name="contact[email]"
@@ -666,6 +667,7 @@
         {%- if section.settings.newsletter_enable -%}
           {%- form 'customer', id: 'ContactFooterMobile', class: 'elder-footer__newsletter-form' -%}
             <input type="hidden" name="contact[tags]" value="newsletter">
+            <input type="hidden" name="return_to" value="{{ routes.root_url }}">
             <input
               type="email"
               name="contact[email]"
