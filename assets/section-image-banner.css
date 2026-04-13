@@ -9,7 +9,13 @@
   position: relative;
   z-index: 1;
 }
-
+.banner__text p{
+  font-family: var(--font-custom-body) !important;
+  font-weight: 400 !important;
+  font-size:31.25px !important;
+  letter-spacing: 1%;
+  line-height: 120%;
+}
 .banner {
   display: flex;
   position: relative;
@@ -459,6 +465,7 @@
   font-weight: var(--font-custom-heading-weight);
   font-size: var(--font-hero-heading-size);
   line-height: var(--font-heading-line-height);
+  letter-spacing: 0px;
   color: #ffffff;
 }
 .banner__box .banner__heading + * {

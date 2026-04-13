@@ -180,7 +180,7 @@
           assign h_a11y_secondary = section.settings.heading_secondary | strip_html | strip
         -%}
         {%- if h_a11y_primary != blank or h_a11y_secondary != blank -%}
-          <h2 class="visually-hidden">
+          <h2 class="visually-hidden ">
             {%- if h_a11y_primary != blank -%}{{ h_a11y_primary | escape }}{%- endif -%}
             {%- if h_a11y_primary != blank and h_a11y_secondary != blank %} {% endif %}
             {%- if h_a11y_secondary != blank -%}{{ h_a11y_secondary | escape }}{%- endif -%}

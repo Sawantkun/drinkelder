@@ -3,24 +3,11 @@
   {{ 'section-terms-of-use.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-{%- endstyle -%}
 
 {%- if page.handle == 'terms-of-use' -%}
   <div class="terms-of-use__hero section-{{ section.id }}-padding">
     <div class="page-width">
-      <h1 class="terms-of-use__title h0">Privacy Policy / Terms of Use</h1>
+      <h1 class="terms-of-use__title">Privacy Policy / Terms of Use</h1>
       <p class="terms-of-use__date">Last updated: February 21, 2025</p>
     </div>
   </div>
@@ -45,9 +32,17 @@
   </div>
 
 {%- elsif page.handle == 'privacy-policy' -%}
-  <div class="terms-of-use__hero section-{{ section.id }}-padding">
+  <div class="terms-of-use__breadcrumb">
+    <div class="terms-of-use__breadcrumb-inner">
+      <a href="{{ routes.root_url }}" class="terms-of-use__breadcrumb-link">Home</a>
+      <span class="terms-of-use__breadcrumb-sep">›</span>
+      <span class="terms-of-use__breadcrumb-current">Privacy Policy</span>
+    </div>
+  </div>
+  <div class="section-{{ section.id }}-padding">
+  <div class="terms-of-use__hero">
     <div class="page-width">
-      <h1 class="terms-of-use__title h0">Privacy Policy</h1>
+      <h1 class="terms-of-use__title">Privacy Policy</h1>
       <p class="terms-of-use__date">Last Updated: February 12, 2026</p>
     </div>
   </div>
@@ -498,11 +493,20 @@
       </div>
     </div>
   </div>
+  </div>
 
 {%- elsif page.handle == 'returns-refunds-policy' -%}
-  <div class="terms-of-use__hero section-{{ section.id }}-padding">
+  <div class="terms-of-use__breadcrumb">
+    <div class="terms-of-use__breadcrumb-inner">
+      <a href="{{ routes.root_url }}" class="terms-of-use__breadcrumb-link">Home</a>
+      <span class="terms-of-use__breadcrumb-sep">›</span>
+      <span class="terms-of-use__breadcrumb-current">Returns &amp; Refunds Policy</span>
+    </div>
+  </div>
+  <div class="section-{{ section.id }}-padding">
+  <div class="terms-of-use__hero">
     <div class="page-width">
-      <h1 class="terms-of-use__title h0">Returns &amp; Refunds Policy</h1>
+      <h1 class="terms-of-use__title">Returns &amp; Refunds Policy</h1>
       <p class="terms-of-use__date">Last Updated: February 12, 2026</p>
     </div>
   </div>
@@ -804,11 +808,20 @@
       </div>
     </div>
   </div>
+  </div>
 
 {%- elsif page.handle == 'shipping-policy' -%}
-  <div class="terms-of-use__hero section-{{ section.id }}-padding">
+  <div class="terms-of-use__breadcrumb">
+    <div class="terms-of-use__breadcrumb-inner">
+      <a href="{{ routes.root_url }}" class="terms-of-use__breadcrumb-link">Home</a>
+      <span class="terms-of-use__breadcrumb-sep">›</span>
+      <span class="terms-of-use__breadcrumb-current">Shipping Policy</span>
+    </div>
+  </div>
+  <div class="section-{{ section.id }}-padding">
+  <div class="terms-of-use__hero">
     <div class="page-width">
-      <h1 class="terms-of-use__title h0">Shipping Policy</h1>
+      <h1 class="terms-of-use__title">Shipping Policy</h1>
       <p class="terms-of-use__date">Last Updated: February 12, 2026</p>
     </div>
   </div>
@@ -982,6 +995,7 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 
 {%- else -%}

@@ -36,11 +36,11 @@
 
 .product-reveal-banner__bg-image img {
   width: 100%;
-  height: 275.14%;
+  height: 100%;
   position: absolute;
-  top: -87.57%;
+  top: 0;
   left: 0;
-  object-fit: fill;
+  object-fit: cover;
   object-position: center center;
   max-width: none;
 }
@@ -97,7 +97,7 @@
 }
 
 .product-reveal-banner__heading {
-  font-family: var(--font-custom-heading);
+  font-family: var(--font-custom-heading) !important;
   font-weight: var(--font-custom-heading-weight);
   font-style: normal;
   font-size: 31.25px;
@@ -151,7 +151,7 @@
   font-family: var(--font-custom-heading);
   font-weight: var(--font-custom-heading-weight);
   font-style: normal;
-  font-size: var(--font-ui-size);
+  font-size: 14px;
   line-height: var(--font-heading-line-height);
   letter-spacing: var(--font-heading-letter-spacing);
   text-transform: uppercase;
@@ -161,7 +161,7 @@
 
 /* Product title */
 .product-reveal-banner__product-title {
-  font-family: var(--font-custom-heading);
+  font-family: var(--font-custom-heading) !important;
   font-weight: var(--font-custom-heading-weight);
   font-style: normal;
   font-size: 39.06px;
@@ -193,7 +193,7 @@
 
 @media screen and (min-width: 750px) {
   .product-reveal-banner__product-description {
-    font-size: var(--font-ui-size);
+    font-size:16px;
     letter-spacing: var(--font-body-letter-spacing);
   }
 }
