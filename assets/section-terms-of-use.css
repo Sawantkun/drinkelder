@@ -85,7 +85,9 @@
   font-size: var(--font-ui-size);
   color: rgb(var(--color-foreground));
   margin-bottom: 1.6rem;
-  font-weight: 400;
+  font-weight:400;
+  font-family:var(--font-custom-ui) !important;
+  font-style: normal !important;
 }
 
 .terms-of-use__section-body p:last-child {

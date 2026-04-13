@@ -91,63 +91,68 @@
   .manifesto__gradient-words-container {
     position: relative;
     width: 100%;
-    /* Fixed height to prevent layout shift during absolute transitions */
-    height: 1.25em;
+    overflow: hidden;
+    /* Fade out at top (exit) and fade in at bottom (entrance) */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+  }
+
+  .manifesto__words-track {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 4px;
+    will-change: transform;
   }
 
   .manifesto__word {
-    position: absolute;
-    top: 50%;
-    left: 0;
+    position: relative;
     width: 100%;
-    opacity: 0;
     margin: 0;
-    pointer-events: none;
-    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
 
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
     font-size: var(--font-section-title-size-mobile);
-    line-height: 1.1;
+    line-height: 1.25;
     letter-spacing: var(--font-heading-letter-spacing);
 
-    background: linear-gradient(
-      to bottom,
-      var(--color-brand-dark) 0%,
-      var(--color-brand-green) 50%,
-      var(--color-brand-slate) 100%
-    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Default state: Waiting below */
-  .manifesto__word {
-    transform: translateY(-20%);
+  /*
+   * Full group gradient: #000000 (0%) → #a7f175 (50%) → #94a3b8 (100%)
+   * Each word occupies a 25% slice of that gradient, calculated via linear interpolation.
+   * nth-child(4n+N) covers both the real word and its loop duplicate.
+   */
+
+  /* working. — slice 0%→25% of full gradient: #000000 → #54783b */
+  .manifesto__word:nth-child(4n+1) {
+    background-image: linear-gradient(to bottom, #000000, #54783b);
+  }
+
+  /* socialising. — slice 25%→50%: #54783b → #a7f175 */
+  .manifesto__word:nth-child(4n+2) {
+    background-image: linear-gradient(to bottom, #54783b, #a7f175);
+  }
+
+  /* unwinding. — slice 50%→75%: #a7f175 → #9eca97 */
+  .manifesto__word:nth-child(4n+3) {
+    background-image: linear-gradient(to bottom, #a7f175, #9eca97);
+  }
+
+  /* resetting. — slice 75%→100%: #9eca97 → #94a3b8 */
+  .manifesto__word:nth-child(4n+4) {
+    background-image: linear-gradient(to bottom, #9eca97, #94a3b8);
   }
 
   @media screen and (min-width: 750px) {
     .manifesto__word {
       font-size: var(--font-hero-heading-size-mobile);
     }
-  }
-
-  /* Active state: Centered */
-  .manifesto__word.active {
-    opacity: 1;
-    transform: translateY(-50%);
-    pointer-events: auto;
-  }
-
-  /* Past state: Moved up */
-  .manifesto__word.passed {
-    opacity: 0;
-    transform: translateY(-80%);
   }
 
   /* Bottom statement group */
@@ -223,12 +228,16 @@
 
       {%- if section.settings.gradient_words != blank -%}
         <div class="manifesto__gradient-words-container">
-          {%- assign words = section.settings.gradient_words | split: '|' -%}
-          {%- for word in words -%}
-            <p class="manifesto__word{% if forloop.first %} active{% endif %}" data-word-index="{{ forloop.index0 }}">
-              {{ word | strip | escape }}
-            </p>
-          {%- endfor -%}
+          <div class="manifesto__words-track">
+            {%- assign words = section.settings.gradient_words | split: '|' -%}
+            {%- for word in words -%}
+              <p class="manifesto__word">{{ word | strip | escape }}</p>
+            {%- endfor -%}
+            {%- comment -%}Duplicate set for seamless loop{%- endcomment -%}
+            {%- for word in words -%}
+              <p class="manifesto__word" aria-hidden="true">{{ word | strip | escape }}</p>
+            {%- endfor -%}
+          </div>
         </div>
       {%- endif -%}
 
@@ -259,48 +268,38 @@
       const wrapper = document.querySelector('[data-manifesto-sticky]');
       if (!wrapper) return;
 
-      const words = wrapper.querySelectorAll('.manifesto__word');
-      const wordCount = words.length;
-      if (wordCount === 0) return;
+      const container = wrapper.querySelector('.manifesto__gradient-words-container');
+      const track = wrapper.querySelector('.manifesto__words-track');
+      if (!track || !container) return;
+
+      // Track has words doubled — one set height = half the total track height
+      const oneSetHeight = track.offsetHeight / 2;
+
+      // Lock the container to show exactly one set of words
+      container.style.height = `${oneSetHeight}px`;
 
       const handleScroll = () => {
         const rect = wrapper.getBoundingClientRect();
-        const wrapperHeight = rect.height;
-        const viewHeight = window.innerHeight;
-
+        const totalTravel = wrapper.offsetHeight - window.innerHeight;
         const scrollDistance = -rect.top;
-        const totalTravel = wrapperHeight - viewHeight;
 
-        if (scrollDistance < -50) {
-          updateActiveWord(0);
+        if (scrollDistance <= 0) {
+          track.style.transform = 'translateY(0)';
           return;
         }
 
-        if (scrollDistance > totalTravel) {
-          updateActiveWord(wordCount - 1);
+        // 1 cycle complete — hold at end; section unpins naturally
+        if (scrollDistance >= totalTravel) {
+          track.style.transform = `translateY(-${oneSetHeight}px)`;
           return;
         }
 
-        const rawProgress = scrollDistance / totalTravel;
-        const progress = Math.min(Math.max(rawProgress, 0), 0.99);
-        const index = Math.floor(progress * wordCount);
-
-        updateActiveWord(index);
-      };
-
-      let currentIndex = -1;
-      const updateActiveWord = (index) => {
-        if (index === currentIndex) return;
-
-        words.forEach((word, i) => {
-          word.classList.toggle('active', i === index);
-          word.classList.toggle('passed', i < index);
-        });
-        currentIndex = index;
+        // Map scroll progress → translateY from 0 to -oneSetHeight
+        const progress = scrollDistance / totalTravel;
+        track.style.transform = `translateY(-${progress * oneSetHeight}px)`;
       };
 
       window.addEventListener('scroll', handleScroll, { passive: true });
-      // Initial check
       handleScroll();
     };
 
