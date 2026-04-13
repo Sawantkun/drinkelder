@@ -1,6 +1,7 @@
 /**
  * Newsletter AJAX submission — no page reload.
- * Works with Shopify's {% form 'customer' %} which POSTs to /contact.
+ * Uses redirect:'manual' so we can detect Shopify's 302 success redirect
+ * without following it (which avoids the page reload).
  */
 (function () {
   function initForm(form) {
@@ -8,9 +9,9 @@
     form.dataset.ajaxInit = 'true';
 
     const emailInput = form.querySelector('input[type="email"]');
-    const button = form.querySelector('button[type="submit"]');
-    const successEl = form.querySelector('[data-newsletter-success]');
-    const errorEl = form.querySelector('[data-newsletter-error]');
+    const button     = form.querySelector('button[type="submit"]');
+    const successEl  = form.querySelector('[data-newsletter-success]');
+    const errorEl    = form.querySelector('[data-newsletter-error]');
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -20,33 +21,36 @@
       const originalText = button.textContent.trim();
       button.disabled = true;
       if (successEl) successEl.hidden = true;
-      if (errorEl) errorEl.hidden = true;
+      if (errorEl)   errorEl.hidden   = true;
 
       try {
+        const action   = (form.getAttribute('action') || '/contact').split('#')[0];
         const formData = new FormData(form);
 
-        // POST to the form's own action (Shopify sets this to /contact)
-        const action = (form.getAttribute('action') || '/contact').split('#')[0];
-
         const response = await fetch(action, {
-          method: 'POST',
-          body: formData,
-          // No X-Requested-With — that header causes Shopify to change its response
+          method:   'POST',
+          body:     formData,
+          redirect: 'manual',   // don't follow Shopify's 302 — detect it instead
         });
 
-        // Shopify redirects on success (fetch follows it transparently).
-        // response.ok covers the 200 after the redirect.
-        // response.redirected is true when a 302 was followed.
-        if (response.ok) {
+        // Shopify returns a 302 redirect on success.
+        // With redirect:'manual', fetch gives us type='opaqueredirect' / status=0.
+        // A plain 200 (no redirect) is also treated as success.
+        const succeeded = response.type === 'opaqueredirect' || response.ok;
+
+        if (succeeded) {
           if (successEl) successEl.hidden = false;
           emailInput.value = '';
         } else {
           if (errorEl) errorEl.hidden = false;
         }
       } catch (_err) {
-        if (errorEl) errorEl.hidden = false;
+        // Network failure — fall back to a normal form submit so the user
+        // isn't stuck with a broken form.
+        form.removeEventListener('submit', arguments.callee);
+        form.submit();
       } finally {
-        button.disabled = false;
+        button.disabled    = false;
         button.textContent = originalText;
       }
     });
