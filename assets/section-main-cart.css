@@ -1,0 +1,81 @@
+/* ── Cart page, drawer & notification: apply theme custom fonts ── */
+
+/* Page title & section headings */
+.cart .title,
+.cart .title--primary,
+.cart__login-title,
+.totals__total,
+.cart-notification__heading,
+#CartDrawer .drawer__heading {
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+}
+
+/* Product names, labels, options, discounts */
+.cart-item__name,
+.cart-item__name.h4,
+.cart-items__heading,
+.cart-items__heading--wide,
+.product-option,
+.discounts__discount,
+.cart-item__error,
+.cart-notification__title,
+.cart-notification__links {
+  font-family: var(--font-custom-ui) !important;
+}
+
+/* Prices */
+.price,
+.price-item,
+.cart-item__old-price,
+.cart-item__final-price,
+.totals__total-value,
+.cart-notification__price {
+  font-family: var(--font-custom-ui) !important;
+}
+
+/* Quantity input & buttons */
+.quantity__input,
+.quantity__button,
+.cart__update-button {
+  font-family: var(--font-custom-ui) !important;
+}
+
+/* Checkout button — cart page & drawer */
+.cart__checkout-button,
+#CartDrawer-Checkout {
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+  letter-spacing: 0.01em;
+}
+
+/* Continue shopping / view cart links */
+.cart .button,
+.cart .link,
+.cart-notification .button,
+.cart-notification .link,
+#CartDrawer .button,
+#CartDrawer .link {
+  font-family: var(--font-custom-ui) !important;
+}
+
+/* Order note textarea & label */
+.cart__note label,
+.cart__note textarea {
+  font-family: var(--font-custom-ui) !important;
+}
+
+/* Subtotal / estimated total area */
+.totals,
+.totals__subtotal,
+.totals__subtotal-value,
+.cart-drawer__footer .totals {
+  font-family: var(--font-custom-ui) !important;
+}
+
+/* Drawer header */
+#CartDrawer .drawer__inner,
+#CartDrawer summary,
+#CartDrawer .cart__note {
+  font-family: var(--font-custom-ui) !important;
+}

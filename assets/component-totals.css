@@ -27,6 +27,7 @@
 
 .totals__total-value {
   font-size: 1.8rem;
+  font-style:normal;
 }
 
 .cart__ctas + .totals {

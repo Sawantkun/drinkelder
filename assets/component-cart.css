@@ -54,6 +54,9 @@ cart-items.is-empty .title-wrapper-with-link,
 cart-items {
   display: block;
 }
+.cart-items .caption-with-letter-spacing{
+  font-family: var(--font-custom-ui);
+}
 
 .cart__items {
   position: relative;
@@ -185,6 +188,7 @@ cart-items {
 .tax-note {
   margin: 2.2rem 0 1.6rem auto;
   text-align: center;
+  font-family:var(--font-custom-ui);
   display: block;
 }
 
