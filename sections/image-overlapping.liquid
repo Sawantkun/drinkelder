@@ -91,9 +91,9 @@
         <div class="product-reveal-banner__price">
           {%- if product != blank -%}
             {%- if current_variant.compare_at_price > current_variant.price -%}
-              <span class="product-reveal-banner__compare-price">{{ current_variant.compare_at_price | money_without_trailing_zeros }}</span>
+              <span class="product-reveal-banner__compare-price">₹{{ current_variant.compare_at_price | money_without_currency }}</span>
             {%- endif -%}
-            <span>{{ current_variant.price | money_without_trailing_zeros }}</span>
+            <span>₹{{ current_variant.price | money_without_currency }}</span>
           {%- else -%}
             <span>₹600</span>
           {%- endif -%}

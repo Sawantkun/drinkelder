@@ -1,7 +1,6 @@
 /**
- * Newsletter AJAX submission
- * Handles .elder-footer__newsletter-form and .newsletter-form
- * Submits via fetch so the page never reloads.
+ * Newsletter AJAX submission — no page reload.
+ * Works with Shopify's {% form 'customer' %} which POSTs to /contact.
  */
 (function () {
   function initForm(form) {
@@ -18,26 +17,27 @@
 
       if (!emailInput || !emailInput.value.trim()) return;
 
-      const originalText = button.textContent;
+      const originalText = button.textContent.trim();
       button.disabled = true;
-      button.textContent = '...';
       if (successEl) successEl.hidden = true;
       if (errorEl) errorEl.hidden = true;
 
       try {
         const formData = new FormData(form);
-        const response = await fetch('/contact', {
+
+        // POST to the form's own action (Shopify sets this to /contact)
+        const action = (form.getAttribute('action') || '/contact').split('#')[0];
+
+        const response = await fetch(action, {
           method: 'POST',
-          headers: { 'X-Requested-With': 'XMLHttpRequest' },
           body: formData,
+          // No X-Requested-With — that header causes Shopify to change its response
         });
 
-        // Shopify redirects to /?customer_posted=true on success
-        if (response.ok && response.url && response.url.includes('customer_posted=true')) {
-          if (successEl) successEl.hidden = false;
-          emailInput.value = '';
-        } else if (response.ok) {
-          // Also treat a plain 200 on /contact as success
+        // Shopify redirects on success (fetch follows it transparently).
+        // response.ok covers the 200 after the redirect.
+        // response.redirected is true when a 302 was followed.
+        if (response.ok) {
           if (successEl) successEl.hidden = false;
           emailInput.value = '';
         } else {

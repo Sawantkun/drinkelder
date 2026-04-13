@@ -460,11 +460,11 @@
                   <div class="bundle-pack__price">
                     {%- if bundle_product.compare_at_price > bundle_product.price -%}
                       <span class="bundle-pack__price-compare">
-                        {{ bundle_product.compare_at_price | money }}
+                        ₹{{ bundle_product.compare_at_price | money_without_currency }}
                       </span>
                     {%- endif -%}
                     <span class="bundle-pack__price-current">
-                      {{ bundle_product.price | money }}
+                      ₹{{ bundle_product.price | money_without_currency }}
                     </span>
                   </div>
 
