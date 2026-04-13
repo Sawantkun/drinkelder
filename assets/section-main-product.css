@@ -30,6 +30,7 @@ product-info {
 
   .product--thumbnail .thumbnail-list {
     padding-right: var(--media-shadow-horizontal-offset);
+    min-height: 100vh;
   }
 
   .product__info-wrapper {
@@ -1424,8 +1425,7 @@ a.product__text {
   .product-media-container.media-fit-cover,
   .product-media-container.media-fit-cover .product__modal-opener,
   .product-media-container.media-fit-cover .media {
-    height: 100%;
-  }
+    height: calc(100vh - 65px);  }
 
   .product-media-container.media-fit-cover .deferred-media__poster img {
     object-fit: cover;
@@ -1877,6 +1877,9 @@ a.product__text {
   gap: 1.2rem;
   padding-top: 1.2rem;
 }
+.metafield-single_line_text_field{
+  font-family: var(--font-custom-ui);
+}
 
 .pdp-other-skus__label {
   font-family: var(--font-custom-ui) !important;
@@ -1886,6 +1889,7 @@ a.product__text {
   line-height: var(--font-heading-line-height);
   color: #0f172a;
   margin: 0;
+  font-style:normal;
 }
 
 .pdp-other-skus__grid {
@@ -1991,7 +1995,7 @@ product-info[id^='MainProduct-'] {
 .product .product-form__input--pill {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   border: none;
   padding: 0;
   margin: 0;
@@ -2011,9 +2015,8 @@ product-info[id^='MainProduct-'] {
   width: 100%;
   background: #fff;
   border: none;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 0;
-  padding: 1.4rem 1.6rem;
+  padding: 1.6rem;
   margin: 0;
   font-family: var(--font-custom-ui);
   font-size: 1.6rem;
@@ -2023,44 +2026,57 @@ product-info[id^='MainProduct-'] {
   text-align: left;
   min-height: 5.4rem;
   box-sizing: border-box;
-  transition: background 0.15s ease;
-  /* Reset Dawn's position-based ::before/::after */
+  transition: background 0.18s ease;
   position: relative;
 }
 
 /* Square radio indicator on the left */
-.product .product-form__input--pill input[type='radio'] + label::before {
-  content: '';
+/* Hide the pseudo-element — we use a real <span> instead */
+.product .product-form__input--pill input[type='radio'] + label::before,
+.product .product-form__input--pill input[type='radio'] + label::after {
+  display: none !important;
+}
+
+/* Real checkbox span */
+.variant-checkbox {
   flex-shrink: 0;
   width: 2rem;
   height: 2rem;
-  background: var(--color-brand-cream);
+  background: #fcf8f2;
   border-radius: 0.4rem;
   border: 1.5px solid rgba(15, 23, 42, 0.2);
-  position: static;
-  box-shadow: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  box-sizing: border-box;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Remove Dawn's ::after overlay */
-.product .product-form__input--pill input[type='radio'] + label::after {
-  display: none;
-}
-
-/* Selected state */
-.product .product-form__input--pill input[type='radio']:checked + label::before {
-  background: #0f172a;
-  border-color: #0f172a;
+/* Selected state — green checkbox + dark row */
+.product .product-form__input--pill input[type='radio']:checked + label .variant-checkbox {
+  background: #A7F175;
+  border-color: #A7F175;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.5 3L13 5' stroke='%230F1015' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.2rem;
 }
 
 .product .product-form__input--pill input[type='radio']:checked + label {
-  background: #fff;
-  color: var(--color-brand-dark);
+  background: #0F1015;
+  color: #fff;
 }
 
-/* Hover */
-.product .product-form__input--pill input[type='radio'] + label:hover {
-  background: #fdfdf8;
+.product .product-form__input--pill input[type='radio']:checked + label .variant-row__name,
+.product .product-form__input--pill input[type='radio']:checked + label .variant-row__best-value,
+.product .product-form__input--pill input[type='radio']:checked + label .variant-row__current-price,
+.product .product-form__input--pill input[type='radio']:checked + label .variant-row__compare-price {
+  color: #fff;
+}
+
+/* Hover — lime-tinted background matching brand */
+.product .product-form__input--pill input[type='radio']:not(:checked) + label:hover {
+  background: #A7F175;
 }
 
 /* Focus ring */
@@ -2246,7 +2262,7 @@ product-info[id^='MainProduct-'] .quantity__button {
   justify-content: center;
   background: transparent;
   border: none;
-  color: #1a1a1a;
+  color: #475569;
   cursor: pointer;
   padding: 0 1.2rem;
   flex-shrink: 0;
@@ -2255,16 +2271,16 @@ product-info[id^='MainProduct-'] .quantity__button {
 product-info[id^='MainProduct-'] .quantity__button .svg-wrapper svg {
   width: 1.4rem;
   height: 1.4rem;
-  stroke: #1a1a1a;
+  stroke: #475569;
 }
 
 product-info[id^='MainProduct-'] .quantity__input {
   flex: 1 1 0%;
   text-align: center;
-  font-family: var(--font-custom-heading);
-  font-size: 1.8rem;
+  font-family: var(--font-custom-ui);
+  font-size: 1.4rem;
   font-weight: var(--font-custom-heading-weight);
-  color: #1a1a1a;
+  color: #475569;
   background: transparent;
   border: none;
   width: auto;

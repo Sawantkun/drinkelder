@@ -821,34 +821,52 @@
                 </div>
 
               {%- when 'other_skus' -%}
-                {%- liquid
-                  if block.settings.collection != blank
-                    assign other_skus_source = block.settings.collection.products
-                  elsif collection != blank
-                    assign other_skus_source = collection.products
-                  else
-                    assign other_skus_source = nil
-                  endif
-                -%}
-                {%- if other_skus_source != nil -%}
-                  <div class="pdp-other-skus" {{ block.shopify_attributes }}>
-                    <p class="pdp-other-skus__label">{{ block.settings.heading | default: 'Other options' }}</p>
-                    <div class="pdp-other-skus__grid">
-                      {%- assign shown = 0 -%}
-                      {%- for p in other_skus_source -%}
-                        {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
-                        {%- unless p.id == product.id -%}
-                          <a href="{{ p.url }}" class="pdp-other-skus__item">
-                            {%- if p.featured_image -%}
-                              {{ p.featured_image | image_url: width: 220 | image_tag: loading: 'lazy', alt: p.title }}
-                            {%- endif -%}
-                          </a>
-                          {%- assign shown = shown | plus: 1 -%}
-                        {%- endunless -%}
-                      {%- endfor -%}
-                    </div>
-                  </div>
-                {%- endif -%}
+                <div class="pdp-other-skus" {{ block.shopify_attributes }}>
+                  <p class="pdp-other-skus__label">{{ block.settings.heading | default: 'Other options' }}</p>
+                  <div
+                    id="other-skus-grid-{{ section.id }}"
+                    class="pdp-other-skus__grid"
+                    data-product-id="{{ product.id }}"
+                    {%- if block.settings.collection != blank %}data-collection-handle="{{ block.settings.collection.handle }}"{%- endif %}
+                  ></div>
+                  <script>
+                      (function() {
+                        var container = document.getElementById('other-skus-grid-{{ section.id }}');
+                        if (!container) return;
+                        var productId = container.dataset.productId;
+                        var collectionHandle = container.dataset.collectionHandle;
+                        var url;
+                        if (collectionHandle) {
+                          url = '/collections/' + collectionHandle + '/products.json?limit=10';
+                        } else {
+                          url = '/products.json?limit=10';
+                        }
+                        fetch(url)
+                          .then(function(r) { return r.json(); })
+                          .then(function(data) {
+                            var products = (data.products || data.collection && data.collection.products || []);
+                            var shown = 0;
+                            products.forEach(function(p) {
+                              if (shown >= 3) return;
+                              if (String(p.id) === String(productId)) return;
+                              var img = p.images && p.images[0];
+                              if (!img) return;
+                              var a = document.createElement('a');
+                              a.href = '/products/' + p.handle;
+                              a.className = 'pdp-other-skus__item';
+                              var image = document.createElement('img');
+                              image.src = img.src.replace(/\.(jpg|jpeg|png|gif|webp)(\?.*)?$/, '_220x220.$1$2');
+                              image.alt = p.title;
+                              image.loading = 'lazy';
+                              a.appendChild(image);
+                              container.appendChild(a);
+                              shown++;
+                            });
+                          })
+                          .catch(function() {});
+                      })();
+                  </script>
+                </div>
 
             {%- endcase -%}
           {%- endfor -%}
@@ -2322,6 +2340,13 @@
           "type": "collection",
           "id": "collection",
           "label": "Collection to pull products from"
+        },
+        {
+          "type": "text",
+          "id": "collection_handle",
+          "label": "Collection handle (fallback)",
+          "default": "all",
+          "info": "Used when no collection is selected above. Default 'all' shows all products."
         }
       ]
     }

@@ -26,7 +26,16 @@
             assign picker_type = 'swatch'
           endif
         endif
+
+        assign is_pack_option = false
+        for val in option.values
+          assign val_down = val | downcase
+          if val_down contains 'pack'
+            assign is_pack_option = true
+          endif
+        endfor
       -%}
+      {%- unless is_pack_option -%}{%- continue -%}{%- endunless -%}
       {%- if picker_type == 'swatch' -%}
         <fieldset class="js product-form__input product-form__input--swatch">
           <legend class="form__label">
