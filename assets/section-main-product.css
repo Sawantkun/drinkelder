@@ -1642,7 +1642,7 @@ a.product__text {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 4px;
+  gap: 8px;
   list-style: none;
   margin: 0;
   padding: 8px 0 !important;
@@ -1971,6 +1971,10 @@ a.product__text {
 
 .pdp-other-skus__item:hover::after {
   opacity: 0;
+}
+
+.pdp-other-skus__item:hover {
+  box-shadow: inset 0 0 0 2px #000;
 }
 
 .pdp-other-skus__item--active::after {

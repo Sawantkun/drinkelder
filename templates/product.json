@@ -362,8 +362,8 @@
           "settings": {
             "product": "discovery-pack",
             "custom_image": "shopify://shop_images/Pack_SKUs.png",
-            "pack_title": "Balance Pack",
-            "pack_title_line_2": "",
+            "pack_title": "Balance",
+            "pack_title_line_2": "Pack",
             "pack_contents": "<p>Steady State X 3<br/>Easy Going X 3</p>"
           }
         },
@@ -372,8 +372,8 @@
           "settings": {
             "product": "discovery-pack",
             "custom_image": "shopify://shop_images/Pack_SKUs.png",
-            "pack_title": "Momentum Pack",
-            "pack_title_line_2": "",
+            "pack_title": "Momentum",
+            "pack_title_line_2": "Pack",
             "pack_contents": "<p>Bounce Back X 3<br/>Brighter Mood X 3</p>"
           }
         }
