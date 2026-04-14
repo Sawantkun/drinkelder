@@ -1,265 +1,265 @@
 {%- style -%}
-  #AboutUsPlants-{{ section.id }} {
-    width: 100%;
-    background: rgb(var(--color-background));
-    box-sizing: border-box;
+   #AboutUsPlants-{{ section.id }} {
+     width: 100%;
+     background: rgb(var(--color-background));
+     box-sizing: border-box;
+   }
+
+   /* ── Text block ── */
+   #AboutUsPlants-{{ section.id }} .plants__text {
+     padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
+     display: flex;
+     justify-content: center;
+   }
+
+   @media screen and (min-width: 750px) {
+     #AboutUsPlants-{{ section.id }} .plants__text {
+       padding: var(--section-padding-v) var(--section-padding-h);
+     }
+   }
+
+   #AboutUsPlants-{{ section.id }} .plants__text-inner {
+     display: flex;
+     flex-direction: column;
+     gap: 24px;
+     align-items: center;
+     max-width: 680px;
+     width: 100%;
+     text-align: center;
+   }
+
+   #AboutUsPlants-{{ section.id }} .plants__eyebrow {
+     font-family: var(--font-custom-ui) !important;
+     font-weight: var(--font-custom-ui-weight);
+     font-size: 16px;
+     font-style:normal !important;
+     letter-spacing:0;
+     line-height: var(--font-body-line-height);
+     color: var(--color-brand-dark);
+     margin: 0;
+     width: 100%;
+   }
+
+   #AboutUsPlants-{{ section.id }} .plants__heading-group {
+     display: flex;
+     flex-direction: column;
+     gap: 16px;
+     width: 100%;
+   }
+
+   #AboutUsPlants-{{ section.id }} .plants__heading {
+     font-family: var(--font-custom-heading) !important;
+     font-style: normal;
+     font-weight: var(--font-custom-heading-weight);
+     font-size: var(--font-hero-heading-size-mobile);
+     line-height: var(--font-heading-line-height);
+     color: var(--color-brand-dark);
+     margin: 0;
+     width: 100%;
+   }
+
+   @media screen and (min-width: 750px) {
+     #AboutUsPlants-{{ section.id }} .plants__heading {
+       font-size: var(--font-hero-heading-size-mobile);
+     }
+   }
+
+   #AboutUsPlants-{{ section.id }} .plants__subheading {
+     font-family: var(--font-custom-heading) !important;
+     font-style: normal;
+     font-weight: var(--font-custom-heading-weight);
+     font-size: 22px;
+     line-height: 1.08;
+     color: var(--color-brand-slate);
+     margin: 0;
+     width: 100%;
+   }
+
+   @media screen and (min-width: 750px) {
+     #AboutUsPlants-{{ section.id }} .plants__subheading {
+       font-size: var(--font-section-title-size-mobile);
+     }
+   }
+
+   #AboutUsPlants-{{ section.id }} .plants__quote {
+     font-family: var(--font-custom-body) !important;
+     font-style: var(--font-custom-body-style);
+     font-weight: var(--font-custom-body-weight);
+     font-size: var(--font-body-size-mobile);
+     line-height: var(--font-body-line-height);
+     letter-spacing: var(--font-body-letter-spacing);
+     color: var(--color-brand-body);
+     margin: 0;
+     width: 100%;
+   }
+
+   @media screen and (min-width: 750px) {
+     #AboutUsPlants-{{ section.id }} .plants__quote {
+       font-size: var(--font-body-size);
+     }
+   }
+
+   /* ── 3-image row — floating cards ── */
+   #AboutUsPlants-{{ section.id }} .plants__images {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     width: 100%;
+     padding: 0 40px 0px;
+     box-sizing: border-box;
+     background: rgb(var(--color-background));
+   }
+
+   /* Each column: fixed width + height, overflow hidden clips the image */
+   #AboutUsPlants-{{ section.id }} .plants__img-col {
+     position: relative;
+     width: 340px;
+     height: 440px;
+     overflow: hidden;
+     flex-shrink: 0;
+   }
+
+   @media screen and (max-width: 749px) {
+  .plants__quote{
+   padding-bottom:20px;
   }
 
-  /* ── Text block ── */
-  #AboutUsPlants-{{ section.id }} .plants__text {
-    padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
-    display: flex;
-    justify-content: center;
-  }
 
-  @media screen and (min-width: 750px) {
-    #AboutUsPlants-{{ section.id }} .plants__text {
-      padding: var(--section-padding-v) var(--section-padding-h);
-    }
-  }
+     #AboutUsPlants-{{ section.id }} .plants__text-inner {
+     display: flex;
+     flex-direction: column;
+     gap: 20px;
+     align-items: center;
+     max-width: unset;
+     width: 100%;
+     text-align: center;
+   }
+     #AboutUsPlants-{{ section.id }} .plants__images {
+       padding: 0 0 0;
+       overflow: hidden;
+     }
 
-  #AboutUsPlants-{{ section.id }} .plants__text-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    align-items: center;
-    max-width: 680px;
-    width: 100%;
-    text-align: center;
-  }
+     #AboutUsPlants-{{ section.id }} .plants__img-col {
+       width: 126px !important;
+       height: calc(28vw * 1.35) !important;
+       margin-top: 0 !important;
+     }
 
-  #AboutUsPlants-{{ section.id }} .plants__eyebrow {
-    font-family: var(--font-custom-ui) !important;
-    font-weight: var(--font-custom-ui-weight);
-    font-size: 16px;
-    font-style:normal !important;
-    letter-spacing:0;
-    line-height: var(--font-body-line-height);
-    color: var(--color-brand-dark);
-    margin: 0;
-    width: 100%;
-  }
+     #AboutUsPlants-{{ section.id }} .plants__img-col--left {
+       width: 126px !important;
+       height: calc(28vw * 1.35) !important;
+       margin-right: -10vw !important;
+       margin-top: -0vw !important;
+       transform: rotate(-15deg) !important;
+       transform-origin: center bottom;
+       z-index: 1;
+     }
 
-  #AboutUsPlants-{{ section.id }} .plants__heading-group {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
-  }
+     #AboutUsPlants-{{ section.id }} .plants__img-col--center {
+       width: 214px !important;
+       height: calc(32vw * 1.35) !important;
+       margin-top:20vw !important;
+       transform: rotate(3deg) !important;
+       z-index: 3;
+     }
 
-  #AboutUsPlants-{{ section.id }} .plants__heading {
-    font-family: var(--font-custom-heading) !important;
-    font-style: normal;
-    font-weight: var(--font-custom-heading-weight);
-    font-size: var(--font-hero-heading-size-mobile);
-    line-height: var(--font-heading-line-height);
-    color: var(--color-brand-dark);
-    margin: 0;
-    width: 100%;
-  }
+     #AboutUsPlants-{{ section.id }} .plants__img-col--right {
+       width: 28vw !important;
+       height: calc(28vw * 1.35) !important;
+       margin-left: -7vw !important;
+       margin-top: 0 !important;
+       transform: rotate(15deg) !important;
+       transform-origin: center bottom;
+       z-index: 1;
+     }
+   }
 
-  @media screen and (min-width: 750px) {
-    #AboutUsPlants-{{ section.id }} .plants__heading {
-      font-size: var(--font-hero-heading-size-mobile);
-    }
-  }
+   /* Left: leans right (CW), pulled slightly behind center */
+   #AboutUsPlants-{{ section.id }} .plants__img-col--left {
+     transform: rotate(-15deg);
+     transform-origin: center bottom;
+     margin-right: -70px;
+     margin-top:-300px;
+     z-index: 2;
+     width:398px;
+     height:460px;
 
-  #AboutUsPlants-{{ section.id }} .plants__subheading {
-    font-family: var(--font-custom-heading) !important;
-    font-style: normal;
-    font-weight: var(--font-custom-heading-weight);
-    font-size: 22px;
-    line-height: 1.08;
-    color: var(--color-brand-slate);
-    margin: 0;
-    width: 100%;
-  }
+   }
 
-  @media screen and (min-width: 750px) {
-    #AboutUsPlants-{{ section.id }} .plants__subheading {
-      font-size: var(--font-section-title-size-mobile);
-    }
-  }
-
-  #AboutUsPlants-{{ section.id }} .plants__quote {
-    font-family: var(--font-custom-body) !important;
-    font-style: var(--font-custom-body-style);
-    font-weight: var(--font-custom-body-weight);
-    font-size: var(--font-body-size-mobile);
-    line-height: var(--font-body-line-height);
-    letter-spacing: var(--font-body-letter-spacing);
-    color: var(--color-brand-body);
-    margin: 0;
-    width: 100%;
-  }
-
-  @media screen and (min-width: 750px) {
-    #AboutUsPlants-{{ section.id }} .plants__quote {
-      font-size: var(--font-body-size);
-    }
-  }
-
-  /* ── 3-image row — floating cards ── */
-  #AboutUsPlants-{{ section.id }} .plants__images {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 0 40px 80px;
-    box-sizing: border-box;
-    background: rgb(var(--color-background));
-  }
-
-  /* Each column: fixed width + height, overflow hidden clips the image */
-  #AboutUsPlants-{{ section.id }} .plants__img-col {
-    position: relative;
-    width: 340px;
-    height: 440px;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-
-  @media screen and (max-width: 749px) {
- .plants__quote{
-  padding-bottom:20px;
- }
-
-    #AboutUsPlants-{{ section.id }} .plants__text-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
-    max-width: unset;
-    width: 100%;
-    text-align: center;
-  }
-    #AboutUsPlants-{{ section.id }} .plants__images {
-      padding: 0 0 0;
-      overflow: hidden;
-    }
-
-    #AboutUsPlants-{{ section.id }} .plants__img-col {
-      width: 126px !important;
-      height: calc(28vw * 1.35) !important;
-      margin-top: 0 !important;
-    }
-
-    #AboutUsPlants-{{ section.id }} .plants__img-col--left {
-      width: 126px !important;
-      height: calc(28vw * 1.35) !important;
-      margin-right: -10vw !important;
-      margin-top: -0vw !important;
-      transform: rotate(-15deg) !important;
-      transform-origin: center bottom;
-      z-index: 1;
-    }
-
-    #AboutUsPlants-{{ section.id }} .plants__img-col--center {
-      width: 214px !important;
-      height: calc(32vw * 1.35) !important;
-      margin-top:20vw !important;
-      transform: rotate(3deg) !important;
-      z-index: 3;
-    }
-
-    #AboutUsPlants-{{ section.id }} .plants__img-col--right {
-      width: 28vw !important;
-      height: calc(28vw * 1.35) !important;
-      margin-left: -7vw !important;
-      margin-top: 0 !important;
-      transform: rotate(15deg) !important;
-      transform-origin: center bottom;
-      z-index: 1;
-    }
-  }
-
-  /* Left: leans right (CW), pulled slightly behind center */
-  #AboutUsPlants-{{ section.id }} .plants__img-col--left {
-    transform: rotate(-15deg);
-    transform-origin: center bottom;
-    margin-right: -70px;
-    margin-top:-300px;
-    z-index: 2;
-    width:398px;
-    height:460px;
-
-  }
-
-  /* Center: straight, on top */
-  #AboutUsPlants-{{ section.id }} .plants__img-col--center {
-    z-index: 1;
-    width:673.67px;
-    transform: rotate(4.7deg);
+   /* Center: straight, on top */
+   #AboutUsPlants-{{ section.id }} .plants__img-col--center {
+     z-index: 1;
+     width:673.67px;
+     transform: rotate(4.7deg);
 
 
-  }
+   }
 
-  /* Right: leans left (CCW), pulled slightly behind center */
-  #AboutUsPlants-{{ section.id }} .plants__img-col--right {
-    transform: rotate(15deg);
-    transform-origin: center bottom;
-    margin-left: -48px;
-    width:398px;
-    margin-top:-350px;
+   /* Right: leans left (CCW), pulled slightly behind center */
+   #AboutUsPlants-{{ section.id }} .plants__img-col--right {
+     transform: rotate(15deg);
+     transform-origin: center bottom;
+     margin-left: -48px;
+     width:398px;
+     margin-top:-350px;
 
-    height:460px;
-    z-index: 0;
-  }
+     height:460px;
+     z-index: 0;
+   }
 
-  /* Inner clip wrapper — exact Figma structure */
-  #AboutUsPlants-{{ section.id }} .plants__img-inner {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
+   /* Inner clip wrapper — exact Figma structure */
+   #AboutUsPlants-{{ section.id }} .plants__img-inner {
+     position: absolute;
+     inset: 0;
+     overflow: hidden;
+   }
 
-  /* Side image positioning — exact Figma values */
-  #AboutUsPlants-{{ section.id }} .plants__img-col--left .plants__img-inner img,
-  #AboutUsPlants-{{ section.id }} .plants__img-col--right .plants__img-inner img {
-    position: absolute;
-    width: 109.55%;
-    height: 140.65%;
-    left: -4.77%;
-    top: -24.62%;
-    max-width: none;
-    display: block;
-  }
+   /* Side image positioning — exact Figma values */
+   #AboutUsPlants-{{ section.id }} .plants__img-col--left .plants__img-inner img,
+   #AboutUsPlants-{{ section.id }} .plants__img-col--right .plants__img-inner img {
+     position: absolute;
+     width: 109.55%;
+     height: 140.65%;
+     left: -4.77%;
+     top: -24.62%;
+     max-width: none;
+     display: block;
+   }
 
-  /* Center image positioning */
-  #AboutUsPlants-{{ section.id }} .plants__img-col--center .plants__img-inner img {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    top: 0;
-    max-width: none;
-    display: block;
-    object-fit: cover;
-    object-position: center center;
-  }
+   /* Center image positioning */
+   #AboutUsPlants-{{ section.id }} .plants__img-col--center .plants__img-inner img {
+     position: absolute;
+     width: 100%;
+     height: 100%;
+     left: 0;
+     top: 0;
+     max-width: none;
+     display: block;
+     object-fit: cover;
+     object-position: center center;
+   }
 
-  /* Mobile: reset image positioning to cover from top */
-  @media screen and (max-width: 749px) {
-    .plants__images{
-      transform:translateY(-50px)
-    }
-    #AboutUsPlants-{{ section.id }} .plants__img-col--left .plants__img-inner img,
-    #AboutUsPlants-{{ section.id }} .plants__img-col--right .plants__img-inner img,
-    #AboutUsPlants-{{ section.id }} .plants__img-col--center .plants__img-inner img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      left: 0;
-      top: 0;
-      max-width: none;
-      display: block;
-      object-fit: cover;
-    }
-  }
+   /* Mobile: reset image positioning to cover from top */
+   @media screen and (max-width: 749px) {
+     .plants__images{
+       transform:translateY(-50px)
+     }
+     #AboutUsPlants-{{ section.id }} .plants__img-col--left .plants__img-inner img,
+     #AboutUsPlants-{{ section.id }} .plants__img-col--right .plants__img-inner img,
+     #AboutUsPlants-{{ section.id }} .plants__img-col--center .plants__img-inner img {
+       position: absolute;
+       width: 100%;
+       height: 100%;
+       left: 0;
+       top: 0;
+       max-width: none;
+       display: block;
+       object-fit: cover;
+     }
+   }
 {%- endstyle -%}
 
 <div id="AboutUsPlants-{{ section.id }}" class="about-us-plants">
-
   {{- '<!-- Text Block -->' -}}
   <div class="plants__text">
     <div class="plants__text-inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
@@ -284,7 +284,6 @@
 
   {{- '<!-- Image Row -->' -}}
   <div class="plants__images">
-
     <div class="plants__img-col plants__img-col--left">
       <div class="plants__img-inner">
         {%- if section.settings.image_left != blank -%}
@@ -314,9 +313,7 @@
         {%- endif -%}
       </div>
     </div>
-
   </div>
-
 </div>
 
 {% schema %}

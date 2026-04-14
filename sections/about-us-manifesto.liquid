@@ -63,7 +63,7 @@
     font-size: var(--font-body-size);
     color: var(--color-brand-slate);
     margin: 0;
-    line-height:108%;
+    line-height: 108%;
   }
 
   @media screen and (min-width: 750px) {
@@ -78,7 +78,7 @@
     font-weight: var(--font-custom-heading-weight);
     font-size: var(--font-section-title-size-mobile);
     color: var(--color-brand-dark);
-    line-height:108%;
+    line-height: 108%;
 
     margin: 0;
   }
@@ -103,7 +103,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    line-height:118%;
+    line-height: 118%;
     gap: 4px;
     will-change: transform;
   }
@@ -124,32 +124,13 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-  }
 
-  /*
-   * Full group gradient: #000000 (0%) → #a7f175 (50%) → #94a3b8 (100%)
-   * Each word occupies a 25% slice of that gradient, calculated via linear interpolation.
-   * nth-child(4n+N) covers both the real word and its loop duplicate.
-   */
-
-  /* working. — slice 0%→25% of full gradient: #000000 → #54783b */
-  .manifesto__word:nth-child(4n+1) {
-    background-image: linear-gradient(to bottom, #000000, #54783b);
-  }
-
-  /* socialising. — slice 25%→50%: #54783b → #a7f175 */
-  .manifesto__word:nth-child(4n+2) {
-    background-image: linear-gradient(to bottom, #54783b, #a7f175);
-  }
-
-  /* unwinding. — slice 50%→75%: #a7f175 → #9eca97 */
-  .manifesto__word:nth-child(4n+3) {
-    background-image: linear-gradient(to bottom, #a7f175, #9eca97);
-  }
-
-  /* resetting. — slice 75%→100%: #9eca97 → #94a3b8 */
-  .manifesto__word:nth-child(4n+4) {
-    background-image: linear-gradient(to bottom, #9eca97, #94a3b8);
+    /* Positional color logic: matches the full set height */
+    background-image: linear-gradient(to bottom, #000000 0%, #54783b 25%, #a7f175 50%, #9eca97 75%, #94a3b8 100%);
+    background-size: 100% var(--set-height, 400px);
+    background-repeat: repeat-y;
+    background-position: 0 var(--bg-offset, 0px);
+    transition: opacity 0.3s ease;
   }
 
   @media screen and (min-width: 750px) {
@@ -172,7 +153,7 @@
     font-weight: var(--font-custom-heading-weight);
     font-size: var(--font-section-title-size-mobile);
     color: var(--color-brand-dark);
-    line-height:108%;
+    line-height: 108%;
     margin: 0;
   }
 
@@ -188,7 +169,7 @@
     font-weight: var(--font-custom-heading-weight);
     font-size: var(--font-body-size);
     color: var(--color-brand-slate);
-    line-height:108%;
+    line-height: 108%;
     margin: 0;
   }
 
@@ -236,11 +217,11 @@
           <div class="manifesto__words-track">
             {%- assign words = section.settings.gradient_words | split: '|' -%}
             {%- for word in words -%}
-              <p class="manifesto__word">{{ word | strip | escape }}</p>
+              <p class="manifesto__word" data-word-index="{{ forloop.index0 }}">{{ word | strip | escape }}</p>
             {%- endfor -%}
             {%- comment -%}Duplicate set for seamless loop{%- endcomment -%}
             {%- for word in words -%}
-              <p class="manifesto__word" aria-hidden="true">{{ word | strip | escape }}</p>
+              <p class="manifesto__word" data-word-index="{{ words.size | plus: forloop.index0 }}" aria-hidden="true">{{ word | strip | escape }}</p>
             {%- endfor -%}
           </div>
         </div>
@@ -301,7 +282,20 @@
 
         // Map scroll progress → translateY from 0 to -oneSetHeight
         const progress = scrollDistance / totalTravel;
-        track.style.transform = `translateY(-${progress * oneSetHeight}px)`;
+        const translateY = progress * oneSetHeight;
+        
+        track.style.transform = `translateY(-${translateY}px)`;
+        
+        // Update each word's color based on its own position in the track
+        const words = track.querySelectorAll('.manifesto__word');
+        words.forEach((word) => {
+          // The background should stay 'fixed' relative to the container.
+          // Since the track moves by -translateY, the background must move by +translateY
+          // but each word also has its own offsetTop.
+          const bgOffset = translateY - word.offsetTop;
+          word.style.setProperty('--bg-offset', `${bgOffset}px`);
+          word.style.setProperty('--set-height', `${oneSetHeight}px`);
+        });
       };
 
       window.addEventListener('scroll', handleScroll, { passive: true });
