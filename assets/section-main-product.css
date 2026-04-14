@@ -94,6 +94,27 @@ product-info {
 }
 
 @media screen and (min-width: 990px) {
+  product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button {
+    width: 100%;
+    display: flex;
+    background-color: var(--color-brand-lime);
+    color: #0F172A;
+    border-radius: 4px;
+    padding: 8px 32px;
+    font-family: var(--font-custom-heading);
+    font-weight: var(--font-custom-heading-weight);
+    font-size: 1.8rem !important;
+    text-transform: uppercase;
+    letter-spacing: var(--font-heading-letter-spacing);
+    border: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* Override Dawn CSS variable approach */
+    --color-button: 230, 254, 82;
+    --color-button-text: 26, 26, 26;
+    --alpha-button-background: 1;
+    --alpha-button-border: 0;
+  }
+  
   .product--large:not(.product--no-media) .product__media-wrapper {
     max-width: 65%;
     width: calc(65% - var(--grid-desktop-horizontal-spacing) / 2);
@@ -231,12 +252,12 @@ product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.bu
   width: 100%;
   display: flex;
   background-color: var(--color-brand-lime);
-  color: #1a1a1a;
+  color: #0F172A;
   border-radius: 4px;
   padding: 8px 32px;
   font-family: var(--font-custom-heading);
   font-weight: var(--font-custom-heading-weight);
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   text-transform: uppercase;
   letter-spacing: var(--font-heading-letter-spacing);
   border: none;
@@ -1751,7 +1772,7 @@ a.product__text {
   font-size: 1.6rem;
   font-weight: 500;
   line-height: var(--font-heading-line-height);
-  color: #0f172a;
+  color: #0F172A;
 }
 
 .product__accordion .summary__title .svg-wrapper {
@@ -1981,7 +2002,7 @@ a.product__text {
 }
 
 .pdp-other-skus__item:hover {
-  box-shadow: inset 0 0 0 2px #000;
+  box-shadow: inset 0 0 0 0.5px #475569;
 }
 
 .pdp-other-skus__item--active::after {

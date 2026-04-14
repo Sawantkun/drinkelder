@@ -46,6 +46,7 @@
     letter-spacing: var(--font-heading-letter-spacing);
     color: var(--color-brand-dark);
     margin: 0 0 24px 0;
+    color: #0F172A;
   }
 
   /* Bullet list: BasierCircle 18px / lh 1.42 / var(--color-brand-body) */
@@ -58,14 +59,6 @@
     gap: 0;
   }
 
-  .product-details-split__list li {
-    font-family: var(--font-custom-ui);
-    font-size: 1.8rem;
-    font-weight: var(--font-custom-ui-weight);
-    color: var(--color-brand-body);
-    line-height: var(--font-body-line-height);
-    letter-spacing: var(--font-body-letter-spacing);
-  }
 
   /* Icons grid: 8px gap, 4 auto columns on desktop */
   .product-details-split__icons {
@@ -75,12 +68,30 @@
     max-width:500px;
   }
 
+  .product-details-split__list li {
+    font-family: var(--font-custom-ui);
+    font-size: 1.6rem;
+    font-weight: var(--font-custom-ui-weight);
+    color: var(--color-brand-body);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+  }
+
   @media screen and (min-width: 750px) {
     .product-details-split__icons {
       grid-template-columns: repeat(4, 1fr);
       justify-content: flex-start;
       gap: 8px;
     }
+
+  .product-details-split__list li {
+    font-family: var(--font-custom-ui);
+    font-size: 1.8rem;
+    font-weight: var(--font-custom-ui-weight);
+    color: var(--color-brand-body);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+  }
   }
 
   /* Icon item: 24px gap between icon image and label */
@@ -110,11 +121,11 @@
   /* Icon label: NinetiesHeadliner 18px / ls 0.018rem / uppercase / lh 1 */
   .product-details-split__icon-label {
     font-family: var(--font-custom-heading) !important;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: var(--font-custom-heading-weight);
     text-transform: uppercase;
     letter-spacing: var(--font-heading-letter-spacing);
-    color: var(--color-brand-dark);
+    color: #0F172A;
     line-height: var(--font-heading-line-height);
     margin: 0;
   }
@@ -141,11 +152,28 @@
   }
 
   .product-details-split__botanicals .product-details-split__botanical-card {
-    flex: 0 0 75%;
+    flex: 0 0 160px;
+    width: 160px;
     scroll-snap-align: start;
   }
 
+  .product-details-split__botanicals .product-details-split__botanical-image {
+    width: 160px;
+    height: 160px;
+    aspect-ratio: unset;
+  }
+
   @media screen and (min-width: 750px) {
+    .product-details-split__icon-label {
+    font-family: var(--font-custom-heading) !important;
+    font-size: 1.8rem;
+    font-weight: var(--font-custom-heading-weight);
+    text-transform: uppercase;
+    letter-spacing: var(--font-heading-letter-spacing);
+    color: var(--color-brand-dark);
+    line-height: var(--font-heading-line-height);
+    margin: 0;
+  }
     .product-details-split__botanicals {
       display: grid;
       grid-template-columns: repeat(3,1fr);
@@ -186,7 +214,7 @@
     font-size: 1.6rem;
     font-weight: var(--font-custom-ui-weight);
     line-height: var(--font-body-line-height);
-    color: var(--color-brand-dark);
+    color: #0F172A;
     margin: 0;
   }
 
