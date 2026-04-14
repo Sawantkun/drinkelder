@@ -2,6 +2,7 @@
 .terms-of-use__breadcrumb {
   border-bottom: 1px solid rgba(15, 23, 42, 0.1);
   padding: 8px var(--section-padding-h-sm);
+  box-sizing: border-box;
 }
 
 @media screen and (min-width: 750px) {
@@ -10,12 +11,17 @@
   }
 }
 
+@media screen and (min-width: 990px) {
+  .terms-of-use__breadcrumb {
+    padding-left: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
+    padding-right: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
+  }
+}
+
 .terms-of-use__breadcrumb-inner {
   display: flex;
   align-items: center;
   gap: 4px;
-  max-width: var(--page-width);
-  margin: 0 auto;
 }
 
 .terms-of-use__breadcrumb-link,
