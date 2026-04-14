@@ -31,7 +31,8 @@
 <style>
   header-drawer {
     justify-self: start;
-    margin-left: -1.2rem;
+    display: flex;
+    align-items: center;
   }
 
   {%- if section.settings.sticky_header_type == 'reduce-logo-size' -%}
@@ -165,6 +166,27 @@
     font-size: var(--font-nav-size);
     letter-spacing: var(--font-nav-letter-spacing);
     white-space: nowrap !important;
+    margin: 0;
+  }
+
+  /* Menu text label */
+  .header__menu-text {
+    font-family: var(--font-custom-body) !important;
+    font-weight: var(--font-custom-body-weight);
+    font-style: normal !important;
+    font-size: var(--font-nav-size);
+    letter-spacing: var(--font-nav-letter-spacing);
+    white-space: nowrap !important;
+    margin: 0;
+  }
+
+  /* Reset fixed dimensions for menu icon button to fit text */
+  .header__icon--menu {
+    width: auto !important;
+    height: auto !important;
+    min-width: unset !important;
+    min-height: unset !important;
+    padding: 0;
   }
 
   /* Discount modal */
@@ -400,7 +422,10 @@
         {%- endcase -%}
       {%- endfor -%}
 
-      <a href="{{ routes.search_url }}" class="header__menu-item list-menu__item link link--text focus-inset small-hide">
+      <a
+        href="{{ routes.search_url }}"
+        class="header__menu-item list-menu__item link link--text focus-inset small-hide"
+      >
         <p>Search</p>
       </a>
 

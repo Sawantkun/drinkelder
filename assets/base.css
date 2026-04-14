@@ -2758,6 +2758,10 @@ menu-drawer + .header__search {
 }
 
 @media screen and (max-width: 989px) {
+  .header__icon--cart-bag .header__icon-cart-label {
+  margin: 0;
+ font-size:16px;
+}
   .header .header__search {
     display: none !important;
   }
