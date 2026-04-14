@@ -81,8 +81,7 @@
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 1rem;
-    padding-left: 1.5rem;
-    margin-left: -1.5rem;
+    margin-left: -0.7rem;
     margin-right: -1.5rem;
     width: calc(100% + 3rem);
   }
@@ -237,4 +236,6 @@
   .testimonial-card__image-wrapper {
     margin-bottom: 1rem;
   }
+
+
 }

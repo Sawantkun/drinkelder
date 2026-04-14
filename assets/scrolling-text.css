@@ -135,6 +135,9 @@
       margin:0px !important;
     }
   @media screen and (max-width: 767px) {
+    .m-scrolling-promotion__subheading{
+      font-size:16px !important;
+    }
     .m-scrolling-promotion__heading {
       font-weight: 400;
         font-size: 31.25px !important;

@@ -241,3 +241,72 @@ details[open].menu-opening > .menu-drawer__submenu {
     transition: none !important;
   }
 }
+
+/* ── Theme fonts for mobile drawer ────────────────────── */
+.menu-drawer__menu-item,
+.menu-drawer__menu-item.link,
+.menu-drawer summary.menu-drawer__menu-item {
+  font-family: var(--font-custom-body) !important;
+  font-weight: var(--font-custom-body-weight);
+  font-style: normal !important;
+  font-size: var(--font-nav-size);
+  letter-spacing: var(--font-nav-letter-spacing);
+}
+
+.menu-drawer__close-button {
+  font-family: var(--font-custom-body) !important;
+  font-weight: var(--font-custom-body-weight);
+  font-style: normal !important;
+  font-size: var(--font-nav-size);
+  letter-spacing: var(--font-nav-letter-spacing);
+}
+
+.menu-drawer__account {
+  font-family: var(--font-custom-body) !important;
+  font-weight: var(--font-custom-body-weight);
+  font-style: normal !important;
+  font-size: var(--font-nav-size);
+  letter-spacing: var(--font-nav-letter-spacing);
+}
+
+/* ── Inline accordion submenu (no slide-over) ─────────── */
+/* Override the full-panel slide for marked <details> elements */
+.js .menu-drawer__details--inline > .menu-drawer__submenu {
+  position: static !important;
+  transform: none !important;
+  visibility: visible !important;
+  height: auto !important;
+  background-color: transparent !important;
+  z-index: 0 !important;
+  display: none !important;
+  transition: none !important;
+  overflow: visible !important;
+}
+
+/* Show inline when open (native [open] or JS menu-opening class) */
+.js .menu-drawer__details--inline[open] > .menu-drawer__submenu,
+.js details[open].menu-opening.menu-drawer__details--inline > .menu-drawer__submenu {
+  display: block !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* Hide back button — not needed for inline expand */
+.menu-drawer__details--inline .menu-drawer__close-button {
+  display: none !important;
+}
+
+/* Hide arrow icon on the summary row for inline items */
+.menu-drawer__details--inline > summary .svg-wrapper {
+  display: none !important;
+}
+
+/* Keep parent nav visible while an inline submenu is open */
+.js .has-submenu.submenu-open:has(.menu-drawer__details--inline.menu-opening) {
+  visibility: visible !important;
+}
+
+/* Indent inline submenu items */
+.menu-drawer__details--inline .menu-drawer__menu {
+  padding-left: 1.5rem;
+}
