@@ -305,7 +305,7 @@ product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.bu
 a.product__text {
   display: block;
   text-decoration: none;
-  color: rgba(var(--color-foreground), 0.75);
+  color: #0F172A;
 }
 
 .product__text.caption-with-letter-spacing {
@@ -1634,6 +1634,14 @@ a.product__text {
   .pdp-breadcrumb {
     padding-left: var(--section-padding-h-sm);
     padding-right: var(--section-padding-h-sm);
+  }
+  .product__text.caption-with-letter-spacing {
+    font-family: var(--font-custom-ui);
+    font-size: 1.6rem !important;
+    font-weight: var(--font-custom-ui-weight);
+    letter-spacing: 0;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 }
 

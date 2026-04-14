@@ -9,15 +9,23 @@
   /* The container that stays fixed while scrolling through the track */
   .manifesto-sticky-container {
     position: sticky;
-    top: 0;
+    top: 40px;
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     width: 100%;
-    padding: var(--section-padding-h-sm);
+    padding: 2- var(--section-padding-h-sm);
     box-sizing: border-box;
+  }
+
+  @media screen and (max-width: 749px) {
+    .manifesto-sticky-container {
+      top: 60px;
+      align-items: flex-start;
+      padding-top: 40px;
+    }
   }
 
   @media screen and (min-width: 750px) {
@@ -60,7 +68,7 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: var(--font-body-size);
+    font-size:22.5px;
     color: var(--color-brand-slate);
     margin: 0;
     line-height: 108%;
@@ -76,7 +84,7 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: var(--font-section-title-size-mobile);
+    font-size: 25px;
     color: var(--color-brand-dark);
     line-height: 108%;
 
@@ -117,7 +125,7 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: var(--font-section-title-size-mobile);
+    font-size: 25px;
     line-height: 1.25;
     letter-spacing: var(--font-heading-letter-spacing);
 
@@ -151,7 +159,7 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: var(--font-section-title-size-mobile);
+    font-size: 25px;
     color: var(--color-brand-dark);
     line-height: 108%;
     margin: 0;
@@ -167,7 +175,7 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size: var(--font-body-size);
+    font-size: 22.5px;
     color: var(--color-brand-slate);
     line-height: 108%;
     margin: 0;

@@ -242,7 +242,8 @@
    /* Mobile: reset image positioning to cover from top */
    @media screen and (max-width: 749px) {
      .plants__images{
-       transform:translateY(-50px)
+       transform:translateY(-50px);
+       margin-bottom: -80px;
      }
      #AboutUsPlants-{{ section.id }} .plants__img-col--left .plants__img-inner img,
      #AboutUsPlants-{{ section.id }} .plants__img-col--right .plants__img-inner img,
@@ -256,6 +257,7 @@
        display: block;
        object-fit: cover;
      }
+
    }
 {%- endstyle -%}
 
