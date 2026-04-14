@@ -160,6 +160,7 @@
 
 .testimonial-card__star--filled svg {
   fill: var(--color-brand-dark);
+  stroke: var(--color-brand-dark);
 }
 
 .testimonial-card__star--empty svg {

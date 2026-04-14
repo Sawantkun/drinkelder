@@ -71,6 +71,10 @@
   --desktop-margin-left-first-item: 0 !important;
 }
 
+.ingredient-showcase .slider--desktop:after {
+  padding-left: 0;
+}
+
 .ingredient-showcase__track.grid {
   display: flex !important;
   flex-wrap: nowrap;

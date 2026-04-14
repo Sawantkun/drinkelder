@@ -15,7 +15,7 @@
       "settings": {
         "announcement_text": "WhatsApp orders available in Mumbai. Quick delivery!",
         "link_text": "Order here.",
-        "phone_number": "49i395",
+        "phone_number": "919930304745",
         "background_color": "#FCF8F2",
         "text_color": "#475569",
         "link_color": "#121212",
@@ -208,11 +208,10 @@
         "floating_image_wWUXQq": {
           "type": "floating_image",
           "settings": {
-            "image": "shopify://shop_images/Frame_1618871646.png",
             "image_fit": true,
             "anchor_x": 30,
             "anchor_y":0,
-            "image_width_percent": 24,
+            "image_width_percent": 22,
             "image_width_mobile_percent": 44,
             "parallax_speed": 0.6,
             "z_index": 2,
@@ -223,11 +222,10 @@
         "floating_image_wTin6E": {
           "type": "floating_image",
           "settings": {
-            "image": "shopify://shop_images/Banner_2_in_1_-_Image_1_9661f28f-30e8-4991-8f2e-02bfdaa45e63.png",
             "image_fit": true,
             "anchor_x": 86,
             "anchor_y": 42,
-            "image_width_percent": 24,
+            "image_width_percent": 22,
             "image_width_mobile_percent": 44,
             "parallax_speed": 0.6,
             "z_index": 2,
@@ -238,7 +236,6 @@
         "floating_image_KU4NAf": {
           "type": "floating_image",
           "settings": {
-            "image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4.png_1.png",
             "image_fit": true,
             "anchor_x": 11,
             "anchor_y": 58,
@@ -253,11 +250,10 @@
         "floating_image_new": {
           "type": "floating_image",
           "settings": {
-            "image": "shopify://shop_images/Pack_SKUs.png",
             "image_fit": true,
             "anchor_x": 58,
             "anchor_y": 90,
-            "image_width_percent": 28,
+            "image_width_percent": 22,
             "image_width_mobile_percent": 44,
             "parallax_speed": 0.6,
             "z_index": 2,
@@ -269,13 +265,13 @@
       "block_order": [
         "floating_image_wWUXQq",
         "floating_image_wTin6E",
-        "floating_image_KU4NAf",
-        "floating_image_new"
+        "floating_image_new",
+        "floating_image_KU4NAf"
       ],
       "name": "Sticky parallax image",
       "settings": {
         "background_color": "#BCF569",
-        "section_height_vh": 180,
+        "section_height_vh": 110,
         "panel_min_vh": 100,
         "parallax_max_distance": 220,
         "heading_primary": "Refreshing first. Functional always.",
@@ -484,7 +480,6 @@
       "block_order": [
         "image_PKw9jj",
         "image_RzBHVT",
-        "image_W7cMVQ",
         "image_z47icF",
         "image_LyFRMw"
       ],

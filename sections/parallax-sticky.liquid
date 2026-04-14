@@ -7,11 +7,8 @@
 -%}
 
 {%- style -%}
-  {%- liquid
-    assign bg_color = '#BCF569'
-  -%}
   #ParallaxSticky-{{ section.id }} {
-    --parallax-sticky-bg: {{ bg_color }};
+    --parallax-sticky-bg: linear-gradient(to right, #E6FE52, #A7F175);
     --parallax-sticky-panel-min: {{ panel_min_vh }}vh;
     --parallax-text-align: {{ section.settings.text_alignment }};
     --content-z-index: {{ section.settings.content_z_index }};
@@ -33,8 +30,8 @@
     z-index: 20;
     pointer-events: none;
     box-shadow:
-      inset 0 0 60px 0 var(--color-brand-lime),
-      inset 0 0 80px 36px color-mix(in srgb, var(--color-brand-green) 90%, transparent);
+      inset 0 0 27px 36px var(--color-brand-green),
+      inset 0 0 5px 15px var(--color-brand-green);
   }
 
   #ParallaxSticky-{{ section.id }} .parallax-sticky__heading-line--primary {
@@ -54,11 +51,12 @@
     font-family: var(--font-custom-body) !important;
     font-size: var(--font-section-title-size);
     font-style: var(--font-custom-body-style);
-    font-weight: var(--font-custom-body-weight);
+    font-weight: 100;
     line-height: var(--font-heading-line-height);
     letter-spacing: var(--font-heading-letter-spacing);
     transform: rotate(-2.5deg);
     display: block;
+    margin-bottom:5px;
   }
 
 
@@ -114,8 +112,10 @@
 
     <div class="parallax-sticky__canvas">
       <div class="parallax-sticky__layers">
+        {%- assign floating_img_count = 0 -%}
         {%- for block in section.blocks -%}
           {%- if block.type == 'floating_image' -%}
+            {%- assign floating_img_count = floating_img_count | plus: 1 -%}
             {%- liquid
               assign img = block.settings.image
               assign anchor_x = block.settings.anchor_x
@@ -126,6 +126,28 @@
               assign z = block.settings.z_index
               assign rad = block.settings.border_radius
               assign use_cover = block.settings.image_fit
+              case floating_img_count
+                when 1
+                  assign fallback_aspect = '319 / 312'
+                  assign fallback_w = 319
+                  assign fallback_h = 312
+                when 2
+                  assign fallback_aspect = '319 / 249'
+                  assign fallback_w = 319
+                  assign fallback_h = 249
+                when 3
+                  assign fallback_aspect = '319 / 319'
+                  assign fallback_w = 319
+                  assign fallback_h = 319
+                when 4
+                  assign fallback_aspect = '249 / 249'
+                  assign fallback_w = 249
+                  assign fallback_h = 249
+                else
+                  assign fallback_aspect = '3 / 4'
+                  assign fallback_w = 600
+                  assign fallback_h = 800
+              endcase
             -%}
             <div
               class="parallax-sticky__float-outer"
@@ -139,7 +161,7 @@
                 {% if use_cover and img != blank %}
                   style="--float-aspect: {{ img.aspect_ratio }};"
                 {% elsif use_cover %}
-                  style="--float-aspect: 3 / 4;"
+                  style="--float-aspect: {{ fallback_aspect }};"
                 {% endif %}
               >
                 {%- if img != blank -%}
@@ -161,12 +183,15 @@
                       class: 'parallax-sticky__img'
                   }}
                 {%- else -%}
-                  <div
-                    class="parallax-sticky__placeholder"
-                    style="aspect-ratio: 3/4;background:rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;"
+                  {%- assign fallback_img = 'sticky-image' | append: floating_img_count | append: '.png' -%}
+                  <img
+                    src="{{ fallback_img | asset_url }}"
+                    alt="{{ shop.name }}"
+                    class="parallax-sticky__img"
+                    loading="{% if section.index == 1 and forloop.first %}eager{% else %}lazy{% endif %}"
+                    width="{{ fallback_w }}"
+                    height="{{ fallback_h }}"
                   >
-                    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
-                  </div>
                 {%- endif -%}
               </div>
             </div>

@@ -20,12 +20,29 @@ product-info {
   padding-left: 0;
 }
 
+/* Thumbnails overlaid at the bottom of the main image */
+@media screen and (min-width: 750px) {
+  media-gallery {
+    position: relative;
+    display: block;
+  }
+
+  .product--thumbnail .thumbnail-slider,
+  .product--thumbnail_slider .thumbnail-slider {
+    position: absolute;
+    bottom: 1.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: auto !important;
+    margin: 0 !important;
+  }
+}
+
 @media screen and (min-width: 750px) {
   .product__column-sticky {
     display: block;
-    position: sticky;
-    top: 7rem;
-    z-index: 2;
+    position: static;
   }
 
   .product--thumbnail .thumbnail-list {
@@ -2172,7 +2189,8 @@ product-info[id^='MainProduct-'] {
 }
 
 .variant-row__compare-price {
-  font-size: 1.6rem;
+  font-size: 1rem;
+  padding-right: 10px;
   font-weight: 400;
   color: var(--color-brand-dark);
   opacity: 0.6;
@@ -2311,6 +2329,7 @@ product-info[id^='MainProduct-'] .quantity__input {
   color: var(--color-brand-body);
   margin-top: 0.4rem;
 }
+
 
 /* ── Price item: BasierCircle, correct weight ────────────── */
 .product .price__regular .price-item--regular,

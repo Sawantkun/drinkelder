@@ -25,18 +25,9 @@
     background-size: cover;
     background-position: {{ section.settings.image_position }};
     background-repeat: no-repeat;
-  }
-
-  /* Gradient glow as pseudo-element so the card stacks above it */
-  #ImageBannerProduct-{{ section.id }} .banner__media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
     box-shadow:
       inset 0 0 60px 0 var(--color-brand-lime),
-      inset 0 0 80px 36px color-mix(in srgb, var(--color-brand-green) 90%, transparent);
+      inset 0 0 80px 36px var(--color-brand-green);
   }
 
   @media screen and (max-width: 749px) {
@@ -367,10 +358,10 @@
                 <div class="banner__card-price">
                   {%- if product.compare_at_price > product.price -%}
                     <span class="banner__card-price-compare">
-                      {{- product.compare_at_price | money_without_trailing_zeros -}}
+                      ₹{{- product.compare_at_price | money_without_currency -}}
                     </span>
                   {%- endif -%}
-                  <span class="banner__card-price-current">{{ product.price | money_without_trailing_zeros }}</span>
+                  <span class="banner__card-price-current">₹{{ product.price | money_without_currency }}</span>
                 </div>
               {%- endif -%}
             </div>

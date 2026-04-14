@@ -167,8 +167,10 @@
     font-family: var(--font-custom-ui);
     font-size: 14px;
     line-height: var(--font-body-line-height);
-    color: var(--color-brand-slate);
+    color: #94A3B8;
     margin: 0;
+    line-height:138%;
+    font-weight:400;
   }
 
   /* Social icons row: 32px icons, 40px gap between — matches Figma icon spacing */
@@ -704,11 +706,6 @@
     <div class="elder-footer__bottom">
       <div class="elder-footer__copyright">{{ section.settings.copyright_text | default: '©2026 Zenzove Ventures Pvt. Ltd. All Rights Reserved.' }}</div>
       <div class="elder-footer__trademark">{{ section.settings.trademark_text | default: 'Elder™ is a registered trademark.' }}</div>
-      <div class="elder-footer__legal-links">
-        <a href="/pages/privacy-policy" class="elder-footer__legal-link">Privacy Policy</a>
-        <a href="/pages/returns-refunds-policy" class="elder-footer__legal-link">Returns &amp; Refunds</a>
-        <a href="/pages/shipping-policy" class="elder-footer__legal-link">Shipping Policy</a>
-      </div>
     </div>
   </div>
 </footer>
