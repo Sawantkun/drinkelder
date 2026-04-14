@@ -205,7 +205,7 @@ product-info {
   flex: 0 0 100%;
   padding: 0;
   margin: 0 0 1.2rem 0;
-  max-width: 44rem;
+  max-width: 100%;
   min-width: fit-content;
   border: none;
 }
@@ -228,6 +228,8 @@ product-info {
 
 /* PDP: Add to Cart / Sold Out — matches hero "Explore The Range" button */
 product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button {
+  width: 100%;
+  display: flex;
   background-color: var(--color-brand-lime);
   color: #1a1a1a;
   border-radius: 4px;
@@ -354,7 +356,7 @@ a.product__text {
 
 @media screen and (min-width: 750px) {
   .product__info-container {
-    max-width: 60rem;
+    max-width: 100%;
   }
 
   .product__info-container .price--on-sale .price-item--regular {
@@ -429,7 +431,8 @@ a.product__text {
 }
 
 .product-form__buttons {
-  max-width: 44rem;
+  max-width: 100%;
+  width: 100%;
 }
 
 .product-form__quantity-add-row .product-form__buttons .shopify-payment-button {
@@ -441,7 +444,7 @@ a.product__text {
   flex-wrap: nowrap;
   gap: 1rem;
   align-items: stretch;
-  max-width: 44rem;
+  max-width: 100%;
   width: 100%;
 }
 
@@ -449,7 +452,8 @@ a.product__text {
   flex: 0 0 auto;
 }
 
-.product-form__quantity-add-row .product-form {
+.product-form__quantity-add-row .product-form,
+.product-form__quantity-add-row > div {
   flex: 1 1 0%;
   min-width: 0;
   margin: 0;
@@ -2025,13 +2029,17 @@ product-info[id^='MainProduct-'] {
 }
 
 /* ── Remove width caps from form buttons + quantity row ── */
-.product-form__buttons {
-  max-width: none;
+.product-form__quantity-add-row {
+  gap: 0.8rem;
 }
 
-.product-form__quantity-add-row {
-  max-width: none;
-  gap: 0.8rem;
+/* ── Bleed variant picker + CTA row to wrapper right edge ── */
+@media screen and (min-width: 750px) {
+  .product .product-form__input--pill,
+  .product-form__input.product-form__quantity {
+    margin-right: -4.55rem;
+    width: calc(100% + 4.55rem);
+  }
 }
 
 /* ── Variant picker: full-width row style ─────────────── */
