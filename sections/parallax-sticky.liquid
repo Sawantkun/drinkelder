@@ -70,6 +70,7 @@
     letter-spacing: var(--font-body-letter-spacing);
     font-style: normal !important;
     margin:4rem auto 2rem;
+    max-width:300px;
   }
 
   #ParallaxSticky-{{ section.id }} .parallax-sticky__link {
@@ -93,6 +94,16 @@
   }
 
   @media screen and (min-width: 750px) {
+    #ParallaxSticky-{{ section.id }} .parallax-sticky__text p{
+    color: var(--color-brand-dark);
+    font-family: var(--font-custom-ui) !important;
+    font-size: var(--font-ui-size);
+    line-height: var(--font-body-line-height);
+    font-weight: var(--font-custom-ui-weight);
+    letter-spacing: var(--font-body-letter-spacing);
+    font-style: normal !important;
+    margin:4rem auto 2rem;
+  }
     #ParallaxSticky-{{ section.id }} .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;

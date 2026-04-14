@@ -139,6 +139,12 @@
     }
 
     @media screen and (max-width: 749px) {
+      #shopify-section-{{ section.id }} .manual-product-showcase__card-title {
+      letter-spacing:1% !important;
+    }
+      #shopify-section-{{ section.id }} .manual-product-showcase__flavor {
+      letter-spacing:0% !important;
+    }
          #shopify-section-{{ section.id }} .manual-product-showcase__flavor {
       max-width:100px
     }
@@ -318,6 +324,9 @@
 
     {%- if balance_row -%}
       @media screen and (max-width: 749px) {
+
+
+    
         #shopify-section-{{ section.id }} .manual-product-showcase__grid--balance-row {
           justify-content: center;
         }
