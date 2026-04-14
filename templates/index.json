@@ -213,7 +213,7 @@
             "anchor_y":0,
             "image_width_percent": 22,
             "image_width_mobile_percent": 44,
-            "parallax_speed": 0.6,
+            "parallax_speed": 0.4,
             "z_index": 2,
             "border_radius": 0,
             "drop_shadow": false
@@ -241,7 +241,7 @@
             "anchor_y": 58,
             "image_width_percent": 22,
             "image_width_mobile_percent": 44,
-            "parallax_speed": 0.6,
+            "parallax_speed": 0.9,
             "z_index": 3,
             "border_radius": 0,
             "drop_shadow": false
@@ -255,7 +255,7 @@
             "anchor_y": 90,
             "image_width_percent": 22,
             "image_width_mobile_percent": 44,
-            "parallax_speed": 0.6,
+            "parallax_speed": 0.8,
             "z_index": 2,
             "border_radius": 0,
             "drop_shadow": false

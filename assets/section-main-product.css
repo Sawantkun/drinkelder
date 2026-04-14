@@ -20,13 +20,26 @@ product-info {
   padding-left: 0;
 }
 
-/* Thumbnails overlaid at the bottom of the main image */
+/* Left column sticky + thumbnails overlaid at bottom of image */
 @media screen and (min-width: 750px) {
+  /* Left column (media-gallery) is sticky */
   media-gallery {
-    position: relative;
+    position: sticky;
+    top: 7rem;
     display: block;
   }
 
+  /* Right column info container must NOT be sticky */
+  .product__info-container.product__column-sticky {
+    position: static;
+  }
+
+  /* Wrapper around GalleryViewer + GalleryThumbnails is the containing block */
+  .product__media-viewer-wrap {
+    position: relative;
+  }
+
+  /* Thumbnails absolutely positioned at the bottom inside the image wrapper */
   .product--thumbnail .thumbnail-slider,
   .product--thumbnail_slider .thumbnail-slider {
     position: absolute;
@@ -40,14 +53,15 @@ product-info {
 }
 
 @media screen and (min-width: 750px) {
-  .product__column-sticky {
+  /* Only non-media-gallery elements with product__column-sticky stay static */
+  .product__info-container.product__column-sticky,
+  product-info.product__column-sticky {
     display: block;
     position: static;
   }
 
   .product--thumbnail .thumbnail-list {
     padding-right: var(--media-shadow-horizontal-offset);
-    min-height: 100vh;
   }
 
   .product__info-wrapper {
@@ -483,6 +497,7 @@ a.product__text {
     margin-right: calc(-1 * var(--section-padding-h-sm));
     margin-bottom: 3rem;
     width: calc(100% + (2 * var(--section-padding-h-sm)));
+    scroll-padding-left: 0;
   }
 
   .product__media-wrapper slider-component:not(.thumbnail-slider--no-slide) {
@@ -504,7 +519,7 @@ a.product__text {
   }
 
   .product__media-list .product__media-item {
-    width: calc(100% - 3rem - var(--grid-mobile-horizontal-spacing));
+    width: 100%;
   }
 
   .product--mobile-columns .product__media-item {
@@ -1050,9 +1065,20 @@ a.product__text {
     width: 100%;
   }
 
+  .product__media-viewer-wrap {
+    position: relative;
+  }
+
   .thumbnail-slider {
     display: flex;
     align-items: center;
+    position: absolute;
+    bottom: 1.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: auto !important;
+    margin: 0 !important;
   }
 
   .thumbnail-slider .thumbnail-list.slider {
@@ -2123,6 +2149,28 @@ product-info[id^='MainProduct-'] {
   .product .product-form__input--pill input[type='radio'] + label {
     padding: 1.2rem 1.4rem;
     gap: 0.6rem;
+    align-items: center;
+  }
+
+  /* Stack prices vertically on mobile so nothing overflows */
+  .variant-row__price {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  .variant-row__compare-price {
+    padding-right: 0;
+    font-size: 1rem;
+  }
+
+  .variant-row__current-price {
+    font-size: 1.4rem;
+  }
+
+  /* Hide BEST VALUE text on mobile — too wide */
+  .variant-row__best-value {
+    display: none;
   }
   .product-details-split__list li{
     font-size:16px;
