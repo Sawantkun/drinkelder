@@ -258,45 +258,38 @@
       const track = wrapper.querySelector('.manifesto__words-track');
       if (!track || !container) return;
 
-      // Track has words doubled — one set height = half the total track height
       const oneSetHeight = track.offsetHeight / 2;
-
-      // Lock the container to show exactly one set of words
       container.style.height = `${oneSetHeight}px`;
+
+      const updateWords = (translateY) => {
+        const words = track.querySelectorAll('.manifesto__word');
+        words.forEach((word) => {
+          const bgOffset = translateY - word.offsetTop;
+          word.style.setProperty('--bg-offset', `${bgOffset}px`);
+          word.style.setProperty('--set-height', `${oneSetHeight}px`);
+        });
+      };
 
       const handleScroll = () => {
         const rect = wrapper.getBoundingClientRect();
         const totalTravel = wrapper.offsetHeight - window.innerHeight;
         const scrollDistance = -rect.top;
 
-        if (scrollDistance <= 0) {
-          track.style.transform = 'translateY(0)';
-          return;
+        let translateY = 0;
+        if (scrollDistance > 0) {
+          const progress = Math.min(scrollDistance / totalTravel, 1);
+          translateY = progress * oneSetHeight;
         }
 
-        // 1 cycle complete — hold at end; section unpins naturally
-        if (scrollDistance >= totalTravel) {
-          track.style.transform = `translateY(-${oneSetHeight}px)`;
-          return;
-        }
-
-        // Map scroll progress → translateY from 0 to -oneSetHeight
-        const progress = scrollDistance / totalTravel;
-        const translateY = progress * oneSetHeight;
-        
         track.style.transform = `translateY(-${translateY}px)`;
-        
-        // Update each word's color based on its own position in the track
-        const words = track.querySelectorAll('.manifesto__word');
-        words.forEach((word) => {
-          // The background should stay 'fixed' relative to the container.
-          // Since the track moves by -translateY, the background must move by +translateY
-          // but each word also has its own offsetTop.
-          const bgOffset = translateY - word.offsetTop;
-          word.style.setProperty('--bg-offset', `${bgOffset}px`);
-          word.style.setProperty('--set-height', `${oneSetHeight}px`);
-        });
+        updateWords(translateY);
       };
+
+      window.addEventListener('resize', () => {
+        const newSetHeight = track.offsetHeight / 2;
+        container.style.height = `${newSetHeight}px`;
+        handleScroll();
+      });
 
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
