@@ -1624,8 +1624,7 @@ a.product__text {
   width: 100%;
   background-color: transparent;
   border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-  padding-top: 8px;
-  padding-bottom: 8px;
+
   padding-left: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
   padding-right: max(var(--section-padding-h), calc((100% - var(--page-width)) / 2 + var(--section-padding-h)));
   box-sizing: border-box;
@@ -1645,7 +1644,7 @@ a.product__text {
   gap: 8px;
   list-style: none;
   margin: 0;
-  padding: 8px 0 !important;
+  padding: 8px 2px !important;
 }
 
 .pdp-breadcrumb__item {
