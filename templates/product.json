@@ -400,7 +400,7 @@
       "type": "image-banner-with-product",
       "name": "Image Banner with Product",
       "settings": {
-        "image": "shopify://shop_images/Banner_2_in_1_-_Image_1.png",
+        "image": "",
         "image_position": "center center",
         "heading": "Whatever the moment, Elder fits right in.",
         "subheading": "At work, after movement, with food, between meetings, alone or with friends.",
