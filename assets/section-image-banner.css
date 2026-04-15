@@ -12,7 +12,7 @@
 .banner__text p{
   font-family: var(--font-custom-body) !important;
   font-weight:200 !important;
-  font-size:31.5px !important;
+  font-size:31.25px !important;
   letter-spacing: 1%;
   line-height: 120%;
 }

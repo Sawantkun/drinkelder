@@ -1772,7 +1772,7 @@ a.product__text {
   font-size: 1.6rem;
   font-weight: 500;
   line-height: var(--font-heading-line-height);
-  color: #0F172A;
+  color: #0F1015;
 }
 
 .product__accordion .summary__title .svg-wrapper {
@@ -2200,8 +2200,8 @@ product-info[id^='MainProduct-'] {
   }
 
   .variant-row__compare-price {
-    padding-right: 0;
-    font-size: 1rem;
+    padding-right: 0  !important;
+    font-size: 16px;
   }
 
   .variant-row__current-price {
@@ -2212,10 +2212,9 @@ product-info[id^='MainProduct-'] {
   .variant-row__best-value {
     display: none;
   }
-  .product-details-split__list li{
-    font-size:16px;
-  }
+ 
   .product-details-split__icon-label{
+    color: #0F172A;
     font-size:16px;
   }
   .product__description.rte > p:first-child > strong,
@@ -2277,7 +2276,7 @@ product-info[id^='MainProduct-'] {
 }
 
 .variant-row__compare-price {
-  font-size: 1rem;
+  font-size: 16px;
   padding-right: 10px;
   font-weight: 400;
   color: var(--color-brand-dark);

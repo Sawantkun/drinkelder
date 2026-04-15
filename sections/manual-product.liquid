@@ -139,12 +139,8 @@
     }
 
     @media screen and (max-width: 749px) {
-      #shopify-section-{{ section.id }} .manual-product-showcase__card-title {
-      letter-spacing:1% !important;
-    }
-      #shopify-section-{{ section.id }} .manual-product-showcase__flavor {
-      letter-spacing:0% !important;
-    }
+
+
          #shopify-section-{{ section.id }} .manual-product-showcase__flavor {
       max-width:100px
     }
@@ -268,8 +264,9 @@
       font-weight: var(--font-custom-heading-weight);
       font-style: normal;
       text-transform: uppercase;
-      letter-spacing: var(--font-heading-letter-spacing);
+      letter-spacing:1% !important;
       font-size: 39px;
+      color:#0F172A;
       line-height: var(--font-heading-line-height);
       margin: 0 0 0.5rem;
     }
@@ -278,9 +275,10 @@
       font-family: var(--font-custom-ui) !important;
       font-weight: var(--font-custom-ui-weight);
       text-transform: uppercase;
-      letter-spacing: var(--font-nav-letter-spacing);
+      letter-spacing: 0% ;
       font-size: var(--font-ui-size);
       line-height: 100%;
+      color:#0F172A;
       margin: 0 0 0.75rem;
       opacity: 0.95;
     }
