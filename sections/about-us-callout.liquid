@@ -85,7 +85,14 @@
     }
   }
 
-  @media screen and (min-width: 750px) {
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    #AboutUsCallout-{{ section.id }} .callout__heading {
+      white-space: normal;
+      font-size: 61px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
     #AboutUsCallout-{{ section.id }} .callout__heading {
       font-size: 92px;
     }

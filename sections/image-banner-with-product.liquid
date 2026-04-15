@@ -15,6 +15,23 @@
     overflow: hidden;
   }
 
+  /* Glow: pseudo-element sits above the <img> child (z-index 1) but is transparent
+     in the centre — only the inset box-shadow edges are visible.
+     opacity and background must be explicit to override the global
+     .banner__media::after rule in section-image-banner.css (opacity:0, bg:#000) */
+  #ImageBannerProduct-{{ section.id }} .banner__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: transparent;
+    opacity: 1;
+    box-shadow:
+      inset 0 0 60px 0 var(--color-brand-lime),
+      inset 0 0 80px 36px var(--color-brand-green);
+  }
+
   /* ── Desktop: <img> with object-fit: cover (scale crop) ── */
   #ImageBannerProduct-{{ section.id }} picture {
     position: absolute;
@@ -31,17 +48,6 @@
     object-position: {{ section.settings.image_position }};
     z-index: 0;
     display: block;
-  }
-
-  /* Glow overlay — sits above the image, below the content */
-  #ImageBannerProduct-{{ section.id }} .banner__glow-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    box-shadow:
-      inset 0 0 60px 0 var(--color-brand-lime),
-      inset 0 0 80px 36px var(--color-brand-green);
   }
 
   /* ── Mobile: CSS background (same approach as about-us-hero) ── */
@@ -67,9 +73,14 @@
       {%- endif -%}
     }
 
-    /* Hide the <img> and glow overlay — CSS bg + box-shadow handle both on mobile */
-    #ImageBannerProduct-{{ section.id }} picture,
-    #ImageBannerProduct-{{ section.id }} .banner__glow-overlay {
+    /* Hide the <img> on mobile — CSS bg + box-shadow handle both */
+    #ImageBannerProduct-{{ section.id }} picture {
+      display: none;
+    }
+
+    /* ::after is only needed on desktop to sit above the <img> child;
+       on mobile the direct box-shadow on .banner__media is sufficient */
+    #ImageBannerProduct-{{ section.id }} .banner__media::after {
       display: none;
     }
   }
@@ -366,9 +377,6 @@
         >
       {%- endif -%}
     </picture>
-
-    <!-- Glow overlay -->
-    <div class="banner__glow-overlay" aria-hidden="true"></div>
 
     <div class="banner__content">
       <!-- Heading block -->

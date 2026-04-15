@@ -14,14 +14,17 @@
   word-break: normal;
 }
 
-@media screen and (max-width: 749px) {
-  .rich-text__heading {
-    font-size: var(--font-section-title-size-mobile);
-  }
+@media screen and (max-width: 989px) {
   .rich-text__heading--nowrap {
     white-space: normal;
     overflow-wrap: break-word;
     word-break: normal;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .rich-text__heading {
+    font-size: var(--font-section-title-size-mobile);
   }
 
   .rich-text__wrapper--about-us {
