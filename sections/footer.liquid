@@ -90,7 +90,7 @@
     font-size: 22.5px;
     font-weight: var(--font-custom-heading-weight);
     text-transform: uppercase;
-    letter-spacing: var(--font-heading-letter-spacing);
+    letter-spacing: var(--font-nav-letter-spacing);
     line-height: var(--font-heading-line-height);
     color: #fff;
     margin: 0;
@@ -568,7 +568,7 @@
           </div>
 
           <div class="elder-footer__contact-heading">
-            {{ section.settings.contact_heading | default: 'Collaborations<br>Bulk Orders<br>Questions or Concerns' }}
+            {{ section.settings.contact_heading | default: 'Collaborations, bulk orders, questions or concerns' }}
           </div>
 
           <div class="elder-footer__contact-links">
@@ -682,7 +682,7 @@
         </div>
 
         <div class="elder-footer__contact-heading">
-          {{ section.settings.contact_heading | default: 'Collaborations<br>Bulk Orders<br>Questions or Concerns' }}
+          {{ section.settings.contact_heading | default: 'Collaborations, bulk orders, questions or concerns' }}
         </div>
 
         <div class="elder-footer__contact-links">
@@ -900,7 +900,7 @@
     {
       "type": "html",
       "id": "contact_heading",
-      "default": "Collaborations<br>Bulk Orders<br>Questions or Concerns",
+      "default": "Collaborations, bulk orders, questions or concerns",
       "label": "Contact Heading (HTML allowed)"
     },
     {

@@ -27,6 +27,74 @@ if (!customElements.get('product-form')) {
         this.submitButton.classList.add('loading');
         this.querySelector('.loading__spinner').classList.remove('hidden');
 
+        const packCheckboxes = Array.from(document.querySelectorAll('[data-pack-checkbox]')).filter(cb => cb.form === this.form && cb.checked);
+
+        if (packCheckboxes.length > 0) {
+          const sectionsToRender = this.cart ? this.cart.getSectionsToRender().map((s) => s.id) : [];
+          if (this.cart) this.cart.setActiveElement(document.activeElement);
+
+          const quantity = this.form.elements['quantity']?.value || 1;
+          const payload = {
+            items: Array.from(packCheckboxes).map((cb) => ({
+              id: parseInt(cb.dataset.variantId),
+              quantity: 1,
+            })),
+          };
+          if (sectionsToRender.length) {
+            payload.sections = sectionsToRender;
+            payload.sections_url = window.location.pathname;
+          }
+
+          const config = fetchConfig('javascript');
+          config.headers['X-Requested-With'] = 'XMLHttpRequest';
+          config.body = JSON.stringify(payload);
+
+          fetch(`${routes.cart_add_url}`, config)
+            .then((response) => response.text())
+            .then((text) => {
+              let response;
+              try {
+                response = JSON.parse(text);
+              } catch (e) {
+                this.handleErrorMessage(window.cartStrings?.error || 'Could not add to cart. Please try again.');
+                return;
+              }
+              if (response.status) {
+                publish(PUB_SUB_EVENTS.cartError, {
+                  source: 'product-form',
+                  productVariantId: payload.items[0]?.id,
+                  errors: response.errors || response.description,
+                  message: response.message,
+                });
+                this.handleErrorMessage(response.description);
+                return;
+              } else if (!this.cart) {
+                window.location = window.routes.cart_url;
+                return;
+              }
+              this.error = false;
+              publish(PUB_SUB_EVENTS.cartUpdate, {
+                source: 'product-form',
+                productVariantId: payload.items[0]?.id,
+                cartData: response,
+              });
+              CartPerformance.measure('add:paint-updated-sections', () => {
+                this.cart.renderContents(response);
+              });
+            })
+            .catch((e) => {
+              console.error(e);
+              this.handleErrorMessage(window.cartStrings?.error || 'Could not add to cart. Please try again.');
+            })
+            .finally(() => {
+              this.submitButton.classList.remove('loading');
+              this.submitButton.removeAttribute('aria-disabled');
+              if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
+              this.querySelector('.loading__spinner').classList.add('hidden');
+            });
+          return;
+        }
+
         const config = fetchConfig('javascript');
         config.headers['X-Requested-With'] = 'XMLHttpRequest';
         delete config.headers['Content-Type'];

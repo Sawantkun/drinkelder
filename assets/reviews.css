@@ -22,7 +22,7 @@
   font-weight: var(--font-custom-heading-weight);
   font-size: 39.06px;
   line-height: var(--font-heading-line-height);
-  letter-spacing: -1%;
+  letter-spacing: 0%;
 }
 
 @media screen and (max-width: 749px) {

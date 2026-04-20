@@ -38,11 +38,11 @@
         "icon_1_image": "shopify://shop_images/Component_1.svg",
         "icon_1_label": "Real Juice & Natural Flavours",
         "icon_2_image": "shopify://shop_images/Component_1_1.svg",
-        "icon_2_label": "LOW CAL <20",
+        "icon_2_label": "LOW CAL <br/> <20",
         "icon_3_image": "shopify://shop_images/Component_1_2.svg",
-        "icon_3_label": "No Added Sugar",
+        "icon_3_label": "No Added <br/> Sugar",
         "icon_4_image": "shopify://shop_images/Component_1_3.svg",
-        "icon_4_label": "No Added Caffeine",
+        "icon_4_label": "No Added <br/> Caffeine",
         "quote": "\"A drink you want to reach for, not something you have to think about.\""
       }
     },

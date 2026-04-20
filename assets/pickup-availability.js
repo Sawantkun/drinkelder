@@ -27,9 +27,14 @@ if (!customElements.get('pickup-availability')) {
             const sectionInnerHTML = new DOMParser()
               .parseFromString(text, 'text/html')
               .querySelector('.shopify-section');
+            if (!sectionInnerHTML) {
+              this.innerHTML = '';
+              this.removeAttribute('available');
+              return;
+            }
             this.renderPreview(sectionInnerHTML);
           })
-          .catch((e) => {
+          .catch(() => {
             const button = this.querySelector('button');
             if (button) button.removeEventListener('click', this.onClickRefreshList);
             this.renderError();

@@ -2,7 +2,7 @@
   .manifesto-wrapper {
     position: relative;
     /* Height creates the 'scroll travel' for the transition */
-    height: 350vh;
+    height: 200vh;
     background: linear-gradient(to bottom, rgb(var(--color-background)) 0%, var(--color-brand-cream) 100%);
   }
 
@@ -16,14 +16,14 @@
     justify-content: center;
     overflow: hidden;
     width: 100%;
-    padding: 2- var(--section-padding-h-sm);
+    padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
     box-sizing: border-box;
   }
 
   @media screen and (max-width: 749px) {
     .manifesto-sticky-container {
       align-items: center;
-      padding-top: 40px;
+      padding: var(--section-padding-v-sm) var(--section-padding-h-sm);
     }
   }
 
@@ -67,7 +67,7 @@
     font-family: var(--font-custom-heading) !important;
     font-style: normal;
     font-weight: var(--font-custom-heading-weight);
-    font-size:22.5px;
+    font-size: 22.5px;
     color: var(--color-brand-slate);
     margin: 0;
     line-height: 108%;
@@ -137,7 +137,9 @@
     background-size: 100% var(--set-height, 400px);
     background-repeat: repeat-y;
     background-position: 0 var(--bg-offset, 0px);
-    transition: opacity 0.3s ease;
+
+    transform-origin: center center;
+    transition: transform 0.12s ease;
   }
 
   @media screen and (min-width: 750px) {
@@ -194,6 +196,7 @@
     color: var(--color-brand-dark);
     margin: 0;
     width: 100%;
+    letter-spacing: var(--font-nav-letter-spacing);
   }
 
   @media screen and (min-width: 750px) {
@@ -228,7 +231,9 @@
             {%- endfor -%}
             {%- comment -%}Duplicate set for seamless loop{%- endcomment -%}
             {%- for word in words -%}
-              <p class="manifesto__word" data-word-index="{{ words.size | plus: forloop.index0 }}" aria-hidden="true">{{ word | strip | escape }}</p>
+              <p class="manifesto__word" data-word-index="{{ words.size | plus: forloop.index0 }}" aria-hidden="true">
+                {{ word | strip | escape }}
+              </p>
             {%- endfor -%}
           </div>
         </div>
@@ -270,10 +275,22 @@
 
       const updateWords = (translateY) => {
         const words = track.querySelectorAll('.manifesto__word');
+        const containerH = container.offsetHeight;
+        const containerCenter = containerH / 2;
+
         words.forEach((word) => {
           const bgOffset = translateY - word.offsetTop;
           word.style.setProperty('--bg-offset', `${bgOffset}px`);
           word.style.setProperty('--set-height', `${oneSetHeight}px`);
+
+          const wordVisualCenter = word.offsetTop - translateY + word.offsetHeight / 2;
+          const dist = Math.abs(wordVisualCenter - containerCenter);
+          const t = Math.min(dist / (containerH * 0.42), 1);
+
+          const scale = 1.18 - 0.28 * t; // 1.18 at center → 0.90 at edge
+
+          word.style.transform = `scale(${scale.toFixed(3)})`;
+          word.style.opacity = '';
         });
       };
 

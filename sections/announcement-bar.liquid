@@ -12,7 +12,7 @@
   .announcement-bar__message span,
   .announcement-bar__message .h5 {
     font-family: var(--font-custom-body) !important;
-    font-weight: 400;
+    font-weight: 300;
     font-style: normal;
     font-size: 14px;
     letter-spacing: 1%;
@@ -67,8 +67,8 @@
           {%- endif -%}
           <div class="announcement-bar__message h5">
             <p style="margin: 0;">
-  {{ section.blocks.first.settings.text | escape }}
-</p>
+              {{ section.blocks.first.settings.text | escape }}
+            </p>
             {%- if section.blocks.first.settings.link != blank -%}
               {{- 'icon-arrow.svg' | inline_asset_content -}}
             {%- endif -%}
@@ -214,13 +214,13 @@
       "unit": "s",
       "label": "t:sections.announcement-bar.settings.change_slides_speed.label",
       "default": 5
-    },    
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-4"
-    },  
+    },
     {
       "type": "checkbox",
       "id": "show_line_separator",
@@ -233,8 +233,8 @@
     },
     {
       "type": "paragraph",
-         "content": "t:sections.announcement-bar.settings.paragraph.content"
-    },             
+      "content": "t:sections.announcement-bar.settings.paragraph.content"
+    },
     {
       "type": "checkbox",
       "id": "show_social",

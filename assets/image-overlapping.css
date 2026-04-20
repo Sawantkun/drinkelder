@@ -30,7 +30,7 @@
 /* Background image */
 .product-reveal-banner__bg-image {
   position: absolute;
-  inset: 0;
+  inset:0;
   z-index: 0;
 }
 
@@ -38,7 +38,7 @@
   width: 100%;
   height: 100%;
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
   object-fit: cover;
   object-position: center center;
@@ -54,87 +54,40 @@
   pointer-events: none;
 }
 
-/* ── Main content: full height, space-between ── */
+/* ── Main content: full height, vertically centred ── */
 .product-reveal-banner__content {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   height: 100%;
   width: 100%;
 }
 
-/* ── Top: header + discovery (grows to fill) ── */
+/* ── Single centred container ── */
 .product-reveal-banner__top {
   flex: 1 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
+  justify-content: center;
   max-width: 480px;
   width: 100%;
-  padding: 48px 16px 80px;
+  padding: 80px 16px 0px;
   box-sizing: border-box;
   min-height: 0;
 }
 
-@media screen and (min-width: 750px) {
-  .product-reveal-banner__top {
-    gap: 80px;
-    padding: 80px 24px 120px;
-  }
-}
-
-/* ── Header: "Not sure where to start?" + italic subtitle ── */
-.product-reveal-banner__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.product-reveal-banner__heading {
-  font-family: var(--font-custom-heading) !important;
-  font-weight: var(--font-custom-heading-weight);
-  font-style: normal;
-  font-size: 31.25px;
-  line-height: var(--font-heading-line-height);
-  color: #ffffff;
-  margin: 0;
-  white-space: nowrap;
-}
-
-@media screen and (min-width: 750px) {
-  .product-reveal-banner__heading {
-    font-size: 48.83px;
-  }
-}
-
-.product-reveal-banner__subheading {
-  font-family: var(--font-custom-body) !important;
-  font-weight: var(--font-custom-body-weight);
-  font-style: var(--font-custom-body-style);
-  font-size: 16px;
-  line-height: var(--font-body-line-height);
-  color: #FFFFFFCC;
-  margin: 0;
-}
-
-@media screen and (min-width: 750px) {
-  .product-reveal-banner__subheading {
-    font-size: 20px;
-  }
-}
-
-/* ── Discovery: badge + product title + description ── */
+/* ── Discovery: badge + title + description/price/CTA ── */
 .product-reveal-banner__discovery {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  max-width: 320px;
+  width: 100%;
   text-align: center;
 }
 
@@ -145,9 +98,7 @@
   justify-content: center;
   padding: 6px 12px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--color-brand-lime) 10%, transparent);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(230, 254, 82, 0.15);
   font-family: var(--font-custom-heading);
   font-weight: var(--font-custom-heading-weight);
   font-style: normal;
@@ -178,6 +129,16 @@
     font-size: 61.04px;
     line-height: var(--font-heading-line-height);
   }
+  .product-reveal-banner__bg-image img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  object-fit: cover;
+  object-position: center -620px;
+  max-width: none;
+}
 }
 
 /* Product description */
@@ -199,22 +160,15 @@
   }
 }
 
-/* ── Bottom: price + CTA (sticks to bottom) ── */
+/* ── Bottom: description + price + CTA ── */
 .product-reveal-banner__bottom {
-  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
   width: 100%;
-  padding: 16px;
+  padding: 0px 24px 0;
   box-sizing: border-box;
-}
-
-@media screen and (min-width: 750px) {
-  .product-reveal-banner__bottom {
-    padding: 24px;
-  }
 }
 
 /* Price */
@@ -226,6 +180,7 @@
   line-height: var(--font-heading-line-height);
   text-transform: uppercase;
   color: #ffffff;
+  padding-top:8px;
   display: flex;
   align-items: center;
   margin: 0;

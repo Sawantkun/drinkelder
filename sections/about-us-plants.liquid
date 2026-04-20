@@ -51,9 +51,10 @@
      font-family: var(--font-custom-heading) !important;
      font-style: normal;
      font-weight: var(--font-custom-heading-weight);
-     font-size: var(--font-hero-heading-size-mobile);
+     font-size: 31.25px;
      line-height: var(--font-heading-line-height);
      color: var(--color-brand-dark);
+     letter-spacing: 0;
      margin: 0;
      width: 100%;
    }
@@ -87,7 +88,7 @@
      font-weight: var(--font-custom-body-weight);
      font-size: var(--font-body-size-mobile);
      line-height: var(--font-body-line-height);
-     letter-spacing: var(--font-body-letter-spacing);
+     letter-spacing: var(--font-nav-letter-spacing);
      color: var(--color-brand-body);
      margin: 0;
      width: 100%;
@@ -176,7 +177,7 @@
 
    /* Left: leans right (CW), pulled slightly behind center */
    #AboutUsPlants-{{ section.id }} .plants__img-col--left {
-     transform: rotate(-15deg);
+     transform: rotate(-15deg) translateY(var(--plants-py, 0px));
      transform-origin: center bottom;
      margin-right: -70px;
      margin-top:-300px;
@@ -190,14 +191,14 @@
    #AboutUsPlants-{{ section.id }} .plants__img-col--center {
      z-index: 1;
      width:673.67px;
-     transform: rotate(4.7deg);
+     transform: rotate(4.7deg) translateY(var(--plants-py, 0px));
 
 
    }
 
    /* Right: leans left (CCW), pulled slightly behind center */
    #AboutUsPlants-{{ section.id }} .plants__img-col--right {
-     transform: rotate(15deg);
+     transform: rotate(15deg) translateY(var(--plants-py, 0px));
      transform-origin: center bottom;
      margin-left: -48px;
      width:398px;
@@ -261,7 +262,7 @@
    }
 {%- endstyle -%}
 
-<div id="AboutUsPlants-{{ section.id }}" class="about-us-plants">
+<div id="AboutUsPlants-{{ section.id }}" class="about-us-plants" data-plants-parallax>
   {{- '<!-- Text Block -->' -}}
   <div class="plants__text">
     <div class="plants__text-inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
@@ -317,6 +318,60 @@
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    function initPlantsParallax(section) {
+      if (!section || section.dataset.plantsParallaxInit === '1') return;
+      section.dataset.plantsParallaxInit = '1';
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var isMobile = window.matchMedia('(max-width: 749px)');
+      if (isMobile.matches) return;
+
+      var left = section.querySelector('.plants__img-col--left');
+      var center = section.querySelector('.plants__img-col--center');
+      var right = section.querySelector('.plants__img-col--right');
+      if (!left || !center || !right) return;
+
+      var speeds = { left: -0.07, center: -0.04, right: -0.06 };
+
+      function tick() {
+        if (window.matchMedia('(max-width: 749px)').matches) return;
+        var rect = section.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var scrolled = -rect.top;
+        if (scrolled < -vh || scrolled > rect.height + vh) return;
+
+        left.style.setProperty('--plants-py', scrolled * speeds.left + 'px');
+        center.style.setProperty('--plants-py', scrolled * speeds.center + 'px');
+        right.style.setProperty('--plants-py', scrolled * speeds.right + 'px');
+      }
+
+      window.addEventListener('scroll', tick, { passive: true });
+      window.addEventListener('resize', tick);
+      tick();
+    }
+
+    function scan(container) {
+      var sections = (container || document).querySelectorAll('[data-plants-parallax]');
+      sections.forEach(initPlantsParallax);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        scan();
+      });
+    } else {
+      scan();
+    }
+
+    document.addEventListener('shopify:section:load', function (ev) {
+      scan(ev.target);
+    });
+  })();
+</script>
 
 {% schema %}
 {

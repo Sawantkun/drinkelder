@@ -1,14 +1,3 @@
-/* Sticky-behind parallax: banner pins at top while following sections scroll over it */
-.shopify-section:has(.banner) {
-  position: sticky;
-  top: 56px;
-  z-index: 0;
-}
-
-.shopify-section:has(.banner) ~ .shopify-section {
-  position: relative;
-  z-index: 1;
-}
 .banner__text p{
   font-family: var(--font-custom-body) !important;
   font-weight:200 !important;

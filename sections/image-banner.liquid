@@ -240,20 +240,6 @@
   </div>
 </div>
 
-<script>
-  (function () {
-    var banner = document.querySelector('.banner');
-    var bannerSection = banner && banner.closest('[id^="shopify-section"]');
-    if (!bannerSection) return;
-
-    function updateSticky() {
-      var threshold = bannerSection.offsetTop + bannerSection.offsetHeight;
-      bannerSection.style.position = window.scrollY >= threshold ? 'relative' : '';
-    }
-
-    window.addEventListener('scroll', updateSticky, { passive: true });
-  })();
-</script>
 
 {% schema %}
 {

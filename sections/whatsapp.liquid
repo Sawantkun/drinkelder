@@ -35,7 +35,7 @@
     font-weight: 400;
     line-height: var(--font-body-line-height);
     color: var(--color-brand-body) !important;
-    letter-spacing: var(--font-body-letter-spacing);
+    letter-spacing: var(--font-nav-letter-spacing);
   }
 
   .whatsapp-announcement__link {
@@ -45,7 +45,7 @@
     font-size: {{ section.settings.text_size }}px;
     font-weight: 500;
     line-height: var(--font-body-line-height);
-    letter-spacing: var(--font-body-letter-spacing);
+    letter-spacing: var(--font-nav-letter-spacing);
     text-decoration-line: underline;
     text-decoration-style: solid;
     text-decoration-skip-ink: auto;
@@ -62,7 +62,7 @@
     .whatsapp-announcement__link {
       font-size: 10px;
     }
-    
+
     .whatsapp-announcement__icon svg {
       width: {{ section.settings.icon_size | minus: 2 }}px;
       height: {{ section.settings.icon_size | minus: 2 }}px;
@@ -88,7 +88,9 @@
     <span class="whatsapp-announcement__text">
       {{ section.settings.announcement_text }}
       {%- if section.settings.link_text != blank and whatsapp_href != blank -%}
-        <a href="{{ whatsapp_href }}" class="whatsapp-announcement__link" target="_blank" rel="noopener noreferrer">{{ section.settings.link_text }}</a>
+        <a href="{{ whatsapp_href }}" class="whatsapp-announcement__link" target="_blank" rel="noopener noreferrer">
+          {{- section.settings.link_text -}}
+        </a>
       {%- endif -%}
     </span>
   </div>

@@ -229,21 +229,21 @@
           "type": "icon",
           "settings": {
             "icon_image": "shopify://shop_images/Component_1_1.svg",
-            "icon_label": "LOW CAL <20"
+            "icon_label": "LOW CAL <br/> <20"
           }
         },
         "icon_Hqbnc8": {
           "type": "icon",
           "settings": {
             "icon_image": "shopify://shop_images/Component_1_2.svg",
-            "icon_label": "NO ADDED SUGAR"
+            "icon_label": "NO ADDED <br/> SUGAR"
           }
         },
         "icon_fTz7XF": {
           "type": "icon",
           "settings": {
             "icon_image": "shopify://shop_images/Component_1_3.svg",
-            "icon_label": "NO ADDED CAFFEINE"
+            "icon_label": "NO ADDED <br/> CAFFEINE"
           }
         },
         "botanical_6y7NHc": {

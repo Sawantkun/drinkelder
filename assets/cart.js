@@ -120,12 +120,9 @@ class CartItems extends HTMLElement {
   }
 
   getSectionsToRender() {
-    return [
-      {
-        id: 'main-cart-items',
-        section: document.getElementById('main-cart-items').dataset.id,
-        selector: '.js-contents',
-      },
+    const cartItemsEl = document.getElementById('main-cart-items');
+    const cartFooterEl = document.getElementById('main-cart-footer');
+    const sections = [
       {
         id: 'cart-icon-bubble',
         section: 'cart-icon-bubble',
@@ -136,12 +133,10 @@ class CartItems extends HTMLElement {
         section: 'cart-live-region-text',
         selector: '.shopify-section',
       },
-      {
-        id: 'main-cart-footer',
-        section: document.getElementById('main-cart-footer').dataset.id,
-        selector: '.js-contents',
-      },
     ];
+    if (cartItemsEl) sections.unshift({ id: 'main-cart-items', section: cartItemsEl.dataset.id, selector: '.js-contents' });
+    if (cartFooterEl) sections.push({ id: 'main-cart-footer', section: cartFooterEl.dataset.id, selector: '.js-contents' });
+    return sections;
   }
 
   updateQuantity(line, quantity, event, name, variantId) {
@@ -183,9 +178,9 @@ class CartItems extends HTMLElement {
           if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
 
           this.getSectionsToRender().forEach((section) => {
-            const elementToReplace =
-              document.getElementById(section.id).querySelector(section.selector) ||
-              document.getElementById(section.id);
+            const sectionEl = document.getElementById(section.id);
+            if (!sectionEl || !parsedState.sections[section.section]) return;
+            const elementToReplace = sectionEl.querySelector(section.selector) || sectionEl;
             elementToReplace.innerHTML = this.getSectionInnerHTML(
               parsedState.sections[section.section],
               section.selector

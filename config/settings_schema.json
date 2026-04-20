@@ -505,7 +505,7 @@
         "min": 0,
         "max": 100,
         "step": 1,
-        "default": 100
+        "default": 20
       },
       {
         "type": "range",
@@ -575,7 +575,7 @@
         "unit": "px",
         "label": "Horizontal padding (desktop ≥990px)",
         "info": "Applied to the header and all content sections",
-        "default": 96
+        "default": 24
       },
       {
         "type": "range",

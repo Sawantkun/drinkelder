@@ -106,11 +106,15 @@
       endif
     -%}
     <input
-      type="radio"
+      type="{% if is_pack %}checkbox{% else %}radio{% endif %}"
       id="{{ input_id }}"
       name="{{ input_name | escape }}"
       value="{{ escaped_value }}"
       form="{{ product_form_id }}"
+      {% if is_pack and variant_for_value %}
+        data-pack-checkbox
+        data-variant-id="{{ variant_for_value.id }}"
+      {% endif %}
       {% if value.selected %}
         checked
       {% endif %}

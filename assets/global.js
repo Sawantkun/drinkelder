@@ -1067,6 +1067,9 @@ class VariantSelects extends HTMLElement {
 
   connectedCallback() {
     this.addEventListener('change', (event) => {
+      // Pack multi-select checkboxes should not trigger a variant/section re-render
+      if ('packCheckbox' in event.target.dataset) return;
+
       const target = this.getInputForEventTarget(event.target);
       this.updateSelectionMetadata(event);
 

@@ -112,9 +112,17 @@
                     {%- if block.settings.full_description != blank -%}
                       <div class="ingredient-showcase__overlay">
                         <div class="ingredient-showcase__overlay-content">
-                          {%- if block.settings.title != blank -%}
-                            <h3 class="ingredient-showcase__overlay-title">{{ block.settings.title | escape }}</h3>
-                          {%- endif -%}
+                          <div class="ingredient-showcase__overlay-header">
+                            {%- if block.settings.title != blank -%}
+                              <h3 class="ingredient-showcase__overlay-title">{{ block.settings.title | escape }}</h3>
+                            {%- endif -%}
+                            <button type="button" class="ingredient-showcase__toggle" aria-label="Toggle description">
+                              <svg class="ingredient-showcase__arrow ingredient-showcase__arrow--collapse" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="17" y1="7" x2="7" y2="17"></line>
+                                <polyline points="17 17 7 17 7 7"></polyline>
+                              </svg>
+                            </button>
+                          </div>
                           <p class="ingredient-showcase__overlay-desc">{{ block.settings.full_description }}</p>
                         </div>
                       </div>

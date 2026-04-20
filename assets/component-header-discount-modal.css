@@ -45,6 +45,7 @@
 
   }
   .header__icon--cart-bag .header__icon-cart-label{
+    letter-spacing: 0.2px;
     white-space:nowrap;
   }
 }

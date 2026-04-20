@@ -56,7 +56,7 @@
   font-weight: var(--font-custom-body-weight);
   font-size: var(--font-body-size);
   font-style: var(--font-custom-body-style);
-  letter-spacing: var(--font-body-letter-spacing);
+  letter-spacing: var(--font-nav-letter-spacing);
   color: var(--color-brand-body);
 }
 
@@ -78,6 +78,7 @@
 }
 
 .rich-text__wrapper--about-us .rich-text__blocks > .rich-text__text--1 + .rich-text__heading {
+  letter-spacing: 0;
   margin-top: 8px;
 }
 

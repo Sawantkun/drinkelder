@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--parallax-sticky-panel-min, 100vh);
+  min-height: var(--parallax-sticky-panel-min, 50vh);
   /* Clip parallax translateY so images cannot overlap the section above */
   overflow: hidden;
 }
@@ -21,6 +21,7 @@
   inset: 0;
   z-index: 0;
   background: var(--parallax-sticky-bg, #b6ff79);
+  
 }
 
 .parallax-sticky__canvas {
@@ -28,6 +29,7 @@
   inset: 0;
   z-index: 1;
   overflow: hidden;
+  
 }
 
 .parallax-sticky__layers {
@@ -111,6 +113,7 @@
   .parallax-sticky__heading {
     font-size: 25px !important;
   }
+
 }
 
 .parallax-sticky__heading-line {
