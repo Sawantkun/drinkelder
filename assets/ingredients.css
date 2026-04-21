@@ -148,20 +148,9 @@
   object-fit: cover;
 }
 
-/* Hover image — pre-scaled, fades in on hover */
+/* Hover image — disabled */
 .ingredient-showcase__img--hover {
-  position: absolute;
-  inset: 0;
-  transform: scale(1.2);
-  opacity: 0;
-  z-index: 1;
-  transition: opacity 0.35s ease;
-}
-
-@media (hover: hover) {
-  .ingredient-showcase__card:hover .ingredient-showcase__img--hover {
-    opacity: 1;
-  }
+  display: none;
 }
 
 .ingredient-showcase__media .placeholder-svg {
