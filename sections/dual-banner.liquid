@@ -171,6 +171,12 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
+
+    #shopify-section-{{ section.id }} .bundle-pack__card:hover .bundle-pack__add-btn:not(:disabled) {
+      background-color: var(--color-brand-dark);
+      color: var(--color-brand-lime);
+      transform: translateY(-1px);
+    }
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__price {
