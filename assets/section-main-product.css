@@ -4,7 +4,6 @@ product-info {
 
 .product {
   margin: 0;
-  transform: translateY(-1px);
 }
 
 .product.grid {
@@ -20,12 +19,12 @@ product-info {
   padding-left: 0;
 }
 
-/* Left column sticky + thumbnails overlaid at bottom of image */
+/* Left column sticky + thumbnails below image */
 @media screen and (min-width: 750px) {
   /* Left column (media-gallery) is sticky */
   media-gallery {
     position: sticky;
-    top: 7rem;
+    top: 5rem;
     display: block;
   }
 
@@ -39,16 +38,15 @@ product-info {
     position: relative;
   }
 
-  /* Thumbnails absolutely positioned at the bottom inside the image wrapper */
+  /* Thumbnails below the image */
   .product--thumbnail .thumbnail-slider,
   .product--thumbnail_slider .thumbnail-slider {
-    position: absolute;
-    bottom: 1.6rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    width: auto !important;
-    margin: 0 !important;
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem !important;
+    width: 100% !important;
+    transform: none;
   }
 }
 
@@ -1097,13 +1095,12 @@ a.product__text {
   .thumbnail-slider {
     display: flex;
     align-items: center;
-    position: absolute;
-    bottom: 1.6rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    width: auto !important;
-    margin: 0 !important;
+    position: static;
+    transform: none;
+    z-index: auto;
+    width: 100% !important;
+    margin-top: 1rem !important;
+    justify-content: center;
   }
 
   .thumbnail-slider .thumbnail-list.slider {
@@ -1176,8 +1173,8 @@ a.product__text {
 }
 
 .thumbnail[aria-current] {
-  box-shadow: 0 0 0rem 0.1rem rgb(var(--color-foreground));
-  border-color: rgb(var(--color-foreground));
+  box-shadow: none;
+  border-color: transparent;
 }
 
 .image-magnify-full-size {
@@ -1493,7 +1490,8 @@ a.product__text {
   .product-media-container.media-fit-cover,
   .product-media-container.media-fit-cover .product__modal-opener,
   .product-media-container.media-fit-cover .media {
-    height: calc(100vh - 65px);  }
+    height: calc(100vh - 130px); /* 36px announcement + 70px header + 42px breadcrumb + 12px gap */
+  }
 
   .product-media-container.media-fit-cover .deferred-media__poster img {
     object-fit: cover;
@@ -1806,13 +1804,47 @@ a.product__text {
   height: 4.8rem;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 0.8rem;
-  background: #d9d9d9;
+  border-radius: 0.4rem;
 }
 
 .product--thumbnail .thumbnail-list__item::before,
 .product--thumbnail_slider .thumbnail-list__item::before {
   display: none;
+}
+
+/* White overlay on default state — matches pdp-other-skus__item */
+.product--thumbnail .thumbnail-list__item::after,
+.product--thumbnail_slider .thumbnail-list__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5);
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Remove overlay on hover */
+.product--thumbnail .thumbnail-list__item:hover::after,
+.product--thumbnail_slider .thumbnail-list__item:hover::after {
+  opacity: 0;
+}
+
+/* Add border on hover */
+.product--thumbnail .thumbnail-list__item:hover,
+.product--thumbnail_slider .thumbnail-list__item:hover {
+  box-shadow: inset 0 0 0 0.5px #475569;
+}
+
+/* Active/selected: remove overlay, show stronger border */
+.product--thumbnail .thumbnail-list__item:has(.thumbnail[aria-current])::after,
+.product--thumbnail_slider .thumbnail-list__item:has(.thumbnail[aria-current])::after {
+  opacity: 0;
+}
+
+.product--thumbnail .thumbnail-list__item:has(.thumbnail[aria-current]),
+.product--thumbnail_slider .thumbnail-list__item:has(.thumbnail[aria-current]) {
+  box-shadow: inset 0 0 0 0.5px #475569;
 }
 
 .product--thumbnail .thumbnail,
@@ -1821,8 +1853,16 @@ a.product__text {
   width: 100%;
   height: 100%;
   padding: 0;
-  border-radius: 0.8rem;
+  border-radius: 0;
   box-shadow: none;
+  border: none;
+  outline: none;
+}
+
+/* Kill the global-media-settings border pseudo-element on thumbnails */
+.product--thumbnail .thumbnail.global-media-settings::after,
+.product--thumbnail_slider .thumbnail.global-media-settings::after {
+  display: none;
 }
 
 .product--thumbnail .thumbnail img,
@@ -1830,12 +1870,12 @@ a.product__text {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 0.8rem;
+  border-radius: 0;
 }
 
 .product--thumbnail .thumbnail[aria-current],
 .product--thumbnail_slider .thumbnail[aria-current] {
-  box-shadow: 0 0 0 0.2rem #0f172a;
+  box-shadow: none;
 }
 
 /* Hide slider prev/next arrows in thumbnail mode */
