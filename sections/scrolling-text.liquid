@@ -31,8 +31,6 @@
       padding-bottom: var(--section-padding-v);
     }
   }
-
-
 </style>
 <section
   id="m-section--{{ section.id }}"
@@ -57,7 +55,7 @@
         {% if section.settings.subheading != blank %}
           <p
             class="m-scrolling-promotion__subheading"
-            style="font-size: {{ section.settings.subheading_size }}px; margin: 0; opacity: 0.8; font-style: italic;"
+            style="font-size: {{ section.settings.subheading_size }}px; margin: 0;  font-style: italic;"
           >
             {{ section.settings.subheading }}
           </p>
