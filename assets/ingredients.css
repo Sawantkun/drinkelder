@@ -205,6 +205,7 @@
   font-weight: var(--font-custom-body-weight);
   font-size: 16px;
   line-height: var(--font-body-line-height);
+  letter-spacing: 0.2px;
   color: var(--color-brand-body);
 }
 
