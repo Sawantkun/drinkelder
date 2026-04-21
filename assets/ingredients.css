@@ -228,14 +228,10 @@
 }
 
 .ingredient-showcase__arrow {
-  display: block;
-}
-
-.ingredient-showcase__arrow--collapse {
   display: none;
 }
 
-.ingredient-showcase__arrow--expand {
+.ingredient-showcase__arrow--collapse {
   display: none;
 }
 
@@ -299,7 +295,7 @@
 
 .ingredient-showcase__overlay-desc {
   margin: 0;
-  font-family: var(--font-custom-ui);
+  font-family: var(--font-custom-ui) !important;
   font-style: normal;
   font-weight: var(--font-custom-body-weight);
   font-size: 14px;

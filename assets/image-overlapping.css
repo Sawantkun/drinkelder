@@ -104,7 +104,7 @@
   font-style: normal;
   font-size: 14px;
   line-height: var(--font-heading-line-height);
-  letter-spacing: var(--font-heading-letter-spacing);
+  letter-spacing: 0.2px;
   text-transform: uppercase;
   color: var(--color-brand-green);
   white-space: nowrap;
