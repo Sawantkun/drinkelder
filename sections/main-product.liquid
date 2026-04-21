@@ -279,6 +279,13 @@
                     <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
                       {{ block.settings.content }}
                       {{ block.settings.page.content }}
+                      {%- if block.settings.heading contains 'Nutritional' and product.metafields.custom.nutritional_facts_image != blank -%}
+                        <img
+                          src="{{ product.metafields.custom.nutritional_facts_image | image_url: width: 600 }}"
+                          alt="Nutritional facts for {{ product.title | escape }}"
+                          style="max-width:100%;height:auto;margin-top:1rem;display:block;"
+                        >
+                      {%- endif -%}
                     </div>
                   </details>
                 </div>
