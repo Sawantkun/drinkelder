@@ -24,6 +24,7 @@
   font-size: var(--font-section-title-size);
   line-height: var(--font-heading-line-height);
   color: var(--color-brand-dark);
+  letter-spacing: 0px;
 }
 
 @media screen and (max-width: 749px) {
