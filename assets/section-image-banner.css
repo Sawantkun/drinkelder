@@ -2,7 +2,7 @@
   font-family: var(--font-custom-body) !important;
   font-weight:200 !important;
   font-size:31.25px !important;
-  letter-spacing: 1%;
+  letter-spacing: 0.2px;
   line-height: 120%;
 }
 .banner {
@@ -27,7 +27,7 @@
     font-family: var(--font-custom-body) !important;
     font-weight:200 !important;
     font-size:22.5px !important;
-    letter-spacing: 1%;
+    letter-spacing: 0.2px;
     line-height: 120%;
   }
   .banner--content-align-mobile-right .banner__box {
