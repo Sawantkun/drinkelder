@@ -255,7 +255,7 @@
             "anchor_y": 90,
             "image_width_percent": 22,
             "image_width_mobile_percent": 44,
-            "parallax_speed": 0.4,
+            "parallax_speed": 0.5,
             "z_index": 2,
             "border_radius": 0,
             "drop_shadow": false
