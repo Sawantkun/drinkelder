@@ -148,8 +148,8 @@
 
 .testimonial-card__rating {
   display: flex;
-  gap: 0.15rem;
-  margin-bottom: 16px;
+  gap: 6px;
+  margin:5px 0 16px;
 }
 
 .testimonial-card__star {
