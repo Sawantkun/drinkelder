@@ -282,6 +282,11 @@
   }
 
   /* Badge: --color-brand-footer-green bg, var(--color-brand-dark) text, BasierCircle Medium 10.24px, px 4px py 1px, rounded 4px */
+  @keyframes elder-badge-pulse {
+    0%   { box-shadow: 0 0 4px 0px rgba(188, 255, 0, 0.6); }
+    100% { box-shadow: 0 0 10px 3px rgba(188, 255, 0, 0.95); }
+  }
+
   .elder-footer__badge {
     display: inline-block;
     background: var(--color-brand-footer-green);
@@ -294,6 +299,7 @@
     text-transform: uppercase;
     letter-spacing: var(--font-heading-letter-spacing);
     white-space: nowrap;
+    animation: elder-badge-pulse 1s ease-in-out infinite alternate;
   }
 
   /* Bottom bar: 1px border rgba(100,116,139,0.4), 25px padding-top — no extra margin, grid has pb-40px */

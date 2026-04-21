@@ -92,6 +92,11 @@
 }
 
 /* Badge */
+@keyframes banner-badge-pulse {
+  0%   { box-shadow: 0 0 6px 0px rgba(230, 254, 82, 0.5); }
+  100% { box-shadow: 0 0 16px 4px rgba(230, 254, 82, 0.9); }
+}
+
 .product-reveal-banner__badge {
   display: inline-flex;
   align-items: center;
@@ -108,6 +113,7 @@
   text-transform: uppercase;
   color: var(--color-brand-green);
   white-space: nowrap;
+  animation: banner-badge-pulse 1s ease-in-out infinite alternate;
 }
 
 /* Product title */
