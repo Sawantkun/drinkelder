@@ -52,7 +52,7 @@
         "product": "discovery-pack",
         "image_position": "center center",
         "heading": "Whatever the moment, Elder fits right in.",
-        "subheading": "At work, after movement, with food, between meetings, alone or with friends.",
+        "subheading": "At work, after movement, with food, <br/> between meetings, alone or with friends.",
         "button_text": "ADD TO CART",
         "button_color": "#E6FE52",
         "button_text_color": "#0f1015",

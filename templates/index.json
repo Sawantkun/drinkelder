@@ -508,7 +508,7 @@
       "settings": {
         "image_position": "center center",
         "heading": "Whatever the moment, Elder fits right in.",
-        "subheading": "At work, after movement, with food,\nbetween meetings, alone or with friends.",
+        "subheading": "At work, after movement, with food,<br/> between meetings, alone or with friends.",
         "text_color": "#ffffff",
         "animate_heading": true,
         "product": "discovery-pack",
