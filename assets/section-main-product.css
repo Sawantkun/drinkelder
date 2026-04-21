@@ -103,7 +103,7 @@ product-info {
     font-weight: var(--font-custom-heading-weight);
     font-size: 1.8rem !important;
     text-transform: uppercase;
-    letter-spacing: var(--font-heading-letter-spacing);
+    letter-spacing: var(--font-nav-letter-spacing);
     border: none;
     transition: background-color 0.3s ease, color 0.3s ease;
     /* Override Dawn CSS variable approach */
@@ -1715,7 +1715,7 @@ a.product__text {
   font-family: var(--font-custom-heading) !important;
   font-size: 4.883rem;
   line-height: 108%;
-  letter-spacing: -1;
+  letter-spacing: 0;
   font-weight: var(--font-custom-heading-weight);
   margin-bottom: 0;
 }
@@ -2299,7 +2299,7 @@ product-info[id^='MainProduct-'] {
   font-size: 1.6rem;
   font-weight: 400;
   color: var(--color-brand-dark);
-  letter-spacing: -0.032rem;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
