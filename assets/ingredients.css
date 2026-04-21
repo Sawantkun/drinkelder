@@ -235,6 +235,14 @@
   display: none;
 }
 
+.ingredient-showcase__arrow--expand {
+  display: none;
+}
+
+.ingredient-showcase__card:hover .ingredient-showcase__arrow--expand {
+  display: block;
+}
+
 .ingredient-showcase__card.is-expanded .ingredient-showcase__arrow--expand {
   display: none;
 }
