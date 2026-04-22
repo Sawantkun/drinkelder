@@ -2252,16 +2252,15 @@ product-info[id^='MainProduct-'] {
     align-items: center;
   }
 
-  /* Stack prices vertically on mobile so nothing overflows */
   .variant-row__price {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .variant-row__compare-price {
     padding-right: 0  !important;
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .variant-row__current-price {
