@@ -211,8 +211,8 @@
         "other": "{{ product_count }} dari {{ count }} produk"
       },
       "product_count_simple": {
-        "one": "{{ count }} produk",
-        "other": "{{ count }} produk"
+        "one": "Total: {{ count }} produk",
+        "other": "Total: {{ count }} produk"
       },
       "reset": "Reset",
       "sort_button": "Urutkan",
@@ -289,7 +289,7 @@
       "caption": "Item di keranjang",
       "remove_title": "Hapus {{ title }}",
       "note": "Instruksi khusus pesanan",
-      "checkout": "Check out",
+      "checkout": "Checkout",
       "empty": "Keranjang Anda kosong",
       "cart_error": "Terjadi kesalahan saat memperbarui keranjang. Silakan coba lagi.",
       "cart_quantity_error_html": "Hanya dapat menambahkan {{ quantity }} item ini ke keranjang Anda.",
