@@ -223,3 +223,34 @@ predictive-search[loading] .predictive-search__results-groups-wrapper ~ .predict
   object-fit: contain;
   font-family: 'object-fit: contain';
 }
+
+/* ── Brand font overrides ── */
+.predictive-search__heading {
+  font-family: var(--font-custom-ui) !important;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+.predictive-search__item-heading {
+  font-family: var(--font-custom-ui) !important;
+  font-weight: var(--font-custom-ui-weight);
+  font-size: 14px;
+  color: rgb(var(--color-foreground));
+}
+
+.predictive-search__item--term,
+.predictive-search__item--term span[data-predictive-search-search-for-text] {
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.predictive-search__item-vendor {
+  font-family: var(--font-custom-ui) !important;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

@@ -108,7 +108,7 @@
   font-family: var(--font-custom-ui);
   font-size: 16px;
   line-height: 24px;
-  color: #0f172a;
+  color: #0F1015;
 }
 
 /* ── Item rows ── */
@@ -271,7 +271,7 @@
   border: none;
   cursor: pointer;
   padding: 0;
-  color: #0f172a;
+  color: #0F1015;
   box-shadow: none;
   border-radius: 0;
   flex-shrink: 0;
@@ -298,7 +298,7 @@
   font-family: var(--font-custom-ui);
   font-size: 14px;
   line-height: 1.08;
-  color: #0f172a;
+  color: #0F1015;
   text-align: center;
   width: 29px;
   flex-grow: 0;
@@ -325,7 +325,7 @@
   padding: 0 8px;
   height: 42px;
   text-decoration: none;
-  color: #0f172a;
+  color: #0F1015;
   border: none;
   border-radius: 0;
   min-width: unset;
@@ -339,7 +339,7 @@
 }
 
 .cart-page__remove-btn:hover {
-  color: #0f172a;
+  color: #0F1015;
   background: #f3f3f3;
 }
 
@@ -364,7 +364,7 @@
   font-family: var(--font-custom-ui);
   font-size: 16px;
   line-height: 1.08;
-  color: #0f172a;
+  color: #0F1015;
   letter-spacing: 0;
   font-weight: 500;
   white-space: nowrap;
@@ -373,7 +373,7 @@
 .cart-page__line-was {
   font-family: var(--font-custom-ui);
   font-size: 16px;
-  color: #0f172a;
+  color: #0F1015;
   opacity: 0.6;
   text-decoration: line-through;
   display: block;
@@ -432,7 +432,7 @@
   letter-spacing: 0;
   font-size: 18px;
   line-height: 1.08;
-  color: #0f172a;
+  color: #0F1015;
   font-weight: 500;
   margin: 0;
   white-space: nowrap;

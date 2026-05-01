@@ -229,6 +229,9 @@ details[open] > .header__submenu--with-media.list-menu--disclosure {
   letter-spacing: var(--font-body-letter-spacing);
   text-transform: uppercase;
   color: var(--color-brand-body);
+  white-space: normal;
+  word-wrap: break-word;
+  width: 100%;
 }
 
 /* ---- Featured figure (tall right card) ---- */

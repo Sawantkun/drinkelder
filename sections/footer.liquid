@@ -133,8 +133,20 @@
     color: var(--color-brand-muted);
   }
 
-  .elder-footer__newsletter-input:focus {
+  .elder-footer__newsletter-input:focus,
+  .elder-footer__newsletter-input:focus-visible {
     outline: none;
+    box-shadow: none;
+    border-color: transparent;
+    background: #475569;
+  }
+
+  .elder-footer__newsletter-input:-webkit-autofill,
+  .elder-footer__newsletter-input:-webkit-autofill:hover,
+  .elder-footer__newsletter-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #475569 inset !important;
+    -webkit-text-fill-color: #fff !important;
+    caret-color: #fff;
   }
 
   /* Submit button: var(--color-brand-lime) bg, NinetiesHeadliner 18px, var(--color-brand-dark) text, padding 8px 32px, rounded 4px, tracking 0.18px */

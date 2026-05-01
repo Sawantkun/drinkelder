@@ -7,6 +7,14 @@
   @param featured_only {Boolean} — false: skip featured blocks; true: only featured blocks
 {% endcomment %}
 {%- liquid
+  assign link_title_parts = childlink.title | split: ' | '
+  assign link_display_name = link_title_parts[0]
+  assign link_display_handle = link_display_name | handleize
+  assign link_flavor_text = blank
+  if link_title_parts.size > 1
+    assign link_flavor_text = link_title_parts[1]
+  endif
+
   assign dd_media_block = false
   if childlink.links == blank
     for m_block in section.blocks
@@ -24,7 +32,7 @@
           assign parent_ok = true
         endif
         assign child_ok = false
-        if raw_c == childlink.handle or norm_c == childlink.handle
+        if raw_c == childlink.handle or norm_c == childlink.handle or norm_c == link_display_handle or raw_c == link_display_name
           assign child_ok = true
         endif
         if parent_ok and child_ok
@@ -37,6 +45,10 @@
   assign is_featured_item = false
   if dd_media_block and submenu_uses_media and dd_media_block.settings.featured_layout
     assign is_featured_item = true
+  endif
+
+  if link_flavor_text == blank and dd_media_block and dd_media_block.settings.subtitle != blank
+    assign link_flavor_text = dd_media_block.settings.subtitle
   endif
 -%}
 
@@ -116,13 +128,13 @@
             <span class="header__submenu-link__overlay" aria-hidden="true"></span>
           </span>
           <span class="header__submenu-link__text">
-            <span class="header__submenu-link__title">{{ childlink.title | escape }}</span>
-            {%- if dd_media_block.settings.subtitle != blank -%}
-              <span class="header__submenu-link__subtitle">{{ dd_media_block.settings.subtitle | escape }}</span>
+            <span class="header__submenu-link__title">{{ link_display_name | escape }}</span>
+            {%- if link_flavor_text != blank -%}
+              <span class="header__submenu-link__subtitle">{{ link_flavor_text | escape }}</span>
             {%- endif -%}
           </span>
         {%- else -%}
-          {{ childlink.title | escape }}
+          {{ link_display_name | escape }}
         {%- endif -%}
       </a>
     {%- else -%}
@@ -131,7 +143,7 @@
           id="HeaderMenu-{{ parent_link.handle }}-{{ childlink.handle }}"
           class="header__menu-item link link--text list-menu__item focus-inset caption-large"
         >
-          <span>{{ childlink.title | escape }}</span>
+          <span>{{ link_display_name | escape }}</span>
           {{- 'icon-caret.svg' | inline_asset_content -}}
         </summary>
         <ul
@@ -148,7 +160,7 @@
                   aria-current="page"
                 {% endif %}
               >
-                {{ grandchildlink.title | escape }}
+                {{ grandchildlink.title | split: ' | ' | first | escape }}
               </a>
             </li>
           {%- endfor -%}

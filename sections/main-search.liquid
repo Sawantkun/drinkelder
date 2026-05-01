@@ -135,7 +135,7 @@
   }
 
   .search__submit-btn:hover {
-    background: var(--color-brand-dark-navy, #0f172a);
+    background: var(--color-brand-dark-navy, #0f1015);
     color: var(--color-brand-lime);
   }
 
@@ -166,11 +166,17 @@
   }
 
   @media screen and (max-width: 989px) {
-    .search-product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .search-product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
   }
 
   @media screen and (max-width: 749px) {
-    .search-product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .search-product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
   }
 
   .search-product-card {
@@ -179,7 +185,7 @@
     align-items: center;
     text-align: center;
     text-decoration: none;
-    color: #0F1015;
+    color: #0f1015;
     height: 100%;
   }
 
@@ -220,7 +226,7 @@
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: rgba(255,255,255,0.18);
+    background: rgba(255, 255, 255, 0.18);
     opacity: 0;
     transition: opacity 0.35s ease;
     border-radius: calc(var(--media-radius) - var(--media-border-width));
@@ -249,19 +255,29 @@
   }
 
   @media (hover: hover) {
-    .search-product-card:hover .search-product-card__img--hover { opacity: 1; }
-    .search-product-card:hover .search-product-card__overlay { opacity: 1; }
-    .search-product-card:hover .search-product-card__cta { opacity: 1; }
+    .search-product-card:hover .search-product-card__img--hover {
+      opacity: 1;
+    }
+    .search-product-card:hover .search-product-card__overlay {
+      opacity: 1;
+    }
+    .search-product-card:hover .search-product-card__cta {
+      opacity: 1;
+    }
   }
 
   .search-product-card:focus-visible .search-product-card__img--hover,
   .search-product-card:focus-visible .search-product-card__overlay,
-  .search-product-card:focus-visible .search-product-card__cta { opacity: 1; }
+  .search-product-card:focus-visible .search-product-card__cta {
+    opacity: 1;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .search-product-card__img--hover,
     .search-product-card__overlay,
-    .search-product-card__cta { transition: none; }
+    .search-product-card__cta {
+      transition: none;
+    }
   }
 
   .search-product-card__title {
@@ -271,13 +287,15 @@
     text-transform: uppercase;
     letter-spacing: 0.2px;
     font-size: 39px;
-    color: #0F172A;
+    color: #0f1015;
     line-height: var(--font-heading-line-height);
     margin: 0 0 0.5rem;
   }
 
   @media screen and (max-width: 749px) {
-    .search-product-card__title { font-size: 25px !important; }
+    .search-product-card__title {
+      font-size: 25px !important;
+    }
   }
 
   .search-product-card__flavor {
@@ -287,7 +305,7 @@
     letter-spacing: 0;
     font-size: var(--font-ui-size);
     line-height: 100%;
-    color: #0F1015;
+    color: #0f1015;
     margin: 0 0 0.75rem;
     opacity: 0.95;
   }
@@ -516,7 +534,7 @@
                           assign sr_image = sr_product.featured_media
                           assign sr_image_hover = sr_product.images[1]
                           assign sr_title = sr_product.title
-                          assign sr_flavor = nil
+                          assign sr_flavor = null
                           for option in sr_product.options_with_values
                             assign downcased = option.name | downcase
                             if downcased == 'flavor' or downcased == 'flavour'
@@ -554,7 +572,9 @@
                                     sizes="(min-width: 990px) calc((100vw - 192px) / {{ section.settings.columns_desktop }}), (min-width: 750px) calc((100vw - 192px) / 2), calc(100vw - 30px)"
                                     alt="{{ sr_image.alt | default: sr_title | escape }}"
                                     class="motion-reduce"
-                                    {%- if forloop.index > 2 -%}loading="lazy"{%- endif -%}
+                                    {%- if forloop.index > 2 -%}
+                                      loading="lazy"
+                                    {%- endif -%}
                                     width="{{ sr_image.width }}"
                                     height="{{ sr_image.height }}"
                                   >
