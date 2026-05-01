@@ -2,6 +2,7 @@
   position: initial;
 }
 
+
 .js menu-drawer > details > summary::before,
 .js menu-drawer > details[open]:not(.menu-opening) > summary::before {
   content: '';
@@ -31,7 +32,7 @@ menu-drawer > details[open] > summary::before {
   visibility: hidden;
   z-index: 3;
   left: 0;
-  top: 100%;
+  top: 99%;
   width: 100%;
   padding: 0;
   background-color: rgb(var(--color-background));
@@ -85,7 +86,7 @@ details[open].menu-opening > .menu-drawer__submenu {
 }
 
 .menu-drawer__navigation {
-  padding: 3rem 0;
+  padding: 0;
   overflow-y: auto;
   overflow-x: hidden;
   min-height: 0;
@@ -250,7 +251,7 @@ details[open].menu-opening > .menu-drawer__submenu {
 .menu-drawer__menu-item.link,
 .menu-drawer summary.menu-drawer__menu-item {
   font-family: var(--font-custom-body) !important;
-  font-weight: var(--font-custom-body-weight);
+  font-weight: 400;
   font-style: normal !important;
   font-size: var(--font-nav-size);
   letter-spacing: var(--font-nav-letter-spacing);
@@ -331,7 +332,7 @@ details[open].menu-opening > .menu-drawer__submenu {
   font-style: normal;
   font-size: 18px;
   line-height: 1.08;
-  letter-spacing: 0.18px;
+  letter-spacing: 0.2px;
   text-transform: uppercase;
   color: #0f1015;
   white-space: nowrap;

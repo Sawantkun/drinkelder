@@ -3040,7 +3040,6 @@ details-disclosure > details {
   background: rgb(var(--color-background));
   background: var(--gradient-background);
   background-attachment: fixed;
- border-bottom: .1rem solid rgba(var(--color-foreground), .08);
 }
 
 @media screen and (forced-colors: active) {
