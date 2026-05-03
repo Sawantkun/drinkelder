@@ -225,8 +225,7 @@
 }
 
 .facets__summary:hover .facets__summary-label {
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+  text-decoration: none;
 }
 
 .facets__and-helptext {
@@ -447,6 +446,7 @@
   position: relative;
   font-size: 1.4rem;
   display: flex;
+  align-items: center;
   word-break: break-word;
 }
 
@@ -1254,4 +1254,63 @@ input.mobile-facets__checkbox {
   .facets-vertical .active-facets__button-remove {
     padding: 0 1rem 1rem;
   }
+}
+
+/* ── Store font + alignment overrides for facet dropdowns ── */
+
+/* Dropdown trigger labels ("Availability", "Price") — scoped CSS overrides font to UI */
+.facets__summary-label {
+  font-family: var(--font-custom-heading) !important;
+  letter-spacing: 0;
+}
+
+/* Header inside dropdown: align items, normalize font */
+.facets__header,
+.facets__header-vertical {
+  align-items: center;
+  font-family: var(--font-custom-ui) !important;
+  font-size: 1.4rem;
+  letter-spacing: 0;
+}
+
+.facets__selected {
+  font-family: var(--font-custom-ui) !important;
+  font-size: 1.4rem;
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+.facets__reset {
+  font-family: var(--font-custom-ui) !important;
+  font-size: 1.4rem;
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+/* Checkbox option labels ("In stock", "Out of stock") */
+.facet-checkbox__text-label,
+.facet-checkbox__text {
+  font-family: var(--font-custom-body) !important;
+  font-size: 1.4rem;
+  letter-spacing: 0;
+}
+
+/* Price range inputs, labels and currency symbol */
+.facets__price .field__input,
+.facets__price .field__label,
+.facets__price .field-currency {
+  font-family: var(--font-custom-ui) !important;
+  letter-spacing: 0;
+}
+
+/* Remove border (box-shadow) from price inputs */
+.facets__price .field:after,
+.facets__price .field:hover.field:after,
+.facets__price .field__input:focus-visible,
+.facets__price .field__input:focus {
+  box-shadow: none !important;
+}
+
+.facets__price .field:before {
+  box-shadow: none !important;
 }
