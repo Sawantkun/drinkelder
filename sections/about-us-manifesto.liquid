@@ -1,8 +1,11 @@
 {%- style -%}
   .manifesto-wrapper {
     position: relative;
-    /* Height creates the 'scroll travel' for the transition */
-    height: 200vh;
+    /* Height creates the 'scroll travel' — driven by scroll_speed setting.
+       speed=1→145vh (45vh travel), speed=5→105vh (5vh travel) */
+    {%- assign _speed_offset = section.settings.scroll_speed | times: 10 -%}
+    {%- assign _wrapper_h = 155 | minus: _speed_offset -%}
+    height: {{ _wrapper_h }}vh;
     background: linear-gradient(to bottom, rgb(var(--color-background)) 0%, var(--color-brand-cream) 100%);
   }
 
@@ -274,8 +277,14 @@
       const track = wrapper.querySelector('.manifesto__words-track');
       if (!track || !container) return;
 
-      const oneSetHeight = track.offsetHeight / 2;
+      let oneSetHeight = track.offsetHeight / 2;
       container.style.height = `${oneSetHeight}px`;
+
+      let targetY = 0;
+      let currentY = 0;
+      const LERP_FACTOR = 0.18;
+
+      const lerp = (a, b, t) => a + (b - a) * t;
 
       const updateWords = (translateY) => {
         const words = track.querySelectorAll('.manifesto__word');
@@ -290,37 +299,45 @@
           const wordVisualCenter = word.offsetTop - translateY + word.offsetHeight / 2;
           const dist = Math.abs(wordVisualCenter - containerCenter);
           const t = Math.min(dist / (containerH * 0.42), 1);
-
-          const scale = 1.18 - 0.28 * t; // 1.18 at center → 0.90 at edge
+          const scale = 1.18 - 0.28 * t;
 
           word.style.transform = `scale(${scale.toFixed(3)})`;
           word.style.opacity = '';
         });
       };
 
-      const handleScroll = () => {
+      const computeTarget = () => {
         const rect = wrapper.getBoundingClientRect();
         const totalTravel = wrapper.offsetHeight - window.innerHeight;
         const scrollDistance = -rect.top;
-
-        let translateY = 0;
         if (scrollDistance > 0) {
           const progress = Math.min(scrollDistance / totalTravel, 1);
-          translateY = progress * oneSetHeight;
+          targetY = progress * oneSetHeight;
+        } else {
+          targetY = 0;
         }
-
-        track.style.transform = `translateY(-${translateY}px)`;
-        updateWords(translateY);
       };
 
+      let rafId;
+      const tick = () => {
+        currentY = lerp(currentY, targetY, LERP_FACTOR);
+        track.style.transform = `translateY(-${currentY}px)`;
+        updateWords(currentY);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      window.addEventListener('scroll', computeTarget, { passive: true });
+
       window.addEventListener('resize', () => {
-        const newSetHeight = track.offsetHeight / 2;
-        container.style.height = `${newSetHeight}px`;
-        handleScroll();
+        oneSetHeight = track.offsetHeight / 2;
+        container.style.height = `${oneSetHeight}px`;
+        computeTarget();
       });
 
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      handleScroll();
+      computeTarget();
+      // Seed the gradient colours before any scrolling happens
+      updateWords(0);
+      rafId = requestAnimationFrame(tick);
     };
 
     if (document.readyState === 'loading') {
@@ -337,6 +354,16 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "label": "Scroll speed",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "info": "1 = slowest (45vh scroll travel), 5 = fastest (5vh scroll travel)"
+    },
     {
       "type": "text",
       "id": "eyebrow",

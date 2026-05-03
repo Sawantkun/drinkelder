@@ -232,6 +232,13 @@
   display: block;
 }
 
+/* Mobile: always show expand arrow, no hover needed */
+@media screen and (max-width: 749px) {
+  .ingredient-showcase__arrow--expand {
+    display: block;
+  }
+}
+
 .ingredient-showcase__card.is-expanded .ingredient-showcase__arrow--expand {
   display: none;
 }

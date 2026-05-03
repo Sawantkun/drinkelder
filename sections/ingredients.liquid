@@ -191,29 +191,40 @@
   (function() {
     const section = document.getElementById('IngredientShowcase-{{ section.id }}');
     if (!section) return;
-    
-    const toggleButtons = section.querySelectorAll('.ingredient-showcase__toggle');
-    
-    toggleButtons.forEach(function(button) {
-      button.addEventListener('click', function(e) {
-        e.preventDefault();
-        const card = button.closest('.ingredient-showcase__card');
-        if (card) {
-          const isExpanded = card.classList.toggle('is-expanded');
-          button.setAttribute('aria-expanded', isExpanded);
+
+    const collapse = (card) => {
+      card.classList.remove('is-expanded');
+      card.querySelectorAll('.ingredient-showcase__toggle').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    };
+
+    const expand = (card) => {
+      card.classList.add('is-expanded');
+      card.querySelectorAll('.ingredient-showcase__toggle').forEach(b => b.setAttribute('aria-expanded', 'true'));
+    };
+
+    // Whole card click → expand
+    section.querySelectorAll('.ingredient-showcase__card').forEach(function(card) {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', function(e) {
+        if (!card.classList.contains('is-expanded')) {
+          expand(card);
         }
       });
     });
-    
+
+    // Collapse button (inside overlay) → close; stop propagation so card click doesn't re-open
+    section.querySelectorAll('.ingredient-showcase__overlay .ingredient-showcase__toggle').forEach(function(button) {
+      button.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const card = button.closest('.ingredient-showcase__card');
+        if (card) collapse(card);
+      });
+    });
+
     // Close expanded card when clicking outside
     document.addEventListener('click', function(e) {
       if (!e.target.closest('.ingredient-showcase__card')) {
-        const expandedCards = section.querySelectorAll('.ingredient-showcase__card.is-expanded');
-        expandedCards.forEach(function(card) {
-          card.classList.remove('is-expanded');
-          const btn = card.querySelector('.ingredient-showcase__toggle');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
-        });
+        section.querySelectorAll('.ingredient-showcase__card.is-expanded').forEach(collapse);
       }
     });
   })();

@@ -93,8 +93,8 @@
 
 /* Badge */
 @keyframes banner-badge-pulse {
-  0%   { box-shadow: 0 0 6px 0px rgba(230, 254, 82, 0.5); }
-  100% { box-shadow: 0 0 16px 4px rgba(230, 254, 82, 0.9); }
+  0%   { background-color: rgba(230, 254, 82, 0.08); }
+  100% { background-color: rgba(230, 254, 82, 0.35); }
 }
 
 .product-reveal-banner__badge {
@@ -103,7 +103,6 @@
   justify-content: center;
   padding: 6px 12px;
   border-radius: 4px;
-  background: rgba(230, 254, 82, 0.15);
   font-family: var(--font-custom-heading);
   font-weight: var(--font-custom-heading-weight);
   font-style: normal;

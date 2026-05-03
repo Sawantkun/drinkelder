@@ -48,6 +48,18 @@ product-info {
     width: 100% !important;
     transform: none;
   }
+
+  /*
+   * Force image height to leave room for thumbnails on initial page load.
+   * The image container uses padding-top as its height source.
+   * 22rem ≈ header (5rem) + announcement bar (2rem) + breadcrumb (3.5rem)
+   *         + thumbnails+margin (7rem) + breathing room (4.5rem)
+   * min() picks the smaller of the capped height vs the natural aspect-ratio height,
+   * so landscape images are unaffected.
+   */
+  media-gallery .product-media-container .media {
+    padding-top: min(calc(100vh - 22rem), var(--ratio-percent)) !important;
+  }
 }
 
 @media screen and (min-width: 750px) {
@@ -1485,8 +1497,9 @@ a.product__text {
   }
 
   .product-media-container.constrain-height {
-    --viewport-offset: 170px;
-    --constrained-min-height: 500px;
+    /* 170px original + 30px announcement bar + 50px breadcrumb + 80px thumbnail strip */
+    --viewport-offset: 330px;
+    --constrained-min-height: 400px;
   }
 
   .product-media-container.media-fit-cover,
@@ -2177,23 +2190,37 @@ product-info[id^='MainProduct-'] {
   height: 2rem;
   background: #fcf8f2;
   border-radius: 0.4rem;
-  border: 1.5px solid rgba(15, 23, 42, 0.2);
+  border: none;
   box-sizing: border-box;
-  transition: background 0.18s ease, border-color 0.18s ease;
+  transition: background 0.18s ease;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+}
+
+/* Checkmark via ::after so opacity can be faded independently */
+.variant-checkbox::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.5 3L13 5' stroke='%230F1015' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.18s ease;
 }
 
 /* Selected state — green checkbox + dark row */
 .product .product-form__input--pill input[type='radio']:checked + label .variant-checkbox,
 .product .product-form__input--pill input[type='checkbox']:checked + label .variant-checkbox {
   background: #A7F175;
-  border-color: #A7F175;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.5 3L13 5' stroke='%230F1015' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 1.2rem;
+}
+
+.product .product-form__input--pill input[type='radio']:checked + label .variant-checkbox::after,
+.product .product-form__input--pill input[type='checkbox']:checked + label .variant-checkbox::after {
+  opacity: 1;
 }
 
 .product .product-form__input--pill input[type='radio']:checked + label,
