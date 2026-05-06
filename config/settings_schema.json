@@ -1900,5 +1900,20 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "Mobile Navigation",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Choose a separate navigation menu for the mobile drawer. If not set, the main header menu is used."
+      },
+      {
+        "type": "link_list",
+        "id": "mobile_menu",
+        "label": "Mobile menu",
+        "default": "main-menu"
+      }
+    ]
   }
 ]

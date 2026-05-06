@@ -5,6 +5,13 @@
   {% render 'header-drawer' %}
 {% endcomment %}
 
+{%- liquid
+  assign mobile_nav = settings.mobile_menu
+  if mobile_nav == blank or mobile_nav.links.size == 0
+    assign mobile_nav = section.settings.menu
+  endif
+-%}
+
 <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
   <details id="Details-menu-drawer-container" class="menu-drawer-container">
     <summary
@@ -18,138 +25,189 @@
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
-              {%- for link in section.settings.menu.links -%}
+              {%- for link in mobile_nav.links -%}
                 <li>
                   {%- if link.links != blank -%}
-                    <details id="Details-menu-drawer-menu-item-{{ forloop.index }}" class="menu-drawer__details--inline">
-                      <summary
-                        id="HeaderDrawer-{{ link.handle }}"
-                        class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
-                      >
-                        {{ link.title | escape }}
-                        <span class="svg-wrapper">
-                          {{- 'icon-arrow.svg' | inline_asset_content -}}
-                        </span>
-                        <span class="svg-wrapper">
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                        </span>
-                      </summary>
-                      <div
-                        id="link-{{ link.handle | escape }}"
-                        class="menu-drawer__submenu has-submenu gradient motion-reduce"
-                        tabindex="-1"
-                      >
-                        <div class="menu-drawer__inner-submenu">
-                          <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
-                            <span class="svg-wrapper">
-                              {{- 'icon-arrow.svg' | inline_asset_content -}}
-                            </span>
-                            {{ link.title | escape }}
-                          </button>
-                          <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
-                            {%- for childlink in link.links -%}
-                              {%- liquid
-                                assign drawer_flavor_text = blank
-                                if childlink.links == blank
-                                  for m_block in section.blocks
-                                    if m_block.type == 'menu_dropdown_item' and m_block.settings.parent_menu_handle != blank and m_block.settings.menu_item_handle != blank
-                                      assign raw_p = m_block.settings.parent_menu_handle | strip
-                                      assign norm_p = raw_p | handleize
-                                      assign raw_c = m_block.settings.menu_item_handle | strip
-                                      assign norm_c = raw_c | handleize
-                                      assign parent_ok = false
-                                      if raw_p == link.handle or norm_p == link.handle
-                                        assign parent_ok = true
+                    {%- if forloop.first -%}
+                      {{- '<!-- shop-all slide-panel -->' -}}
+                      <details id="Details-menu-drawer-menu-item-{{ forloop.index }}" class="menu-drawer__details--inline">
+                        <summary
+                          id="HeaderDrawer-{{ link.handle }}"
+                          class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
+                        >
+                          {{ link.title | escape }}
+                          <span class="svg-wrapper">
+                            {{- 'icon-arrow.svg' | inline_asset_content -}}
+                          </span>
+                          <span class="svg-wrapper">
+                            {{- 'icon-caret.svg' | inline_asset_content -}}
+                          </span>
+                        </summary>
+                        <div
+                          id="link-{{ link.handle | escape }}"
+                          class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                          tabindex="-1"
+                        >
+                          <div class="menu-drawer__inner-submenu">
+                            <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                              <span class="svg-wrapper">
+                                {{- 'icon-arrow.svg' | inline_asset_content -}}
+                              </span>
+                              {{ link.title | escape }}
+                            </button>
+                            <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                              {%- for childlink in link.links -%}
+                                {%- liquid
+                                  assign drawer_flavor_text = blank
+                                  if childlink.links == blank
+                                    for m_block in section.blocks
+                                      if m_block.type == 'menu_dropdown_item' and m_block.settings.parent_menu_handle != blank and m_block.settings.menu_item_handle != blank
+                                        assign raw_p = m_block.settings.parent_menu_handle | strip
+                                        assign norm_p = raw_p | handleize
+                                        assign raw_c = m_block.settings.menu_item_handle | strip
+                                        assign norm_c = raw_c | handleize
+                                        assign parent_ok = false
+                                        if raw_p == link.handle or norm_p == link.handle
+                                          assign parent_ok = true
+                                        endif
+                                        assign child_ok = false
+                                        if raw_c == childlink.handle or norm_c == childlink.handle
+                                          assign child_ok = true
+                                        endif
+                                        if parent_ok and child_ok and m_block.settings.subtitle != blank
+                                          assign drawer_flavor_text = m_block.settings.subtitle
+                                        endif
                                       endif
-                                      assign child_ok = false
-                                      if raw_c == childlink.handle or norm_c == childlink.handle
-                                        assign child_ok = true
-                                      endif
-                                      if parent_ok and child_ok and m_block.settings.subtitle != blank
-                                        assign drawer_flavor_text = m_block.settings.subtitle
-                                      endif
-                                    endif
-                                  endfor
-                                endif
-                                assign drawer_title_parts = childlink.title | split: ' | '
-                                assign drawer_display_name = drawer_title_parts[0]
-                                if drawer_flavor_text == blank and drawer_title_parts.size > 1
-                                  assign drawer_flavor_text = drawer_title_parts[1]
-                                endif
-                              -%}
-                              <li>
-                                {%- if childlink.links == blank -%}
-                                  <a
-                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                    href="{{ childlink.url }}"
-                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if drawer_flavor_text != blank %} menu-drawer__menu-item--sku{% endif %}{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                    {% if childlink.current %}
-                                      aria-current="page"
-                                    {% endif %}
-                                  >
-                                    {%- if drawer_flavor_text != blank -%}
-                                      <span class="menu-drawer__item-name">{{ drawer_display_name | escape }}</span>
-                                      <span class="menu-drawer__item-flavor">{{ drawer_flavor_text | escape }}</span>
-                                    {%- else -%}
-                                      {{ drawer_display_name | escape }}
-                                    {%- endif -%}
-                                  </a>
-                                {%- else -%}
-                                  <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
-                                    <summary
+                                    endfor
+                                  endif
+                                  assign drawer_title_parts = childlink.title | split: ' | '
+                                  assign drawer_display_name = drawer_title_parts[0]
+                                  if drawer_flavor_text == blank and drawer_title_parts.size > 1
+                                    assign drawer_flavor_text = drawer_title_parts[1]
+                                  endif
+                                -%}
+                                <li>
+                                  {%- if childlink.links == blank -%}
+                                    <a
                                       id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                      class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+                                      href="{{ childlink.url }}"
+                                      class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if drawer_flavor_text != blank %} menu-drawer__menu-item--sku{% endif %}{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                      {% if childlink.current %}
+                                        aria-current="page"
+                                      {% endif %}
                                     >
-                                      {{ childlink.title | escape }}
-                                      <span class="svg-wrapper">
-                                        {{- 'icon-arrow.svg' | inline_asset_content -}}
-                                      </span>
-                                      <span class="svg-wrapper">
-                                        {{- 'icon-caret.svg' | inline_asset_content -}}
-                                      </span>
-                                    </summary>
-                                    <div
-                                      id="childlink-{{ childlink.handle | escape }}"
-                                      class="menu-drawer__submenu has-submenu gradient motion-reduce"
-                                    >
-                                      <button
-                                        class="menu-drawer__close-button link link--text focus-inset"
-                                        aria-expanded="true"
+                                      {%- if drawer_flavor_text != blank -%}
+                                        <span class="menu-drawer__item-name">{{ drawer_display_name | escape }}</span>
+                                        <span class="menu-drawer__item-flavor">{{ drawer_flavor_text | escape }}</span>
+                                      {%- else -%}
+                                        {{ drawer_display_name | escape }}
+                                      {%- endif -%}
+                                    </a>
+                                  {%- else -%}
+                                    <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
+                                      <summary
+                                        id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                        class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
                                       >
+                                        {{ childlink.title | escape }}
                                         <span class="svg-wrapper">
                                           {{- 'icon-arrow.svg' | inline_asset_content -}}
                                         </span>
-                                        {{ childlink.title | escape }}
-                                      </button>
-                                      <ul
-                                        class="menu-drawer__menu list-menu"
-                                        role="list"
-                                        tabindex="-1"
+                                        <span class="svg-wrapper">
+                                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                                        </span>
+                                      </summary>
+                                      <div
+                                        id="childlink-{{ childlink.handle | escape }}"
+                                        class="menu-drawer__submenu has-submenu gradient motion-reduce"
                                       >
-                                        {%- for grandchildlink in childlink.links -%}
-                                          <li>
-                                            <a
-                                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                              href="{{ grandchildlink.url }}"
-                                              class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                              {% if grandchildlink.current %}
-                                                aria-current="page"
-                                              {% endif %}
-                                            >
-                                              {{ grandchildlink.title | escape }}
-                                            </a>
-                                          </li>
-                                        {%- endfor -%}
-                                      </ul>
-                                    </div>
-                                  </details>
-                                {%- endif -%}
-                              </li>
-                            {%- endfor -%}
-                          </ul>
+                                        <button
+                                          class="menu-drawer__close-button link link--text focus-inset"
+                                          aria-expanded="true"
+                                        >
+                                          <span class="svg-wrapper">
+                                            {{- 'icon-arrow.svg' | inline_asset_content -}}
+                                          </span>
+                                          {{ childlink.title | escape }}
+                                        </button>
+                                        <ul
+                                          class="menu-drawer__menu list-menu"
+                                          role="list"
+                                          tabindex="-1"
+                                        >
+                                          {%- for grandchildlink in childlink.links -%}
+                                            <li>
+                                              <a
+                                                id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                                href="{{ grandchildlink.url }}"
+                                                class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                                {% if grandchildlink.current %}
+                                                  aria-current="page"
+                                                {% endif %}
+                                              >
+                                                {{ grandchildlink.title | escape }}
+                                              </a>
+                                            </li>
+                                          {%- endfor -%}
+                                        </ul>
+                                      </div>
+                                    </details>
+                                  {%- endif -%}
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          </div>
                         </div>
-                      </div>
-                    </details>
+                      </details>
+                    {%- else -%}
+                      {{- '<!-- accordion dropdown -->' -}}
+                      <details id="Details-menu-drawer-menu-item-{{ forloop.index }}" class="menu-drawer__details--accordion">
+                        <summary
+                          id="HeaderDrawer-{{ link.handle }}"
+                          class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
+                          aria-expanded="false"
+                        >
+                          {{ link.title | escape }}
+                          <span class="menu-drawer__accordion-caret svg-wrapper">
+                            {{- 'icon-caret.svg' | inline_asset_content -}}
+                          </span>
+                        </summary>
+                        <ul class="menu-drawer__accordion-list" role="list">
+                          {%- for childlink in link.links -%}
+                            {%- liquid
+                              assign cl_handle_lower = childlink.handle | downcase
+                              assign cl_title_lower = childlink.title | downcase
+                              assign is_whatsapp = false
+                              assign is_email = false
+                              if cl_handle_lower contains 'whatsapp' or cl_title_lower contains 'whatsapp'
+                                assign is_whatsapp = true
+                              endif
+                              if cl_handle_lower contains 'email' or cl_title_lower == 'email'
+                                assign is_email = true
+                              endif
+                            -%}
+                            <li>
+                              <a
+                                href="{{ childlink.url }}"
+                                class="menu-drawer__accordion-item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                {% if childlink.current %}aria-current="page"{% endif %}
+                              >
+                                {%- if is_whatsapp -%}
+                                  <span class="menu-drawer__accordion-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                  </span>
+                                {%- elsif is_email -%}
+                                  <span class="menu-drawer__accordion-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                  </span>
+                                {%- endif -%}
+                                {{ childlink.title | escape }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </details>
+                    {%- endif -%}
                   {%- else -%}
                     <a
                       id="HeaderDrawer-{{ link.handle }}"
@@ -166,76 +224,6 @@
               {%- endfor -%}
             </ul>
           </nav>
-          <div class="menu-drawer__utility-links menu-drawer__footer">
-            <div class="menu-drawer__footer-inner">
-              <div class="menu-drawer__footer-col">
-                <div class="menu-drawer__footer-social">
-                  {%- if settings.social_instagram_link != blank -%}
-                    <a href="{{ settings.social_instagram_link }}" class="menu-drawer__footer-social-link" target="_blank" rel="noopener">
-                      <span class="svg-wrapper">{{- 'icon-instagram.svg' | inline_asset_content -}}</span>
-                      <span class="visually-hidden">Instagram</span>
-                    </a>
-                  {%- endif -%}
-                  {%- if settings.social_youtube_link != blank -%}
-                    <a href="{{ settings.social_youtube_link }}" class="menu-drawer__footer-social-link" target="_blank" rel="noopener">
-                      <span class="svg-wrapper">{{- 'icon-youtube.svg' | inline_asset_content -}}</span>
-                      <span class="visually-hidden">YouTube</span>
-                    </a>
-                  {%- endif -%}
-                </div>
-                <div class="menu-drawer__footer-collab">
-                  <a href="{{ section.settings.drawer_collab_url | default: '/pages/contact' }}" class="menu-drawer__footer-collab-link">Collaborations</a>
-                  <a href="{{ section.settings.drawer_bulk_url | default: '/pages/contact' }}" class="menu-drawer__footer-collab-link">Bulk Orders</a>
-                  <a href="{{ section.settings.drawer_concern_url | default: '/pages/contact' }}" class="menu-drawer__footer-collab-link">Questions or Concerns</a>
-                </div>
-                <div class="menu-drawer__footer-contact">
-                  {%- liquid
-                    assign wa_number = section.settings.drawer_whatsapp_number | remove: '+' | remove: ' ' | remove: '-'
-                    if wa_number != blank
-                      assign wa_href = 'https://wa.me/' | append: wa_number
-                    else
-                      assign wa_href = routes.contact_url
-                    endif
-                    assign email_addr = section.settings.drawer_contact_email
-                    if email_addr != blank
-                      assign email_href = 'mailto:' | append: email_addr
-                    else
-                      assign email_href = routes.contact_url
-                    endif
-                  -%}
-                  <a href="{{ wa_href }}" class="menu-drawer__footer-contact-link"{% if wa_number != blank %} target="_blank" rel="noopener"{% endif %}>
-                    <span class="menu-drawer__footer-contact-icon">
-                      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    </span>
-                    WhatsApp
-                  </a>
-                  <a href="{{ email_href }}" class="menu-drawer__footer-contact-link">
-                    <span class="menu-drawer__footer-contact-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </span>
-                    Email
-                  </a>
-                </div>
-              </div>
-              <div class="menu-drawer__footer-col">
-                <ul class="menu-drawer__footer-info list-unstyled">
-                  {%- assign drawer_info_nav = linklists[section.settings.drawer_info_menu_handle] -%}
-                  {%- if drawer_info_nav and drawer_info_nav.links.size > 0 -%}
-                    {%- for link in drawer_info_nav.links -%}
-                      <li><a href="{{ link.url }}" class="menu-drawer__footer-info-link">{{ link.title | escape }}</a></li>
-                    {%- endfor -%}
-                  {%- else -%}
-                    <li><a href="/pages/about-us" class="menu-drawer__footer-info-link">About us</a></li>
-                    <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}" class="menu-drawer__footer-info-link">Shipping &amp; Delivery</a></li>
-                    <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}" class="menu-drawer__footer-info-link">Refunds &amp; Returns</a></li>
-                    <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}" class="menu-drawer__footer-info-link">Terms &amp; Conditions</a></li>
-                    <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}" class="menu-drawer__footer-info-link">Privacy Policy</a></li>
-                    <li><a href="{{ routes.contact_url }}" class="menu-drawer__footer-info-link">Contact Us</a></li>
-                  {%- endif -%}
-                </ul>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -258,5 +246,13 @@
       label.style.textDecoration = 'none';
     }
   });
+
+  // Accordion aria-expanded sync
+  details.addEventListener('toggle', function(e) {
+    var target = e.target;
+    if (!target.classList.contains('menu-drawer__details--accordion')) return;
+    var summary = target.querySelector('summary');
+    if (summary) summary.setAttribute('aria-expanded', target.open ? 'true' : 'false');
+  }, true);
 })();
 </script>
