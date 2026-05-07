@@ -93,8 +93,8 @@
 
 /* Badge */
 @keyframes banner-badge-pulse {
-  0%   { background-color: rgba(230, 254, 82, 0.08); }
-  100% { background-color: rgba(230, 254, 82, 0.35); }
+  0%   { background-color: rgba(230, 254, 82, 0.10); }
+  100% { background-color: rgba(230, 254, 82, 0.40); }
 }
 
 .product-reveal-banner__badge {
