@@ -504,6 +504,7 @@ p {
         box-sizing: border-box;
         font-size: calc(var(--font-body-scale) * 62.5%);
         height: 100%;
+        overflow-x: hidden;
       }
 
       body {
@@ -588,6 +589,56 @@ p {
     </main>
 
     {% sections 'footer-group' %}
+
+    <script>
+      (function () {
+        var header, main, headerHeight, headerTop;
+
+        function measure() {
+          headerHeight = header.offsetHeight;
+          var wasFixed = header.style.position === 'fixed';
+          if (wasFixed) {
+            header.style.position = '';
+            main.style.paddingTop = '';
+          }
+          headerTop = header.getBoundingClientRect().top + window.scrollY;
+          if (wasFixed) onScroll();
+        }
+
+        function onScroll() {
+          if (window.scrollY >= headerTop) {
+            header.style.position = 'fixed';
+            header.style.top = '0';
+            header.style.left = '0';
+            header.style.width = '100%';
+            header.style.zIndex = '100';
+            main.style.paddingTop = headerHeight + 'px';
+          } else {
+            header.style.position = '';
+            header.style.top = '';
+            header.style.left = '';
+            header.style.width = '';
+            header.style.zIndex = '';
+            main.style.paddingTop = '';
+          }
+        }
+
+        function init() {
+          header = document.querySelector('.section-header');
+          main = document.getElementById('MainContent');
+          if (!header || !main) return;
+          measure();
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', measure);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', init);
+        } else {
+          init();
+        }
+      })();
+    </script>
 
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>

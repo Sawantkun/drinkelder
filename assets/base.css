@@ -2416,6 +2416,7 @@ input[type='checkbox'] {
   z-index: 4;
 }
 
+
 .section-header ~ .shopify-section-group-header-group {
   z-index: initial;
 }
