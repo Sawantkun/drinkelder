@@ -198,15 +198,18 @@
     };
 
     const expand = (card) => {
+      section.querySelectorAll('.ingredient-showcase__card.is-expanded').forEach(collapse);
       card.classList.add('is-expanded');
       card.querySelectorAll('.ingredient-showcase__toggle').forEach(b => b.setAttribute('aria-expanded', 'true'));
     };
 
-    // Whole card click → expand
+    // Whole card click → expand; click again → collapse
     section.querySelectorAll('.ingredient-showcase__card').forEach(function(card) {
       card.style.cursor = 'pointer';
       card.addEventListener('click', function(e) {
-        if (!card.classList.contains('is-expanded')) {
+        if (card.classList.contains('is-expanded')) {
+          collapse(card);
+        } else {
           expand(card);
         }
       });

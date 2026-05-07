@@ -2397,6 +2397,7 @@ input[type='checkbox'] {
 .shopify-section-header-sticky {
   position: sticky;
   top: 0;
+  z-index: 5;
 }
 
 .shopify-section-header-hidden {
