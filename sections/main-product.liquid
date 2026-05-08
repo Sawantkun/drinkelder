@@ -14,27 +14,67 @@
       top: 0 !important;
       left: 0 !important;
     }
-    media-gallery.is-sticky .product__media.media,
-    media-gallery.is-sticky .product-media-container {
-      max-height: calc(100vh - 17rem);
-    }
   }
 </style>
 <script>
   (function () {
-    if (window.innerWidth < 750) return;
-    var gallery = document.querySelector('media-gallery');
-    if (!gallery) return;
-    var stickyTop = parseFloat(getComputedStyle(gallery).top) || 80;
-    function onScroll() {
-      if (gallery.getBoundingClientRect().top <= stickyTop + 1) {
-        gallery.classList.add('is-sticky');
-      } else {
-        gallery.classList.remove('is-sticky');
+    function initProductSticky() {
+      var gallery = document.querySelector('media-gallery');
+      if (!gallery) return;
+      var mediaWrapper = gallery.closest('.product__media-wrapper') || gallery.parentElement;
+      if (!mediaWrapper) return;
+
+      var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      var STICKY_TOP = 5 * rem;
+
+      function resetGallery() {
+        gallery.style.position = '';
+        gallery.style.top = '';
+        gallery.style.bottom = '';
+        gallery.style.left = '';
+        gallery.style.width = '';
       }
+
+      function updateSticky() {
+        if (window.innerWidth < 750) {
+          resetGallery();
+          return;
+        }
+
+        var wrapperRect = mediaWrapper.getBoundingClientRect();
+        var galleryH = gallery.offsetHeight;
+
+        if (wrapperRect.top > STICKY_TOP) {
+          resetGallery();
+        } else if (wrapperRect.bottom >= STICKY_TOP + galleryH) {
+          gallery.style.position = 'fixed';
+          gallery.style.top = STICKY_TOP + 'px';
+          gallery.style.bottom = '';
+          gallery.style.left = wrapperRect.left + 'px';
+          gallery.style.width = mediaWrapper.offsetWidth + 'px';
+        } else {
+          gallery.style.position = 'absolute';
+          gallery.style.top = 'auto';
+          gallery.style.bottom = '0';
+          gallery.style.left = '';
+          gallery.style.width = '100%';
+        }
+      }
+
+      window.addEventListener('scroll', updateSticky, { passive: true });
+      window.addEventListener('resize', function () {
+        rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        STICKY_TOP = 5 * rem;
+        updateSticky();
+      }, { passive: true });
+      updateSticky();
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProductSticky);
+    } else {
+      initProductSticky();
+    }
   })();
 </script>
 

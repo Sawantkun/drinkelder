@@ -11,8 +11,7 @@
 
   /* The container that stays fixed while scrolling through the track */
   .manifesto-sticky-container {
-    position: sticky;
-    top: 60px;
+    position: relative;
     height: 90vh;
     display: flex;
     align-items: center;
@@ -273,9 +272,40 @@
       const wrapper = document.querySelector('[data-manifesto-sticky]');
       if (!wrapper) return;
 
+      const stickyContainer = wrapper.querySelector('.manifesto-sticky-container');
       const container = wrapper.querySelector('.manifesto__gradient-words-container');
       const track = wrapper.querySelector('.manifesto__words-track');
-      if (!track || !container) return;
+      if (!track || !container || !stickyContainer) return;
+
+      const STICKY_TOP = 60;
+
+      const updateSticky = () => {
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const containerH = stickyContainer.offsetHeight;
+
+        if (wrapperRect.top > STICKY_TOP) {
+          // Before sticky zone — reset to normal flow
+          stickyContainer.style.position = '';
+          stickyContainer.style.top = '';
+          stickyContainer.style.bottom = '';
+          stickyContainer.style.left = '';
+          stickyContainer.style.width = '';
+        } else if (wrapperRect.bottom >= STICKY_TOP + containerH) {
+          // Inside sticky zone — pin it
+          stickyContainer.style.position = 'fixed';
+          stickyContainer.style.top = STICKY_TOP + 'px';
+          stickyContainer.style.bottom = '';
+          stickyContainer.style.left = wrapperRect.left + 'px';
+          stickyContainer.style.width = wrapper.offsetWidth + 'px';
+        } else {
+          // Past sticky zone — anchor to wrapper bottom
+          stickyContainer.style.position = 'absolute';
+          stickyContainer.style.top = 'auto';
+          stickyContainer.style.bottom = '0';
+          stickyContainer.style.left = '';
+          stickyContainer.style.width = '100%';
+        }
+      };
 
       let oneSetHeight = track.offsetHeight / 2;
       container.style.height = `${oneSetHeight}px`;
@@ -326,14 +356,16 @@
         rafId = requestAnimationFrame(tick);
       };
 
-      window.addEventListener('scroll', computeTarget, { passive: true });
+      window.addEventListener('scroll', () => { computeTarget(); updateSticky(); }, { passive: true });
 
       window.addEventListener('resize', () => {
         oneSetHeight = track.offsetHeight / 2;
         container.style.height = `${oneSetHeight}px`;
         computeTarget();
+        updateSticky();
       });
 
+      updateSticky();
       computeTarget();
       // Seed the gradient colours before any scrolling happens
       updateWords(0);
