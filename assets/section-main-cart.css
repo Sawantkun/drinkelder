@@ -29,9 +29,9 @@
   display: none;
 }
 
-.cart-page.is-empty .cart__login-title,
-.cart-page.is-empty .cart__login-paragraph {
-  font-weight: 400;
+.cart-page.is-empty .cart__login-paragraph a {
+  font-family: var(--font-custom-body) !important;
+  font-weight: 400 !important;
 }
 
 .cart-page.is-empty .cart__warnings .button {
