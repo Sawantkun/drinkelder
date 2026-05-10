@@ -29,6 +29,11 @@
   display: none;
 }
 
+.cart-page.is-empty .cart__login-title,
+.cart-page.is-empty .cart__login-paragraph {
+  font-weight: 400;
+}
+
 .cart-page.is-empty .cart__warnings .button {
   background: var(--color-brand-lime);
   color: #0f1015;
