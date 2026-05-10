@@ -29,6 +29,41 @@
   display: none;
 }
 
+.cart-page.is-empty .cart__warnings .button {
+  background: var(--color-brand-lime);
+  color: #0f1015;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 32px;
+  min-width: unset;
+  min-height: unset;
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+  font-size: 18px;
+  line-height: 1.38;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cart-page.is-empty .cart__warnings .button::before,
+.cart-page.is-empty .cart__warnings .button::after {
+  border-radius: 4px;
+}
+
+.cart-page.is-empty .cart__warnings .button::after {
+  box-shadow: none;
+}
+
+.cart-page.is-empty .cart__warnings .button:not([disabled]):hover::after {
+  box-shadow: none;
+}
+
+.cart-page.is-empty .cart__warnings .button:hover {
+  background: var(--color-brand-dark-navy, #0f1015);
+  color: var(--color-brand-lime);
+}
+
 /* Override component-cart.css border on cart__items */
 .cart-page .cart__items {
   border-bottom: none;
