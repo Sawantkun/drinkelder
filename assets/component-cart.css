@@ -35,10 +35,12 @@ cart-items.is-empty .title-wrapper-with-link,
 
 .cart__login-paragraph {
   margin-top: 0.8rem;
+    letter-spacing:0.2px;
 }
 
 .cart__login-paragraph a {
   font-size: inherit;
+        letter-spacing:0.2px;
 }
 
 @media screen and (min-width: 990px) {
