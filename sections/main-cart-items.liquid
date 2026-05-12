@@ -109,6 +109,9 @@
                           {%- if item.original_price != item.final_price -%}
                             <s class="cart-page__price-was">₹{{ item.original_price | money_without_currency }}</s>
                             <span class="cart-page__price-now">₹{{ item.final_price | money_without_currency }}</span>
+                          {%- elsif item.variant.compare_at_price > item.original_price -%}
+                            <s class="cart-page__price-was">₹{{ item.variant.compare_at_price | money_without_currency }}</s>
+                            <span class="cart-page__price-now">₹{{ item.original_price | money_without_currency }}</span>
                           {%- else -%}
                             <span class="cart-page__price-now">₹{{ item.original_price | money_without_currency }}</span>
                           {%- endif -%}
@@ -204,7 +207,6 @@
                       <div class="cart-page__line-total">
                         {%- render 'loading-spinner' -%}
                         {%- if item.original_line_price != item.final_line_price -%}
-                          <s class="cart-page__line-was">₹{{ item.original_line_price | money_without_currency }}</s>
                           <span class="cart-page__line-price">₹{{ item.final_line_price | money_without_currency }}</span>
                         {%- else -%}
                           <span class="cart-page__line-price">₹{{ item.original_line_price | money_without_currency }}</span>
