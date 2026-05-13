@@ -154,6 +154,7 @@
             autocapitalize="off"
             value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
             aria-required="true"
+            required
             {% if form.errors contains 'email' %}
               aria-invalid="true"
               aria-describedby="ContactForm-email-error"
@@ -219,14 +220,22 @@
     var form = document.getElementById('ContactForm');
     if (!form) return;
 
+    var submitting = false;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      if (submitting) return;
+      submitting = true;
+
       var btn = form.querySelector('[type="submit"]');
       var originalText = btn.textContent.trim();
-
       btn.textContent = 'Sending...';
-      btn.disabled = true;
 
       fetch(form.action, {
         method: 'POST',
@@ -238,12 +247,12 @@
           form.reset();
           setTimeout(function () {
             btn.textContent = originalText;
-            btn.disabled = false;
+            submitting = false;
           }, 1500);
         })
         .catch(function () {
           btn.textContent = originalText;
-          btn.disabled = false;
+          submitting = false;
         });
     });
   })();
