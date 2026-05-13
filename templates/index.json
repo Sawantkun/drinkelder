@@ -16,15 +16,14 @@
         "announcement_text": "WhatsApp orders available in Mumbai. Quick delivery!",
         "link_text": "Order here.",
         "phone_number": "919930304745",
-        "background_color": "#FCF8F2",
+        "background_color": "#fcf8f2",
         "text_color": "#475569",
         "link_color": "#121212",
-        "icon_color": "#25D366",
+        "icon_color": "#25d366",
         "text_size": 12,
         "icon_size": 12,
         "padding_top": 8,
-        "padding_bottom": 8,
-        "show_separator":false
+        "padding_bottom": 8
       }
     },
     "image_banner": {
@@ -131,11 +130,9 @@
         "show_separator": false,
         "separator_text": "",
         "color_scheme": "scheme-1",
-        
         "padding_top": 24,
         "padding_bottom": 24,
-        "custom_class": "",
-        
+        "custom_class": ""
       }
     },
     "manual_product_Lwcd79": {
@@ -144,18 +141,16 @@
         "card_7TRFHn": {
           "type": "card",
           "settings": {
-            "product": "peach-hibiscus",
-            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
+            "product": "citrus-elderflower",
             "card_title": "BRIGHTER MOOD",
             "flavor": "Citrus Elderflower",
-            "description": "For light, upbeat moments",
+            "description": "For light, upbeat moments"
           }
         },
         "card_fLhQP3": {
           "type": "card",
           "settings": {
             "product": "peach-hibiscus",
-            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
             "card_title": "STEADY STATE",
             "flavor": "PEACH HIBISCUS",
             "description": "For moments of clarity & focus"
@@ -164,9 +159,8 @@
         "card_eLrghT": {
           "type": "card",
           "settings": {
-            "product": "peach-hibiscus",
-            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
-            "card_title": "BOUNCE BACK",
+            "product": "lime-watermelon",
+            "card_title": "ACTIVE RECOVERY",
             "flavor": "LIME WATERMELON",
             "description": "To recharge & rebound"
           }
@@ -174,9 +168,8 @@
         "card_HpTbDy": {
           "type": "card",
           "settings": {
-            "product": "peach-hibiscus",
-            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
-            "card_title": "EASY GOING",
+            "product": "blueberry-bluepea",
+            "card_title": "BALANCED CALM",
             "flavor": "BLUEBERRY BLUEPEA",
             "description": "for light, upbeat moments"
           }
@@ -210,7 +203,7 @@
           "settings": {
             "image_fit": true,
             "anchor_x": 30,
-            "anchor_y":0,
+            "anchor_y": 0,
             "image_width_percent": 22,
             "image_width_mobile_percent": 44,
             "parallax_speed": 0.4,
@@ -233,20 +226,6 @@
             "drop_shadow": false
           }
         },
-        "floating_image_KU4NAf": {
-          "type": "floating_image",
-          "settings": {
-            "image_fit": true,
-            "anchor_x": 11,
-            "anchor_y": 58,
-            "image_width_percent": 22,
-            "image_width_mobile_percent": 44,
-            "parallax_speed": 0.8,
-            "z_index": 3,
-            "border_radius": 0,
-            "drop_shadow": false
-          }
-        },
         "floating_image_new": {
           "type": "floating_image",
           "settings": {
@@ -260,6 +239,20 @@
             "border_radius": 0,
             "drop_shadow": false
           }
+        },
+        "floating_image_KU4NAf": {
+          "type": "floating_image",
+          "settings": {
+            "image_fit": true,
+            "anchor_x": 11,
+            "anchor_y": 58,
+            "image_width_percent": 22,
+            "image_width_mobile_percent": 44,
+            "parallax_speed": 0.8,
+            "z_index": 3,
+            "border_radius": 0,
+            "drop_shadow": false
+          }
         }
       },
       "block_order": [
@@ -270,7 +263,7 @@
       ],
       "name": "Sticky parallax image",
       "settings": {
-        "background_color": "#BCF569",
+        "background_color": "#bcf569",
         "section_height_vh": 110,
         "panel_min_vh": 100,
         "parallax_max_distance": 220,
@@ -452,14 +445,6 @@
             "image_link": ""
           }
         },
-        "image_W7cMVQ": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/image_1_f23496e8-516a-4726-9281-56367434ff0a.png",
-            "image_height": 120,
-            "image_link": ""
-          }
-        },
         "image_z47icF": {
           "type": "image",
           "settings": {
@@ -508,9 +493,7 @@
       "settings": {
         "image_position": "center center",
         "heading": "Whatever the moment, Elder fits right in.",
-        "subheading": "At work, after movement, with food,<br/> between meetings, alone or with friends.",
-        "text_color": "#ffffff",
-        "animate_heading": true,
+        "subheading": "At work, after movement, with food,<br> between meetings, alone or with friends.",
         "product": "discovery-pack",
         "product_title": "",
         "product_description": "Four flavours. Four states. One 24-pack.",
@@ -518,8 +501,6 @@
         "button_color": "#e4f54a",
         "button_text_color": "#000000",
         "show_placeholder_card": true,
-        "show_gradient": true,
-        "gradient_color": "#c5e87c",
         "padding_top": 0,
         "padding_bottom": 0
       }

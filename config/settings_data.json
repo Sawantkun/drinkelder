@@ -127,6 +127,7 @@
     "show_cart_note": false,
     "cart_drawer_collection": "",
     "cart_color_scheme": "scheme-1",
+    "mobile_menu": "main-menu-mobile",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",

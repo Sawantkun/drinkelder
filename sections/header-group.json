@@ -43,7 +43,7 @@
           "settings": {
             "parent_menu_handle": "Shop",
             "menu_item_handle": "BRIGHTER MOOD",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "product": "citrus-elderflower",
             "subtitle": "Citrus Elderflower",
             "featured_layout": false
           }
@@ -53,7 +53,7 @@
           "settings": {
             "parent_menu_handle": "Shop",
             "menu_item_handle": "STEADY STATE",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "product": "peach-hibiscus",
             "subtitle": "Peach Hibiscus",
             "featured_layout": false
           }
@@ -62,8 +62,8 @@
           "type": "menu_dropdown_item",
           "settings": {
             "parent_menu_handle": "Shop",
-            "menu_item_handle": "BOUNCE BACK",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "menu_item_handle": "ACTIVE RECOVERY",
+            "product": "lime-watermelon",
             "subtitle": "Lime Watermelon",
             "featured_layout": false
           }
@@ -72,8 +72,8 @@
           "type": "menu_dropdown_item",
           "settings": {
             "parent_menu_handle": "Shop",
-            "menu_item_handle": "Active Recovery",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "menu_item_handle": "BALANCED CALM",
+            "product": "blueberry-bluepea",
             "subtitle": "Tropical Mango",
             "featured_layout": false
           }
@@ -82,8 +82,8 @@
           "type": "menu_dropdown_item",
           "settings": {
             "parent_menu_handle": "Shop",
-            "menu_item_handle": "EASY GOING",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "menu_item_handle": "BALANCED CALM",
+            "product": "blueberry-bluepea",
             "subtitle": "Blueberry Bluepea",
             "featured_layout": false
           }
@@ -93,7 +93,7 @@
           "settings": {
             "parent_menu_handle": "Shop",
             "menu_item_handle": "BALANCE PACK",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "product": "balance-pack",
             "subtitle": "Citrus Elderflower",
             "featured_layout": false
           }
@@ -103,7 +103,7 @@
           "settings": {
             "parent_menu_handle": "Shop",
             "menu_item_handle": "MOMENTUM PACK",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "product": "momentum-pack",
             "subtitle": "Citrus Elderflower",
             "featured_layout": false
           }
@@ -113,7 +113,7 @@
           "settings": {
             "parent_menu_handle": "Shop",
             "menu_item_handle": "DISCOVERY PACK",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "product": "discovery-pack",
             "subtitle": "Citrus Elderflower",
             "featured_layout": false
           }
@@ -123,7 +123,7 @@
           "settings": {
             "parent_menu_handle": "Shop",
             "menu_item_handle": "SUPER-HOST PACK",
-            "image": "shopify://shop_images/Frame_1618871646.png",
+            "product": "super-host-pack",
             "subtitle": "Six of Each in One 24-pack.",
             "featured_layout": true
           }
@@ -149,6 +149,8 @@
         "show_line_separator": false,
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
+        "header_bg_color": "#ffffff",
+        "menu_bg_color": "#ffffff",
         "enable_country_selector": true,
         "enable_language_selector": false,
         "enable_customer_avatar": true,
@@ -158,6 +160,12 @@
         "discount_modal_placeholder": "Enter your email",
         "discount_modal_button": "SUBMIT",
         "discount_modal_trigger_label": "Open promotional offer",
+        "drawer_info_menu_handle": "",
+        "drawer_whatsapp_number": "",
+        "drawer_contact_email": "",
+        "drawer_collab_url": "",
+        "drawer_bulk_url": "",
+        "drawer_concern_url": "",
         "padding_top": 0,
         "padding_bottom": 0
       }
