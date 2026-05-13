@@ -23,6 +23,10 @@ if (!customElements.get('product-form')) {
 
         this.handleErrorMessage();
 
+        const originalText = this.submitButtonText ? this.submitButtonText.textContent.trim() : '';
+        if (this.submitButtonText) this.submitButtonText.textContent = 'Adding...';
+        this._submitSuccess = false;
+
         this.submitButton.setAttribute('aria-disabled', true);
         this.submitButton.classList.add('loading');
         this.querySelector('.loading__spinner').classList.remove('hidden');
@@ -30,20 +34,19 @@ if (!customElements.get('product-form')) {
         const packCheckboxes = Array.from(document.querySelectorAll('[data-pack-checkbox]')).filter(cb => cb.form === this.form && cb.checked);
 
         if (packCheckboxes.length > 0) {
-          const sectionsToRender = this.cart ? this.cart.getSectionsToRender().map((s) => s.id) : [];
+          const sectionsToRender = this.cart
+            ? this.cart.getSectionsToRender().map((s) => s.id)
+            : ['cart-icon-bubble'];
           if (this.cart) this.cart.setActiveElement(document.activeElement);
 
-          const quantity = this.form.elements['quantity']?.value || 1;
           const payload = {
             items: Array.from(packCheckboxes).map((cb) => ({
               id: parseInt(cb.dataset.variantId),
               quantity: 1,
             })),
+            sections: sectionsToRender,
+            sections_url: window.location.pathname,
           };
-          if (sectionsToRender.length) {
-            payload.sections = sectionsToRender;
-            payload.sections_url = window.location.pathname;
-          }
 
           const config = fetchConfig('javascript');
           config.headers['X-Requested-With'] = 'XMLHttpRequest';
@@ -68,19 +71,21 @@ if (!customElements.get('product-form')) {
                 });
                 this.handleErrorMessage(response.description);
                 return;
-              } else if (!this.cart) {
-                window.location = window.routes.cart_url;
-                return;
               }
               this.error = false;
+              this._submitSuccess = true;
               publish(PUB_SUB_EVENTS.cartUpdate, {
                 source: 'product-form',
                 productVariantId: payload.items[0]?.id,
                 cartData: response,
               });
-              CartPerformance.measure('add:paint-updated-sections', () => {
-                this.cart.renderContents(response);
-              });
+              if (this.cart) {
+                CartPerformance.measure('add:paint-updated-sections', () => {
+                  this.cart.renderContents(response);
+                });
+              } else {
+                this._updateCartIcon(response);
+              }
             })
             .catch((e) => {
               console.error(e);
@@ -91,6 +96,12 @@ if (!customElements.get('product-form')) {
               this.submitButton.removeAttribute('aria-disabled');
               if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
               this.querySelector('.loading__spinner').classList.add('hidden');
+              if (this._submitSuccess && this.submitButtonText) {
+                this.submitButtonText.textContent = 'Added!';
+                setTimeout(() => { if (this.submitButtonText) this.submitButtonText.textContent = originalText; }, 1500);
+              } else if (this.submitButtonText) {
+                this.submitButtonText.textContent = originalText;
+              }
             });
           return;
         }
@@ -100,14 +111,12 @@ if (!customElements.get('product-form')) {
         delete config.headers['Content-Type'];
 
         const formData = new FormData(this.form);
-        if (this.cart) {
-          formData.append(
-            'sections',
-            this.cart.getSectionsToRender().map((section) => section.id)
-          );
-          formData.append('sections_url', window.location.pathname);
-          this.cart.setActiveElement(document.activeElement);
-        }
+        formData.append(
+          'sections',
+          this.cart ? this.cart.getSectionsToRender().map((section) => section.id) : ['cart-icon-bubble']
+        );
+        formData.append('sections_url', window.location.pathname);
+        if (this.cart) this.cart.setActiveElement(document.activeElement);
         config.body = formData;
 
         fetch(`${routes.cart_add_url}`, config)
@@ -129,39 +138,39 @@ if (!customElements.get('product-form')) {
               soldOutMessage.classList.remove('hidden');
               this.error = true;
               return;
-            } else if (!this.cart) {
-              window.location = window.routes.cart_url;
-              return;
             }
 
-            const startMarker = CartPerformance.createStartingMarker('add:wait-for-subscribers');
-            if (!this.error)
-              publish(PUB_SUB_EVENTS.cartUpdate, {
-                source: 'product-form',
-                productVariantId: formData.get('id'),
-                cartData: response,
-              }).then(() => {
-                CartPerformance.measureFromMarker('add:wait-for-subscribers', startMarker);
-              });
             this.error = false;
-            const quickAddModal = this.closest('quick-add-modal');
-            if (quickAddModal) {
-              document.body.addEventListener(
-                'modalClosed',
-                () => {
-                  setTimeout(() => {
-                    CartPerformance.measure("add:paint-updated-sections", () => {
-                      this.cart.renderContents(response);
+            this._submitSuccess = true;
+
+            publish(PUB_SUB_EVENTS.cartUpdate, {
+              source: 'product-form',
+              productVariantId: formData.get('id'),
+              cartData: response,
+            });
+
+            if (this.cart) {
+              const quickAddModal = this.closest('quick-add-modal');
+              if (quickAddModal) {
+                document.body.addEventListener(
+                  'modalClosed',
+                  () => {
+                    setTimeout(() => {
+                      CartPerformance.measure('add:paint-updated-sections', () => {
+                        this.cart.renderContents(response);
+                      });
                     });
-                  });
-                },
-                { once: true }
-              );
-              quickAddModal.hide(true);
+                  },
+                  { once: true }
+                );
+                quickAddModal.hide(true);
+              } else {
+                CartPerformance.measure('add:paint-updated-sections', () => {
+                  this.cart.renderContents(response);
+                });
+              }
             } else {
-              CartPerformance.measure("add:paint-updated-sections", () => {
-                this.cart.renderContents(response);
-              });
+              this._updateCartIcon(response);
             }
           })
           .catch((e) => {
@@ -172,9 +181,25 @@ if (!customElements.get('product-form')) {
             if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
             if (!this.error) this.submitButton.removeAttribute('aria-disabled');
             this.querySelector('.loading__spinner').classList.add('hidden');
-
-            CartPerformance.measureFromEvent("add:user-action", evt);
+            if (this._submitSuccess && this.submitButtonText) {
+              this.submitButtonText.textContent = 'Added!';
+              setTimeout(() => { if (this.submitButtonText) this.submitButtonText.textContent = originalText; }, 1500);
+            } else if (this.submitButtonText) {
+              this.submitButtonText.textContent = originalText;
+            }
+            CartPerformance.measureFromEvent('add:user-action', evt);
           });
+      }
+
+      _updateCartIcon(response) {
+        if (!response || !response.sections) return;
+        const sectionHtml = response.sections['cart-icon-bubble'];
+        if (!sectionHtml) return;
+        const cartIconEl = document.getElementById('cart-icon-bubble');
+        if (!cartIconEl) return;
+        const parsed = new DOMParser().parseFromString(sectionHtml, 'text/html');
+        const inner = parsed.querySelector('.shopify-section');
+        if (inner) cartIconEl.innerHTML = inner.innerHTML;
       }
 
       handleErrorMessage(errorMessage = false) {

@@ -287,7 +287,7 @@
         "bundle_yff3bA": {
           "type": "bundle",
           "settings": {
-            "product": "discovery-pack",
+            "product": "balance-pack",
             "custom_image": "shopify://shop_images/Pack_SKUs.png",
             "pack_title": "Balance",
             "pack_title_line_2": "Pack",
@@ -297,7 +297,7 @@
         "bundle_CKPPPm": {
           "type": "bundle",
           "settings": {
-            "product": "discovery-pack",
+            "product": "momentum-pack",
             "custom_image": "shopify://shop_images/Pack_SKUs.png",
             "pack_title": "Momentum",
             "pack_title_line_2": "Pack",
@@ -494,7 +494,7 @@
         "image_position": "center center",
         "heading": "Whatever the moment, Elder fits right in.",
         "subheading": "At work, after movement, with food,<br> between meetings, alone or with friends.",
-        "product": "discovery-pack",
+        "product": "super-host-pack",
         "product_title": "",
         "product_description": "Four flavours. Four states. One 24-pack.",
         "button_text": "ADD TO CART",

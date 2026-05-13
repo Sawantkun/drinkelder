@@ -131,41 +131,65 @@
       form.addEventListener('submit', function(e) {
         e.preventDefault();
         const button = form.querySelector('.product-reveal-banner__button');
-        const originalText = button.textContent;
-        
+        const originalText = button.textContent.trim();
+
         button.textContent = 'ADDING...';
         button.disabled = true;
 
-        fetch('/cart/add.js', {
+        const cartEl = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+        const sectionsToRender = cartEl
+          ? cartEl.getSectionsToRender().map(function(s) { return s.id; })
+          : ['cart-icon-bubble'];
+        if (cartEl && typeof cartEl.setActiveElement === 'function') cartEl.setActiveElement(document.activeElement);
+
+        fetch(window.Shopify.routes.root + 'cart/add.js', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
           },
           body: JSON.stringify({
-            id: form.querySelector('[name="id"]').value,
-            quantity: 1
+            id: parseInt(form.querySelector('[name="id"]').value, 10),
+            quantity: 1,
+            sections: sectionsToRender,
+            sections_url: window.location.pathname,
           })
         })
-        .then(response => response.json())
-        .then(data => {
-          button.textContent = 'ADDED!';
-          setTimeout(() => {
-            button.textContent = originalText;
-            button.disabled = false;
-          }, 1500);
-          
-          document.dispatchEvent(new CustomEvent('cart:updated'));
-          
-          if (typeof window.refreshCart === 'function') {
-            window.refreshCart();
-          }
+        .then(function(response) {
+          if (!response.ok) return response.json().then(function(err) { throw err; });
+          return response.json();
         })
-        .catch(error => {
-          button.textContent = 'ERROR';
-          setTimeout(() => {
+        .then(function(data) {
+          button.textContent = 'ADDED!';
+
+          if (typeof publish === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+            publish(PUB_SUB_EVENTS.cartUpdate, {
+              source: 'product-form',
+              productVariantId: parseInt(form.querySelector('[name="id"]').value, 10),
+              cartData: data,
+            });
+          }
+
+          if (cartEl && typeof cartEl.renderContents === 'function') {
+            cartEl.renderContents(data);
+          } else if (data.sections && data.sections['cart-icon-bubble']) {
+            var cartIconEl = document.getElementById('cart-icon-bubble');
+            if (cartIconEl) {
+              var parsed = new DOMParser().parseFromString(data.sections['cart-icon-bubble'], 'text/html');
+              var inner = parsed.querySelector('.shopify-section');
+              if (inner) cartIconEl.innerHTML = inner.innerHTML;
+            }
+          }
+
+          setTimeout(function() {
             button.textContent = originalText;
             button.disabled = false;
           }, 1500);
+        })
+        .catch(function(error) {
+          console.error('Cart add error:', error);
+          button.textContent = originalText;
+          button.disabled = false;
         });
       });
     }

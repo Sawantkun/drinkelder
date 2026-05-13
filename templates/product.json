@@ -103,7 +103,9 @@
         "other_skus": {
           "type": "other_skus",
           "settings": {
-            "heading": "Other options"
+            "heading": "Other options",
+            "collection": "",
+            "collection_handle": "all"
           }
         }
       },
@@ -122,6 +124,7 @@
         "other_skus"
       ],
       "settings": {
+        "show_breadcrumb": true,
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
         "media_size": "medium",
@@ -229,21 +232,21 @@
           "type": "icon",
           "settings": {
             "icon_image": "shopify://shop_images/Component_1_1.svg",
-            "icon_label": "LOW CAL <br/> <20"
+            "icon_label": "LOW CAL <br> <20"
           }
         },
         "icon_Hqbnc8": {
           "type": "icon",
           "settings": {
             "icon_image": "shopify://shop_images/Component_1_2.svg",
-            "icon_label": "NO ADDED <br/> SUGAR"
+            "icon_label": "NO ADDED <br> SUGAR"
           }
         },
         "icon_fTz7XF": {
           "type": "icon",
           "settings": {
             "icon_image": "shopify://shop_images/Component_1_3.svg",
-            "icon_label": "NO ADDED <br/> CAFFEINE"
+            "icon_label": "NO ADDED <br> CAFFEINE"
           }
         },
         "botanical_6y7NHc": {
@@ -296,8 +299,7 @@
         "card_6FK638": {
           "type": "card",
           "settings": {
-            "product": "peach-hibiscus",
-            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
+            "product": "citrus-elderflower",
             "card_title": "BRIGHTER MOOD",
             "flavor": "Citrus Elderflower",
             "description": "For light, upbeat moments"
@@ -307,7 +309,6 @@
           "type": "card",
           "settings": {
             "product": "peach-hibiscus",
-            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
             "card_title": "STEADY STATE",
             "flavor": "PEACH HIBISCUS",
             "description": "For moments of clarity & focus"
@@ -316,9 +317,8 @@
         "card_G4rheJ": {
           "type": "card",
           "settings": {
-            "product": "peach-hibiscus",
-            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
-            "card_title": "BOUNCE BACK",
+            "product": "blueberry-bluepea",
+            "card_title": "BALANCED CALM",
             "flavor": "LIME WATERMELON",
             "description": "To recharge & rebound"
           }
@@ -326,9 +326,8 @@
         "card_HbGp8T": {
           "type": "card",
           "settings": {
-            "product": "peach-hibiscus",
-            "cover_image": "shopify://shop_images/G9rjiTtR2iUjE7B1jBCAlzCBZ4_png.png",
-            "card_title": "EASY GOING",
+            "product": "grapefruit-orange",
+            "card_title": "RADIANT GLOW",
             "flavor": "BLUEBERRY BLUEPEA",
             "description": "for light, upbeat moments"
           }
@@ -360,7 +359,7 @@
         "bundle_QCqr9y": {
           "type": "bundle",
           "settings": {
-            "product": "discovery-pack",
+            "product": "balance-pack",
             "custom_image": "shopify://shop_images/Pack_SKUs.png",
             "pack_title": "Balance",
             "pack_title_line_2": "Pack",
@@ -370,7 +369,7 @@
         "bundle_LMVzyT": {
           "type": "bundle",
           "settings": {
-            "product": "discovery-pack",
+            "product": "momentum-pack",
             "custom_image": "shopify://shop_images/Pack_SKUs.png",
             "pack_title": "Momentum",
             "pack_title_line_2": "Pack",
@@ -400,7 +399,6 @@
       "type": "image-banner-with-product",
       "name": "Image Banner with Product",
       "settings": {
-        "image": "",
         "image_position": "center center",
         "heading": "Whatever the moment, Elder fits right in.",
         "subheading": "At work, after movement, with food, between meetings, alone or with friends.",

@@ -1,3 +1,4 @@
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 {%- style -%}
   #ImageBannerProduct-{{ section.id }} {
     position: relative;
@@ -324,6 +325,10 @@
     cursor: not-allowed;
   }
 
+  #ImageBannerProduct-{{ section.id }} .banner__card-cta .loading__spinner {
+    display: none;
+  }
+
   /* Placeholder card when no product selected */
   #ImageBannerProduct-{{ section.id }} .banner__card--placeholder .banner__card-image {
     background: #f1f5f9;
@@ -450,23 +455,28 @@
 
           <!-- CTA button -->
           {%- if product != blank -%}
-            {%- form 'product', product, id: 'product-form-banner-{{ section.id }}', class: 'banner__card-form' -%}
-              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-              <button
-                type="submit"
-                name="add"
-                class="banner__card-cta"
-                {%- unless product.selected_or_first_available_variant.available %}
-                  disabled
-                {%- endunless -%}
-              >
-                {%- if product.selected_or_first_available_variant.available -%}
-                  {{ section.settings.button_text | default: 'ADD TO CART' }}
-                {%- else -%}
-                  Sold Out
-                {%- endif -%}
-              </button>
-            {%- endform -%}
+            <product-form data-section-id="{{ section.id }}">
+              {%- form 'product', product, id: 'product-form-banner-{{ section.id }}', class: 'banner__card-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" class="product-variant-id">
+                <button
+                  type="submit"
+                  name="add"
+                  class="banner__card-cta"
+                  {%- unless product.selected_or_first_available_variant.available %}
+                    disabled
+                  {%- endunless -%}
+                >
+                  <span>
+                    {%- if product.selected_or_first_available_variant.available -%}
+                      {{ section.settings.button_text | default: 'ADD TO CART' }}
+                    {%- else -%}
+                      Sold Out
+                    {%- endif -%}
+                  </span>
+                  {%- render 'loading-spinner' -%}
+                </button>
+              {%- endform -%}
+            </product-form>
           {%- else -%}
             <a href="#" class="banner__card-cta">{{ section.settings.button_text | default: 'ADD TO CART' }}</a>
           {%- endif -%}

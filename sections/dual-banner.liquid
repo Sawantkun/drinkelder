@@ -301,18 +301,18 @@
 
   #shopify-section-{{ section.id }} .bundle-pack__add-btn .loading__spinner {
     display: none;
-    width: 1.2rem;
-    height: 1.2rem;
   }
 
-  #shopify-section-{{ section.id }} .bundle-pack__add-btn.loading .loading__spinner {
-    display: inline-block;
-    margin-left: 0.5rem;
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn .bundle-pack__adding-text {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .bundle-pack__add-btn.loading .bundle-pack__adding-text {
+    display: inline;
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__add-btn.loading span:first-child {
-    visibility: hidden;
-    width: 0;
+    display: none;
   }
 
   #shopify-section-{{ section.id }} .bundle-pack__placeholder {
@@ -523,6 +523,7 @@
                             {{ 'products.product.sold_out' | t }}
                           {%- endif -%}
                         </span>
+                        <span class="bundle-pack__adding-text">Adding...</span>
                         {%- render 'loading-spinner' -%}
                       </button>
                     {%- endform -%}
