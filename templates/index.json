@@ -273,7 +273,7 @@
         "heading_secondary_color": "#121212",
         "text": "<p>Elder™ is here to be your companion for every way a day can go.<br/>Some days ask for calm, some for clarity, some for brightness, and some for a reset.</p>",
         "link_label": "READ MORE",
-        "link_url": "",
+        "link_url": "shopify://pages/about-us",
         "text_alignment": "center",
         "content_z_index": 8,
         "color_scheme": "",

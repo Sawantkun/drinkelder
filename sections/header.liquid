@@ -210,6 +210,28 @@
     font-family: var(--font-custom-ui);
     font-weight: var(--font-custom-ui-weight);
   }
+
+  .header-discount-modal__input:focus,
+  .header-discount-modal__input:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* Hover effect — Bag */
+  #cart-icon-bubble:hover .header__icon-cart-label {
+    color: rgba(var(--color-foreground), 0.75);
+  }
+
+  /* Hover effect — popup/discount icon */
+  .header__icon--discount-trigger:hover .header__icon-discount-circle {
+    opacity: 0.75;
+  }
+
+  /* Hover effect — nav items with dropdowns (summary, missing link--text) */
+  .header__menu-item.link:not(.link--text):hover p,
+  .header__menu-item.link:not(.link--text):hover span:not(.icon-caret) {
+    color: rgba(var(--color-foreground), 0.75);
+  }
 </style>
 
 {%- style -%}
@@ -514,11 +536,6 @@
           <p class="header-discount-modal__message header-discount-modal__message--error" role="alert">
             {{ form.errors.translated_fields.email | capitalize }}
             {{ form.errors.messages.email }}
-          </p>
-        {%- endif -%}
-        {%- if form.posted_successfully? -%}
-          <p class="header-discount-modal__message header-discount-modal__message--success">
-            {{ 'newsletter.success' | t }}
           </p>
         {%- endif -%}
       {%- endform -%}

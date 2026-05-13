@@ -151,7 +151,6 @@
 
   /* Submit button: var(--color-brand-lime) bg, NinetiesHeadliner 18px, var(--color-brand-dark) text, padding 8px 32px, rounded 4px, tracking 0.18px */
   .elder-footer__newsletter-button {
-    width: 116px;
     flex-shrink: 0;
     background: var(--color-brand-lime);
     color: var(--color-brand-dark);
@@ -535,11 +534,6 @@
                 {{ form.errors.messages.email }}
               </div>
             {%- endif -%}
-            {%- if form.posted_successfully? -%}
-              <div class="elder-footer__newsletter-message elder-footer__newsletter-message--success">
-                {{ 'newsletter.success' | t }}
-              </div>
-            {%- endif -%}
           {%- endform -%}
         {%- endif -%}
 
@@ -791,11 +785,6 @@
                 {{ form.errors.messages.email }}
               </div>
             {%- endif -%}
-            {%- if form.posted_successfully? -%}
-              <div class="elder-footer__newsletter-message elder-footer__newsletter-message--success">
-                {{ 'newsletter.success' | t }}
-              </div>
-            {%- endif -%}
           {%- endform -%}
         {%- endif -%}
 
@@ -819,6 +808,38 @@
     </div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    document.querySelectorAll('.elder-footer__newsletter-form').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('.elder-footer__newsletter-button');
+        var originalText = btn.textContent.trim();
+        btn.textContent = 'Submitting...';
+        btn.disabled = true;
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        })
+          .then(function () {
+            btn.textContent = 'Submitted!';
+            setTimeout(function () {
+              btn.textContent = originalText;
+              btn.disabled = false;
+              form.reset();
+            }, 1500);
+          })
+          .catch(function () {
+            btn.textContent = originalText;
+            btn.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
 
 {% schema %}
 {

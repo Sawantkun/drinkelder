@@ -1,3 +1,19 @@
+{%- style -%}
+  .product-form__submit .loading__spinner { display: none !important; }
+
+  /* Keep dark hover bg while adding, override aria-disabled opacity */
+  product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button.loading {
+    background-color: #0e172a;
+    color: var(--color-brand-lime);
+    opacity: 1;
+  }
+
+  /* Lock yellow while showing "Added!" */
+  product-info[id^='MainProduct-'] .product-form__buttons .product-form__submit.button.added:hover {
+    background-color: var(--color-brand-lime);
+    color: #0F1015;
+  }
+{%- endstyle -%}
 {% comment %}
   Renders product buy-buttons.
   Accepts:

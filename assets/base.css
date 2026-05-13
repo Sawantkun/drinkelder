@@ -3812,5 +3812,31 @@ details-disclosure > details {
 .banner__buttons .button--secondary:hover {
   background-color: #0e172a;
   color:#E6FE52;
-  
+
+}
+
+/* ── Shopify captcha challenge button — match site CTA style ── */
+.shopify-challenge__button {
+  background-color: var(--color-brand-lime) !important;
+  color: #0f1015 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 12px 32px !important;
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight) !important;
+  font-size: var(--font-nav-size) !important;
+  letter-spacing: var(--font-nav-letter-spacing) !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease, color 0.2s ease !important;
+}
+
+.shopify-challenge__button::before,
+.shopify-challenge__button::after {
+  display: none !important;
+}
+
+.shopify-challenge__button:hover {
+  background-color: var(--color-brand-dark-navy) !important;
+  color: var(--color-brand-lime) !important;
 }

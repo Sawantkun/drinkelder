@@ -12,6 +12,85 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  /* ── Hide floating labels — use placeholders instead ── */
+  .contact .field__label {
+    display: none !important;
+  }
+
+  /* ── Remove Dawn's pseudo-element border on .field ── */
+  .contact .field:after,
+  .contact .field:before {
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* ── Input fields — match search page style ── */
+  .contact .field__input,
+  .contact .text-area.field__input,
+  .contact .field__input:focus,
+  .contact .field__input:not(:placeholder-shown),
+  .contact .field__input:-webkit-autofill,
+  .contact .text-area.field__input:focus,
+  .contact .text-area.field__input:not(:placeholder-shown) {
+    background: #fcf8f2 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 12px 16px !important;
+    font-family: var(--font-custom-ui) !important;
+    font-size: 14px !important;
+    line-height: 1.38 !important;
+    color: #0f1015 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .contact .field__input:focus,
+  .contact .field__input:focus-visible,
+  .contact .text-area.field__input:focus {
+    background: #ede9e0 !important;
+  }
+
+  .contact .field__input::placeholder,
+  .contact .text-area.field__input::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+  }
+
+  /* ── CTA button — match lime footer/search style ── */
+  .contact__button .button {
+    background: var(--color-brand-lime) !important;
+    color: #0f1015 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 12px 32px !important;
+    font-family: var(--font-custom-heading) !important;
+    font-weight: var(--font-custom-heading-weight) !important;
+    font-size: var(--font-nav-size) !important;
+    line-height: 1.38 !important;
+    letter-spacing: var(--font-nav-letter-spacing) !important;
+    text-transform: uppercase !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+    box-shadow: none !important;
+  }
+
+  /* Remove Dawn's pseudo-element border + shadow on the button */
+  .contact__button .button::before,
+  .contact__button .button::after {
+    display: none !important;
+  }
+
+  .contact__button .button:hover {
+    background: var(--color-brand-dark-navy, #0f1015) !important;
+    color: var(--color-brand-lime) !important;
+    box-shadow: none !important;
+  }
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
@@ -134,6 +213,41 @@
     {%- endform -%}
   </div>
 </div>
+
+<script>
+  (function () {
+    var form = document.getElementById('ContactForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var btn = form.querySelector('[type="submit"]');
+      var originalText = btn.textContent.trim();
+
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      })
+        .then(function () {
+          btn.textContent = 'Sent!';
+          form.reset();
+          setTimeout(function () {
+            btn.textContent = originalText;
+            btn.disabled = false;
+          }, 1500);
+        })
+        .catch(function () {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        });
+    });
+  })();
+</script>
 
 {% schema %}
 {

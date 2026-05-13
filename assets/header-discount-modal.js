@@ -50,4 +50,34 @@
   dialog.addEventListener('close', () => {
     trigger.setAttribute('aria-expanded', 'false');
   });
+
+  const form = dialog.querySelector('#ContactHeaderDiscount');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = form.querySelector('.header-discount-modal__submit');
+      const originalText = btn.textContent.trim();
+      btn.textContent = 'Submitting...';
+      btn.disabled = true;
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      })
+        .then(function() {
+          btn.textContent = 'Submitted!';
+          setTimeout(function() {
+            closeModal();
+            btn.textContent = originalText;
+            btn.disabled = false;
+            form.reset();
+          }, 1500);
+        })
+        .catch(function() {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        });
+    });
+  }
 })();

@@ -98,7 +98,11 @@ if (!customElements.get('product-form')) {
               this.querySelector('.loading__spinner').classList.add('hidden');
               if (this._submitSuccess && this.submitButtonText) {
                 this.submitButtonText.textContent = 'Added!';
-                setTimeout(() => { if (this.submitButtonText) this.submitButtonText.textContent = originalText; }, 1500);
+                this.submitButton.classList.add('added');
+                setTimeout(() => {
+                  if (this.submitButtonText) this.submitButtonText.textContent = originalText;
+                  this.submitButton.classList.remove('added');
+                }, 1500);
               } else if (this.submitButtonText) {
                 this.submitButtonText.textContent = originalText;
               }
@@ -183,7 +187,11 @@ if (!customElements.get('product-form')) {
             this.querySelector('.loading__spinner').classList.add('hidden');
             if (this._submitSuccess && this.submitButtonText) {
               this.submitButtonText.textContent = 'Added!';
-              setTimeout(() => { if (this.submitButtonText) this.submitButtonText.textContent = originalText; }, 1500);
+              this.submitButton.classList.add('added');
+              setTimeout(() => {
+                if (this.submitButtonText) this.submitButtonText.textContent = originalText;
+                this.submitButton.classList.remove('added');
+              }, 1500);
             } else if (this.submitButtonText) {
               this.submitButtonText.textContent = originalText;
             }

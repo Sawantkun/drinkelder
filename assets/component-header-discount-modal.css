@@ -169,20 +169,20 @@
   white-space: nowrap;
   border: none;
   background: var(--color-brand-lime);
-  color: black;
-  font-weight: 400;
-  font-size: 18px;
+  color: #0f1015;
+  font-family: var(--font-custom-heading) !important;
+  font-weight: var(--font-custom-heading-weight);
+  font-size: var(--font-nav-size);
   letter-spacing: var(--font-nav-letter-spacing);
   text-transform: uppercase;
   cursor: pointer;
   border-radius: 4px;
-  line-height: 45px;
   box-sizing: border-box;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .header-discount-modal__submit:hover {
-  filter: brightness(0.97);
-    background: var(--color-brand-dark-navy);
+  background: var(--color-brand-dark-navy);
   color: var(--color-brand-lime);
 }
 
