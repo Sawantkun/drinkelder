@@ -660,11 +660,34 @@
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": {{ request.origin | append: '/#organization' | json }},
     "name": {{ shop.name | json }},
+    "url": {{ request.origin | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% endif %}
+    {% if shop.description != blank %}
+      "description": {{ shop.description | json }},
+    {% endif %}
+    {% if section.settings.drawer_contact_email != blank or section.settings.drawer_whatsapp_number != blank %}
+      "contactPoint": [
+        {% if section.settings.drawer_contact_email != blank %}
+          {
+            "@type": "ContactPoint",
+            "email": {{ section.settings.drawer_contact_email | json }},
+            "contactType": "customer service"
+          }{% if section.settings.drawer_whatsapp_number != blank %},{% endif %}
+        {% endif %}
+        {% if section.settings.drawer_whatsapp_number != blank %}
+          {
+            "@type": "ContactPoint",
+            "telephone": {{ section.settings.drawer_whatsapp_number | remove: '+' | prepend: '+' | json }},
+            "contactType": "customer service"
+          }
+        {% endif %}
+      ],
     {% endif %}
     "sameAs": [
       {{ settings.social_twitter_link | json }},
@@ -676,8 +699,7 @@
       {{ settings.social_snapchat_link | json }},
       {{ settings.social_youtube_link | json }},
       {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
+    ]
   }
 </script>
 
@@ -685,7 +707,7 @@
   {% assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' %}
   <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
+      "@context": "https://schema.org",
       "@type": "WebSite",
       "name": {{ shop.name | json }},
       "potentialAction": {

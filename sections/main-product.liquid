@@ -1066,6 +1066,48 @@
     <script type="application/ld+json">
       {{ product | structured_data }}
     </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": {{ request.origin | json }}
+          },
+          {%- if collection -%}
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": {{ request.origin | append: collection.url | json }}
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ product.title | json }},
+            "item": {{ request.origin | append: product.url | json }}
+          }
+          {%- else -%}
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Shop All",
+            "item": {{ request.origin | append: '/collections/all' | json }}
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ product.title | json }},
+            "item": {{ request.origin | append: product.url | json }}
+          }
+          {%- endif -%}
+        ]
+      }
+    </script>
   </div>
 </product-info>
 
