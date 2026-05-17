@@ -186,11 +186,21 @@
                                 assign is_email = true
                               endif
                             -%}
+                            {%- liquid
+                              assign contact_href = childlink.url
+                              if is_whatsapp and drawer_whatsapp_number != blank
+                                assign wa_number = drawer_whatsapp_number | remove: '+' | remove: ' ' | remove: '-'
+                                assign contact_href = 'https://wa.me/' | append: wa_number
+                              elsif is_email and drawer_contact_email != blank
+                                assign contact_href = 'mailto:' | append: drawer_contact_email
+                              endif
+                            -%}
                             <li>
                               <a
-                                href="{{ childlink.url }}"
+                                href="{{ contact_href }}"
                                 class="menu-drawer__accordion-item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
                                 {% if childlink.current %}aria-current="page"{% endif %}
+                                {% if is_whatsapp %}target="_blank" rel="noopener"{% endif %}
                               >
                                 {%- if is_whatsapp -%}
                                   <span class="menu-drawer__accordion-icon">
