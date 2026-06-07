@@ -1,7 +1,10 @@
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign block_count = section.blocks.size
+  assign showcase_collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show | default: 4
+  assign showcase_products = showcase_collection.products | default: empty
+  assign block_count = showcase_products.size | at_most: products_to_show
   assign columns_mobile_int = section.settings.columns_mobile | plus: 0
   assign columns_desktop_int = section.settings.columns_desktop | plus: 0
   assign show_mobile_slider = false
@@ -430,30 +433,29 @@
         role="list"
         aria-label="{{ 'general.slider.name' | t }}"
       >
-        {%- for block in section.blocks -%}
-          <li
-            id="Slide-{{ section.id }}-{{ forloop.index }}"
-            class="grid__item lazy-load-card{% if show_mobile_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-            {{ block.shopify_attributes }}
-            data-lazy-load-card
-            style="--card-delay: {{ forloop.index | minus: 1 | times: 0.1 }}s;{% if settings.animations_reveal_on_scroll %} --animation-order: {{ forloop.index }};{% endif %}"
-            {% if settings.animations_reveal_on_scroll %}
-              data-cascade
-            {% endif %}
-          >
-            {%- assign card_product = block.settings.product -%}
-            {%- if card_product != blank -%}
+        {%- if showcase_collection != blank -%}
+          {%- for card_product in showcase_collection.products limit: products_to_show -%}
+            <li
+              id="Slide-{{ section.id }}-{{ forloop.index }}"
+              class="grid__item lazy-load-card{% if show_mobile_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              data-lazy-load-card
+              style="--card-delay: {{ forloop.index | minus: 1 | times: 0.1 }}s;{% if settings.animations_reveal_on_scroll %} --animation-order: {{ forloop.index }};{% endif %}"
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+              {% endif %}
+            >
               {%- liquid
-                assign showcase_image = block.settings.cover_image
-                if showcase_image == blank
-                  assign showcase_image = card_product.featured_media
-                endif
+                assign showcase_image = card_product.featured_media
+                assign hover_image = card_product.media[1]
                 assign showcase_alt = showcase_image.alt | default: card_product.title
+                assign card_flavor = card_product.metafields.custom.flavor | default: card_product.type
+                assign card_tagline = card_product.metafields.custom.mood_tagline
+                assign card_short_desc = card_product.metafields.descriptors.short_description | default: card_product.metafields.descriptor.short_description
               -%}
               <a
                 href="{{ card_product.url }}"
                 class="manual-product-showcase__card"
-                aria-labelledby="ManualShowcaseTitle-card-{{ block.id }}"
+                aria-labelledby="ManualShowcaseTitle-{{ section.id }}-{{ forloop.index }}"
               >
                 <div class="manual-product-showcase__media global-media-settings">
                   <div class="manual-product-showcase__media-stack">
@@ -482,24 +484,45 @@
                           width="{{ showcase_image.width }}"
                           height="{{ showcase_image.height }}"
                         >
-                        <img
-                          srcset="
-                            {%- if showcase_image.width >= 165 -%}{{ showcase_image | image_url: width: 165 }} 165w,{%- endif -%}
-                            {%- if showcase_image.width >= 360 -%}{{ showcase_image | image_url: width: 360 }} 360w,{%- endif -%}
-                            {%- if showcase_image.width >= 533 -%}{{ showcase_image | image_url: width: 533 }} 533w,{%- endif -%}
-                            {%- if showcase_image.width >= 720 -%}{{ showcase_image | image_url: width: 720 }} 720w,{%- endif -%}
-                            {%- if showcase_image.width >= 940 -%}{{ showcase_image | image_url: width: 940 }} 940w,{%- endif -%}
-                            {{ showcase_image | image_url }} {{ showcase_image.width }}w
-                          "
-                          src="{{ showcase_image | image_url: width: 533 }}"
-                          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 100px) / 4), (min-width: 750px) calc((100vw - 100px) / 2), calc(100vw - 30px)"
-                          alt=""
-                          class="manual-product-showcase__img--hover"
-                          loading="lazy"
-                          width="{{ showcase_image.width }}"
-                          height="{{ showcase_image.height }}"
-                          aria-hidden="true"
-                        >
+                        {%- if hover_image != blank -%}
+                          <img
+                            srcset="
+                              {%- if hover_image.width >= 165 -%}{{ hover_image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if hover_image.width >= 360 -%}{{ hover_image | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if hover_image.width >= 533 -%}{{ hover_image | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if hover_image.width >= 720 -%}{{ hover_image | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if hover_image.width >= 940 -%}{{ hover_image | image_url: width: 940 }} 940w,{%- endif -%}
+                              {{ hover_image | image_url }} {{ hover_image.width }}w
+                            "
+                            src="{{ hover_image | image_url: width: 533 }}"
+                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 100px) / 4), (min-width: 750px) calc((100vw - 100px) / 2), calc(100vw - 30px)"
+                            alt=""
+                            class="manual-product-showcase__img--hover"
+                            loading="lazy"
+                            width="{{ hover_image.width }}"
+                            height="{{ hover_image.height }}"
+                            aria-hidden="true"
+                          >
+                        {%- else -%}
+                          <img
+                            srcset="
+                              {%- if showcase_image.width >= 165 -%}{{ showcase_image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if showcase_image.width >= 360 -%}{{ showcase_image | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if showcase_image.width >= 533 -%}{{ showcase_image | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if showcase_image.width >= 720 -%}{{ showcase_image | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if showcase_image.width >= 940 -%}{{ showcase_image | image_url: width: 940 }} 940w,{%- endif -%}
+                              {{ showcase_image | image_url }} {{ showcase_image.width }}w
+                            "
+                            src="{{ showcase_image | image_url: width: 533 }}"
+                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 100px) / 4), (min-width: 750px) calc((100vw - 100px) / 2), calc(100vw - 30px)"
+                            alt=""
+                            class="manual-product-showcase__img--hover"
+                            loading="lazy"
+                            width="{{ showcase_image.width }}"
+                            height="{{ showcase_image.height }}"
+                            aria-hidden="true"
+                          >
+                        {%- endif -%}
                         {%- comment -%}theme-check-enable ImgLazyLoading{%- endcomment -%}
                       </div>
                     {%- else -%}
@@ -514,41 +537,30 @@
                   </div>
                 </div>
 
-                {%- liquid
-                  assign display_title = block.settings.card_title | default: card_product.title
-                -%}
                 <h5
-                  id="ManualShowcaseTitle-card-{{ block.id }}"
+                  id="ManualShowcaseTitle-{{ section.id }}-{{ forloop.index }}"
                   class="manual-product-showcase__card-title m-logo-text-item__text"
                 >
-                  {{- display_title | escape -}}
+                  {{- card_product.title | escape -}}
                 </h5>
 
-                {%- if block.settings.flavor != blank -%}
-                  <span class="manual-product-showcase__flavor">{{ block.settings.flavor | escape }}</span>
+                {%- if card_flavor != blank -%}
+                  <span class="manual-product-showcase__flavor">{{ card_flavor | escape }}</span>
                 {%- endif -%}
 
-                {%- if block.settings.description != blank -%}
-                  <p class="manual-product-showcase__description">{{ block.settings.description | escape }}</p>
+                {%- if card_short_desc != blank -%}
+                  <p class="manual-product-showcase__description">{{ card_short_desc | escape }}</p>
+                {%- elsif card_tagline != blank -%}
+                  <p class="manual-product-showcase__description">{{ card_tagline | escape }}</p>
                 {%- endif -%}
               </a>
-            {%- else -%}
-              <div class="manual-product-showcase__placeholder">
-                <div class="manual-product-showcase__media global-media-settings">
-                  <div class="media media--transparent ratio" style="--ratio-percent: 125%;">
-                    {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
-                  </div>
-                </div>
-                <h5
-                  id="ManualShowcaseTitle-card-{{ block.id }}"
-                  class="manual-product-showcase__card-title m-logo-text-item__text"
-                >
-                  {{ 'onboarding.product_title' | t }}
-                </h5>
-              </div>
-            {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="grid__item manual-product-showcase__placeholder">
+            <p style="opacity:0.5;text-align:center;">Select a collection in the theme editor to populate this section.</p>
           </li>
-        {%- endfor -%}
+        {%- endif -%}
       </ul>
 
       {%- if show_mobile_slider -%}
@@ -568,7 +580,7 @@
             <span class="slider-counter--current">1</span>
             <span aria-hidden="true"> / </span>
             <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
-            <span class="slider-counter--total">{{ section.blocks.size }}</span>
+            <span class="slider-counter--total">{{ block_count }}</span>
           </div>
           <button
             type="button"
@@ -631,14 +643,28 @@
 
 {% schema %}
 {
-  "name": "Manual product showcase",
+  "name": "Product showcase",
   "tag": "section",
   "class": "section",
   "disabled_on": {
     "groups": ["header", "footer"]
   },
-  "max_blocks": 4,
   "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Products in this collection are shown automatically. Add or remove products from the collection in the admin to update what appears here."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
     {
       "type": "inline_richtext",
       "id": "heading",
@@ -680,7 +706,7 @@
       "id": "card_cta_label",
       "default": "Shop now",
       "label": "Card image button label",
-      "info": "Shown over the image on hover (always visible on touch devices). The whole card links to the product."
+      "info": "Shown over the image on hover. The whole card links to the product."
     },
     {
       "type": "color_scheme",
@@ -749,58 +775,9 @@
       "default": 40
     }
   ],
-  "blocks": [
-    {
-      "type": "card",
-      "name": "Product card",
-      "settings": [
-        {
-          "type": "product",
-          "id": "product",
-          "label": "Product"
-        },
-        {
-          "type": "image_picker",
-          "id": "cover_image",
-          "label": "Cover image",
-          "info": "Optional. Replaces the product featured image on this card only."
-        },
-        {
-          "type": "text",
-          "id": "card_title",
-          "label": "Card title",
-          "info": "Overrides product title when set (e.g. all caps mood line)."
-        },
-        {
-          "type": "text",
-          "id": "flavor",
-          "label": "Subtitle / flavor line"
-        },
-        {
-          "type": "textarea",
-          "id": "description",
-          "label": "Short description"
-        }
-      ]
-    }
-  ],
   "presets": [
     {
-      "name": "Manual product showcase",
-      "blocks": [
-        {
-          "type": "card"
-        },
-        {
-          "type": "card"
-        },
-        {
-          "type": "card"
-        },
-        {
-          "type": "card"
-        }
-      ]
+      "name": "Product showcase"
     }
   ]
 }

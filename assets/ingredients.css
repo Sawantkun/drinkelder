@@ -196,6 +196,10 @@
   line-height: var(--font-body-line-height);
   letter-spacing: 0.2px;
   color: var(--color-brand-body);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* ---- Expand/collapse overlay (kept functional) ---- */

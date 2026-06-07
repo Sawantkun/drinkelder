@@ -137,52 +137,10 @@
     },
     "manual_product_Lwcd79": {
       "type": "manual-product",
-      "blocks": {
-        "card_7TRFHn": {
-          "type": "card",
-          "settings": {
-            "product": "citrus-elderflower",
-            "card_title": "BRIGHTER MOOD",
-            "flavor": "Citrus Elderflower",
-            "description": "For light, upbeat moments"
-          }
-        },
-        "card_fLhQP3": {
-          "type": "card",
-          "settings": {
-            "product": "peach-hibiscus",
-            "card_title": "STEADY STATE",
-            "flavor": "PEACH HIBISCUS",
-            "description": "For moments of clarity & focus"
-          }
-        },
-        "card_eLrghT": {
-          "type": "card",
-          "settings": {
-            "product": "lime-watermelon",
-            "card_title": "ACTIVE RECOVERY",
-            "flavor": "LIME WATERMELON",
-            "description": "To recharge & rebound"
-          }
-        },
-        "card_HpTbDy": {
-          "type": "card",
-          "settings": {
-            "product": "blueberry-bluepea",
-            "card_title": "BALANCED CALM",
-            "flavor": "BLUEBERRY BLUEPEA",
-            "description": "for light, upbeat moments"
-          }
-        }
-      },
-      "block_order": [
-        "card_7TRFHn",
-        "card_fLhQP3",
-        "card_eLrghT",
-        "card_HpTbDy"
-      ],
-      "name": "Manual product showcase",
+      "name": "Product showcase",
       "settings": {
+        "collection": "all-products",
+        "products_to_show": 4,
         "heading": "Four flavours. Four states.",
         "heading_size": "h1",
         "subheading": "There's an Elder for every kind of moment.",
@@ -192,7 +150,7 @@
         "columns_mobile": "2",
         "swipe_on_mobile": false,
         "padding_top": 120,
-        "padding_bottom": 40
+        "padding_bottom": 120
       }
     },
     "parallax_sticky_6bb8ke": {
@@ -400,7 +358,8 @@
         "background_color": "#faf9f6",
         "color_scheme": "",
         "padding_top": 72,
-        "padding_bottom": 72
+        "padding_bottom": 72,
+        "collection": "all-products"
       }
     },
     "image_overlapping_AYzFaY": {

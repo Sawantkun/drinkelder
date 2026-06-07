@@ -260,13 +260,26 @@
           <div>
             <h2 class="product-details-split__heading">{{ section.settings.left_heading }}</h2>
 
-            {%- assign bullet_points = section.settings.bullet_points | split: '|' -%}
-            {%- if bullet_points.size > 0 -%}
+            {%- assign taste_profile_mf = product.metafields.custom.taste_profile -%}
+            {%- if taste_profile_mf != blank -%}
+              {%- assign taste_lines = taste_profile_mf | newline_to_br | split: '<br />' -%}
               <ul class="product-details-split__list">
-                {%- for point in bullet_points -%}
-                  <li>{{ point | strip }}</li>
+                {%- for line in taste_lines -%}
+                  {%- assign stripped_line = line | strip -%}
+                  {%- if stripped_line != blank -%}
+                    <li>{{ stripped_line }}</li>
+                  {%- endif -%}
                 {%- endfor -%}
               </ul>
+            {%- else -%}
+              {%- assign bullet_points = section.settings.bullet_points | split: '|' -%}
+              {%- if bullet_points.size > 0 -%}
+                <ul class="product-details-split__list">
+                  {%- for point in bullet_points -%}
+                    <li>{{ point | strip }}</li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -302,46 +315,57 @@
           </h2>
         {%- endif -%}
 
-        {%- assign botanical_count = 0 -%}
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'botanical' -%}
-            {%- assign botanical_count = botanical_count | plus: 1 -%}
-          {%- endif -%}
-        {%- endfor -%}
+        {%- assign botanicals_mf = product.metafields.custom.botanicals -%}
+        {%- assign botanicals_list = botanicals_mf.value -%}
+        {%- if botanicals_list != blank and botanicals_list.size > 0 -%}
+          {%- assign botanical_count = botanicals_list.size -%}
+        {%- else -%}
+          {%- assign botanical_count = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'botanical' -%}
+              {%- assign botanical_count = botanical_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        <p style="display:none;">debug: mf={{ botanicals_mf }} | list_size={{ botanicals_list.size }}</p>
 
         <div class="product-details-split__botanicals-wrapper">
           <div class="product-details-split__botanicals" id="botanicals-slider-{{ section.id }}">
-            {%- assign botanical_index = 0 -%}
-            {%- for block in section.blocks -%}
-              {%- if block.type == 'botanical' -%}
-                <div
-                  class="product-details-split__botanical-card"
-                  data-index="{{ botanical_index }}"
-                  {{ block.shopify_attributes }}
-                >
-                  {%- if block.settings.botanical_image != blank -%}
+            {%- if botanicals_list != blank and botanicals_list.size > 0 -%}
+              {%- for botanical in botanicals_list -%}
+                <div class="product-details-split__botanical-card" data-index="{{ forloop.index0 }}">
+                  {%- assign bot_image = botanical.image -%}
+                  {%- if bot_image != blank -%}
                     <div class="product-details-split__botanical-image">
-                      {{
-                        block.settings.botanical_image
-                        | image_url: width: 600
-                        | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 300px, (min-width: 750px) 250px, 100vw'
-                      }}
+                      {{ bot_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 300px, (min-width: 750px) 250px, 100vw' }}
                     </div>
                   {%- endif -%}
-
-                  {%- if block.settings.botanical_title != blank -%}
-                    <span class="product-details-split__botanical-title">{{ block.settings.botanical_title }}</span>
-                  {%- endif -%}
-
-                  {%- if block.settings.botanical_description != blank -%}
-                    <span class="product-details-split__botanical-description">
-                      {{- block.settings.botanical_description -}}
-                    </span>
-                  {%- endif -%}
+                  <span class="product-details-split__botanical-title">{{ botanical.name }}</span>
+                  <span class="product-details-split__botanical-description">{{ botanical.description }}</span>
                 </div>
-                {%- assign botanical_index = botanical_index | plus: 1 -%}
-              {%- endif -%}
-            {%- endfor -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign botanical_index = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'botanical' -%}
+                  <div class="product-details-split__botanical-card" data-index="{{ botanical_index }}" {{ block.shopify_attributes }}>
+                    {%- if block.settings.botanical_image != blank -%}
+                      <div class="product-details-split__botanical-image">
+                        {{ block.settings.botanical_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 300px, (min-width: 750px) 250px, 100vw' }}
+                      </div>
+                    {%- endif -%}
+                    {%- if block.settings.botanical_title != blank -%}
+                      <span class="product-details-split__botanical-title">{{ block.settings.botanical_title }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.botanical_description != blank -%}
+                      <span class="product-details-split__botanical-description">{{ block.settings.botanical_description }}</span>
+                    {%- endif -%}
+                  </div>
+                  {%- assign botanical_index = botanical_index | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
           </div>
 
           {%- if botanical_count > 1 -%}
